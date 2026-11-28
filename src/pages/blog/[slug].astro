@@ -17,6 +17,7 @@ const { Content } = await render(entry);
 
 <ArticleLayout
   title={entry.data.title}
+  seoTitle={entry.data.seoTitle}
   description={entry.data.description}
   published={entry.data.pubDate.toISOString()}
   updated={entry.data.updatedDate?.toISOString()}
