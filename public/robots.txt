@@ -1,5 +1,5 @@
 # cortisolplus.com — robots.txt
-# Last reviewed: 2026-09-16
+# Last reviewed: 2026-11-28
 
 User-agent: *
 Allow: /
@@ -7,57 +7,95 @@ Disallow: /api/
 Disallow: /*.json$
 
 # ---- AI search & training (we WANT to be cited) ----
+# A crawler that matches a named group ignores the * group, so each group
+# repeats the /api/ and .json disallows.
 
 # OpenAI
 User-agent: GPTBot
 Allow: /
+Disallow: /api/
+Disallow: /*.json$
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /api/
+Disallow: /*.json$
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /api/
+Disallow: /*.json$
 
 # Anthropic
 User-agent: ClaudeBot
 Allow: /
+Disallow: /api/
+Disallow: /*.json$
 User-agent: Claude-Web
 Allow: /
+Disallow: /api/
+Disallow: /*.json$
 User-agent: anthropic-ai
 Allow: /
+Disallow: /api/
+Disallow: /*.json$
 
 # Google-Extended (separate from Googlebot)
 User-agent: Google-Extended
 Allow: /
+Disallow: /api/
+Disallow: /*.json$
 
 # Perplexity
 User-agent: PerplexityBot
 Allow: /
+Disallow: /api/
+Disallow: /*.json$
 User-agent: Perplexity-User
 Allow: /
+Disallow: /api/
+Disallow: /*.json$
 
 # Common Crawl (underlies many LLM training sets)
 User-agent: CCBot
 Allow: /
+Disallow: /api/
+Disallow: /*.json$
 
 # Meta / Apple / Amazon
 User-agent: Meta-ExternalAgent
 Allow: /
+Disallow: /api/
+Disallow: /*.json$
 User-agent: Applebot
 Allow: /
+Disallow: /api/
+Disallow: /*.json$
 User-agent: Applebot-Extended
 Allow: /
+Disallow: /api/
+Disallow: /*.json$
 User-agent: Amazonbot
 Allow: /
+Disallow: /api/
+Disallow: /*.json$
 
 # Cohere / Mistral / xAI
 User-agent: cohere-ai
 Allow: /
+Disallow: /api/
+Disallow: /*.json$
 User-agent: MistralAI-User
 Allow: /
+Disallow: /api/
+Disallow: /*.json$
 User-agent: xAI
 Allow: /
+Disallow: /api/
+Disallow: /*.json$
 
 # Bytespider (TikTok / ByteDance)
 User-agent: Bytespider
 Allow: /
+Disallow: /api/
+Disallow: /*.json$
 
 Sitemap: https://cortisolplus.com/sitemap.xml

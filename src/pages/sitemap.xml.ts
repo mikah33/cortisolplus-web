@@ -12,7 +12,8 @@ const pageSources = import.meta.glob('/src/pages/**/*.astro', { query: '?raw', i
 function editorialDate(route: string): string | undefined {
   const stem = route === '/' ? '/src/pages/index' : `/src/pages${route}`;
   const source = pageSources[`${stem}.astro`] ?? pageSources[`${stem}/index.astro`];
-  return source?.match(/\bupdated=["'](\d{4}-\d{2}-\d{2})["']/)?.[1];
+  // Matches the layout prop (updated="2026-11-12") or a frontmatter const (const updated = '2026-11-12').
+  return source?.match(/\bupdated\s*=\s*["'](\d{4}-\d{2}-\d{2})["']/)?.[1];
 }
 
 interface ImageEntry {
