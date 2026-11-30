@@ -92,6 +92,7 @@ const combinedSchema = schema
     </aside>
 
     <div class="lg:col-start-1 lg:row-start-2 lg:min-w-0">
+    <slot name="related" />
     <RelatedGuides />
 
     {!hideDisclaimer && (
