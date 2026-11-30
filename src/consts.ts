@@ -1,7 +1,7 @@
 export const SITE = {
   name: 'Cortisol+',
   fullName: 'Cortisol+ Stress & HRV Monitor',
-  title: 'Cortisol+ | Apple Watch Stress & HRV Tracker',
+  title: 'Cortisol+ App: Apple Watch Stress & HRV Tracker',
   description:
     'Explore your Apple Watch HRV, sleep and recovery with Cortisol+. A stress tracking app with a wellness score, guided breathing and clear limitations.',
   url: 'https://cortisolplus.com',
