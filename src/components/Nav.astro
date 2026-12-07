@@ -26,13 +26,13 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
     </ul>
 
     <div class="flex shrink-0 items-center gap-2">
-      <a href="/download/" class="hidden md:inline-flex items-center h-9 rounded-full px-4 text-sm font-bold bg-[color:var(--color-ink)]/90 text-white hover:bg-[color:var(--color-ink)] active:scale-95 transition">Get app</a>
+      <a href="/download/" class="hidden md:inline-flex items-center h-9 rounded-full px-4 text-sm font-bold bg-[color:var(--color-d-ink)] text-white hover:bg-[#16202e] active:scale-95 transition">Get app</a>
       <details class="md:hidden" id="mobile-menu">
         <summary class="cursor-pointer list-none w-9 h-9 grid place-items-center rounded-full bg-white/70 backdrop-blur border border-white/80 shadow-sm" aria-label="Main menu">
           <svg viewBox="0 0 24 24" class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
         </summary>
         <div class="absolute top-14 inset-x-0 px-4 pb-4">
-          <ul class="app-list overflow-hidden rounded-3xl bg-white shadow-[0_18px_40px_-16px_rgba(40,96,140,0.45)] text-[1.0625rem] font-semibold">
+          <ul class="app-list overflow-hidden rounded-3xl bg-white shadow-[0_18px_40px_-16px_rgba(30,42,59,0.3)] text-[1.0625rem] font-semibold">
             {NAV.map((item) => (
               <li><a href={item.href} class="app-row" aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}<span class="app-chevron">›</span></a></li>
             ))}
@@ -48,7 +48,7 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
 <style>
   #mobile-menu summary::-webkit-details-marker { display: none; }
   #site-nav.is-scrolled {
-    background: rgba(244, 249, 253, 0.82);
+    background: rgba(251, 248, 242, 0.85);
     -webkit-backdrop-filter: blur(18px) saturate(1.6);
     backdrop-filter: blur(18px) saturate(1.6);
     box-shadow: 0 1px 0 rgba(18, 24, 38, 0.06);

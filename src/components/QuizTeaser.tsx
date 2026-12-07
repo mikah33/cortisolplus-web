@@ -62,7 +62,7 @@ export default function QuizTeaser() {
                 key={opt.label}
                 type="button"
                 onClick={() => pick(step, i)}
-                className="min-h-[3rem] rounded-2xl bg-[color:var(--color-surface-2)] px-3 py-2.5 text-left text-sm font-bold transition active:scale-[0.97] hover:bg-[#e2e9e9]"
+                className="min-h-[3rem] rounded-full bg-[color:var(--color-surface-2)] px-4 py-2.5 text-left text-sm font-extrabold transition active:scale-[0.97] hover:bg-[color:var(--color-teal)] hover:text-white"
               >
                 {opt.label}
               </button>

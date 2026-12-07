@@ -1,0 +1,39 @@
+---
+// Flow D's "what is your body actually saying?" page (DDetective): Pebble in
+// a fedora and glasses peeks up from the bottom, a magnifying glass sweeps
+// side to side and question marks pop up one after another.
+import Pebble from './Pebble.astro';
+---
+
+<div class="d-det" aria-hidden="true">
+  <span class="d-det__q" style="--i:0;left:74%;--b:10.5rem;font-size:3.4rem;--r:-14deg">?</span>
+  <span class="d-det__q" style="--i:1;left:86%;--b:8rem;font-size:2.6rem;--r:10deg">?</span>
+  <span class="d-det__q" style="--i:2;left:63%;--b:12.25rem;font-size:2rem;--r:-6deg">?</span>
+  <div class="d-det__pebble" data-peek>
+    <Pebble mood="calm" face={{ mouth: 'open', look: [-0.5, -0.6] }} props={['fedora', 'glasses']} />
+  </div>
+  <svg class="d-det__glass" viewBox="0 0 100 100" data-peek style="--delay:0.55s">
+    <rect x="58" y="56" width="14" height="40" rx="7" fill="#7a4a2a" transform="rotate(-42 65 76)" />
+    <circle cx="42" cy="40" r="30" fill="#dff2f9" stroke="#3d4457" stroke-width="9" />
+    <path d="M26 32 a18 18 0 0 1 14 -12" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" />
+  </svg>
+</div>
+
+<style>
+  .d-det { position: relative; height: 15rem; overflow: hidden; margin: 1.5rem -1.5rem -1.5rem; }
+  .d-det__pebble { position: absolute; left: 50%; width: 17rem; aspect-ratio: 1; bottom: -6.5rem; margin-left: -8.5rem; }
+  .d-det__glass { position: absolute; left: 4%; bottom: 2.5rem; width: 6.5rem; height: 6.5rem; transform-origin: 70% 80%; animation: d-sweep 3.9s ease-in-out infinite; }
+  @keyframes d-sweep { 0%, 100% { rotate: -10deg; translate: -10px 2px; } 50% { rotate: 10deg; translate: 12px -3px; } }
+  .d-det__q { position: absolute; bottom: var(--b); font-weight: 900; line-height: 1; color: #ff9933; rotate: var(--r); animation: d-q 3s ease-in-out infinite; animation-delay: calc(var(--i) * -1s); }
+  @keyframes d-q { 50% { translate: 0 -6px; rotate: calc(var(--r) + 6deg); } }
+  :global(html[data-anim]) .d-det__q { opacity: 0; scale: 0; transition: opacity 0.3s ease, scale 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); transition-delay: calc(1.2s + var(--i) * 0.35s); }
+  :global(html[data-anim] .is-in) .d-det__q { opacity: 1; scale: 1; }
+  @media (min-width: 1024px) {
+    .d-det { height: 100%; min-height: 20rem; margin: 0; }
+    .d-det__pebble { width: 22rem; margin-left: -11rem; bottom: -6rem; }
+    .d-det__q { bottom: calc(var(--b) * 1.4); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .d-det__glass, .d-det__q { animation: none; }
+  }
+</style>

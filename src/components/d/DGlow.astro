@@ -1,0 +1,10 @@
+---
+// The homepage's page glow: Flow D's DBackground, a pastel light at the top
+// of the screen that crossfades to each section's color as it scrolls into
+// view (lib/flowd.ts watches [data-glow-section]).
+const glows = { intro: '143 214 180', stress: '120 199 160', sleep: '160 175 233', activity: '134 201 240', energy: '244 194 111', profile: '143 217 208' };
+---
+
+<div class="d-glow" data-on="intro" data-glow aria-hidden="true">
+  {Object.entries(glows).map(([k, rgb]) => <i data-g={k} style={`--g:${rgb}`}></i>)}
+</div>

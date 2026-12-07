@@ -1,0 +1,190 @@
+---
+// Flow D's HRV story (DHRVWatchPage, DHRVHighLowPage, DZonesPage) as three
+// cards: a heartbeat draws across with the gaps between beats measured, the
+// HRV number counts up; a pool (high HRV) flips to a storm (low HRV), or the
+// visitor flips it; then the four stress levels pop in as Pebbles.
+import Pebble from './Pebble.astro';
+import { pebbleSVG } from '../../lib/pebble';
+
+// The ECG trace (DECGShape), on a 1000 × 74 strip.
+const beats = [0.06, 0.34, 0.58, 0.86];
+const gaps = ['820 ms', '940 ms', '780 ms'];
+const ecg = (() => {
+  const W = 1000, mid = 37, amp = 37, u = W * 0.012;
+  let d = `M0 ${mid}`;
+  for (const b of beats) {
+    const x = W * b;
+    d += `L${x - u * 5} ${mid}Q${x - u * 3.75} ${mid - amp * 0.18} ${x - u * 2.5} ${mid}L${x - u} ${mid + amp * 0.16}L${x} ${mid - amp * 0.95}L${x + u} ${mid + amp * 0.42}L${x + u * 2} ${mid}Q${x + u * 4.5} ${mid - amp * 0.3} ${x + u * 7} ${mid}`;
+  }
+  return `${d}L${W} ${mid}`;
+})();
+
+const zones = [
+  { mood: 'overloaded', title: 'Overloaded', face: 'overloaded', props: [], cls: 'is-shiver' },
+  { mood: 'tense', title: 'Tense', face: { mouth: 'wobble', worried: true, sweat: 1, look: [0.3, 0] }, props: [] },
+  { mood: 'balanced', title: 'Balanced', face: 'content', props: [] },
+  { mood: 'calm', title: 'Calm', face: { mouth: 'smirk' }, props: ['shades'] },
+] as const;
+
+// The pool: Pebble cool in a float ring (DPoolScene).
+const poolPebble = pebbleSVG({ mood: 'calm', face: { mouth: 'smirk' }, props: ['shades'], attrs: 'x="120" y="52" width="140" height="140"' });
+// The storm: Pebble tense in the rain (DStormScene).
+const stormPebble = pebbleSVG({ mood: 'overloaded', face: 'overloaded', attrs: 'x="125" y="80" width="130" height="130"' });
+---
+
+<div class="d-hrv grid gap-5 lg:grid-cols-2 lg:gap-8">
+  <!-- 1. Watch → heartbeat → HRV -->
+  <div class="app-card d-hrv__card overflow-hidden p-6 lg:p-8" data-reveal-group data-hrv>
+    <div class="d-lines" data-reveal data-dim style="--step:1.4s">
+      <p>Your <span data-only="ios">Apple Watch</span><span data-only="android">watch</span><span data-only="other">watch</span> picks up tiny changes in your heartbeat.</p>
+      <p>These small shifts between beats are called HRV (heart rate variability).</p>
+    </div>
+    <div class="d-ecg" aria-hidden="true">
+      <div class="d-ecg__gaps">
+        {gaps.map((g, i) => (
+          <span style={`left:${beats[i] * 100}%;width:${(beats[i + 1] - beats[i]) * 100}%;--i:${i}`}><b>{g}</b><i></i></span>
+        ))}
+      </div>
+      <svg viewBox="0 0 1000 74" preserveAspectRatio="none" class="d-ecg__trace"><path d={ecg} pathLength="1" vector-effect="non-scaling-stroke" /></svg>
+    </div>
+    <div class="d-hrv__num">
+      <div class="flex items-center justify-center gap-1.5 text-sm font-black text-[color:var(--color-heart)]">
+        <svg viewBox="0 0 24 24" class="h-4 w-4" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.6 4.5c2 0 3.6 1.1 4.4 2.6.8-1.5 2.4-2.6 4.4-2.6 3.6 0 5.7 3.8 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg>
+        Heart rate variability
+      </div>
+      <div class="mt-0.5 text-center font-black tabular-nums"><span class="text-[3.5rem] leading-none" data-count-to="46">46</span> <span class="text-[1.375rem] text-[color:var(--color-ink-muted)]">ms</span></div>
+      <p class="mt-1 text-center text-xs font-semibold text-[color:var(--color-ink-muted)]">Example reading</p>
+    </div>
+  </div>
+
+  <!-- 2. High HRV = the pool, low HRV = the storm -->
+  <div class="app-card d-hrv__card overflow-hidden p-6 lg:p-8" data-reveal-group data-weather>
+    <div class="d-lines d-lines--icons" data-reveal style="--step:0.7s">
+      <p><span class="d-arrow d-arrow--up" aria-hidden="true">↑</span>The higher your HRV, the calmer your body feels.</p>
+      <p><span class="d-arrow d-arrow--down" aria-hidden="true">↓</span>When your HRV drops, stress is knocking.</p>
+    </div>
+    <div class="d-weather" data-state="pool">
+      <div class="d-weather__scene d-weather__scene--pool" aria-hidden="true">
+        <svg viewBox="0 0 380 250" class="h-full w-full">
+          <defs>
+            <linearGradient id="d-water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4fd5e6" /><stop offset="1" stop-color="#2cb5dd" /></linearGradient>
+          </defs>
+          <rect width="380" height="250" fill="url(#d-water)" />
+          <rect width="380" height="26" fill="#f7efdc" />
+          {Array.from({ length: 8 }).map((_, i) => <rect x={i * 50 + 24} y="0" width="2" height="26" fill="#e6dcc4" />)}
+          <rect y="26" width="380" height="4" fill="#bfeaf2" />
+          {[[40, 70, 70], [200, 58, 90], [290, 110, 60], [30, 200, 80], [250, 222, 100]].map(([x, y, w]) => <rect class="d-ripple" x={x} y={y} width={w} height="3" rx="1.5" fill="#fff" opacity="0.35" />)}
+          <ellipse cx="190" cy="186" rx="150" ry="44" fill="none" stroke="#fff" stroke-opacity="0.35" stroke-width="2" />
+          <g class="d-float">
+            <ellipse cx="190" cy="178" rx="92" ry="36" fill="none" stroke="#ffc93c" stroke-width="26" />
+            <ellipse cx="190" cy="178" rx="92" ry="36" fill="none" stroke="#fff" stroke-width="26" stroke-dasharray="26 62" stroke-dashoffset="10" />
+            <Fragment set:html={poolPebble} />
+            <path d="M98 178 A92 36 0 0 0 282 178" fill="none" stroke="#ffc93c" stroke-width="26" />
+            <path d="M98 178 A92 36 0 0 0 282 178" fill="none" stroke="#fff" stroke-width="26" stroke-dasharray="26 62" stroke-dashoffset="30" />
+          </g>
+        </svg>
+      </div>
+      <div class="d-weather__scene d-weather__scene--storm" aria-hidden="true">
+        <svg viewBox="0 0 380 250" class="h-full w-full">
+          <defs>
+            <linearGradient id="d-storm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e5dcf1" /><stop offset="1" stop-color="#efdbe8" /></linearGradient>
+          </defs>
+          <rect width="380" height="250" fill="url(#d-storm)" />
+          <g fill="#dccfe9">
+            <rect x="24" y="110" width="44" height="96" rx="4" /><rect x="76" y="80" width="40" height="126" rx="4" />
+            <rect x="254" y="70" width="42" height="136" rx="4" /><rect x="304" y="118" width="50" height="88" rx="4" />
+          </g>
+          <rect y="200" width="380" height="50" fill="#e8d4e3" />
+          <ellipse cx="190" cy="214" rx="120" ry="16" fill="#c8def6" />
+          <Fragment set:html={stormPebble} />
+          <g class="d-cloud">
+            <path d="M36 74 h104 a22 22 0 0 0 -8 -42 a30 30 0 0 0 -56 -10 a26 26 0 0 0 -40 52z" fill="#bfc0cf" />
+            <path class="d-bolt" d="M86 78 l-14 30 h16 l-10 28 l30 -40 h-17 l11 -18z" fill="#ffd23f" />
+          </g>
+          <g class="d-rain" stroke="#fff" stroke-opacity="0.75" stroke-width="2.5" stroke-linecap="round">
+            {[[30, 20], [120, 60], [210, 10], [300, 50], [350, 120], [60, 150], [170, 140], [250, 170], [330, 30], [100, 100]].map(([x, y]) => <path d={`M${x} ${y} l-5 14`} />)}
+          </g>
+        </svg>
+      </div>
+      <div class="d-weather__switch" role="group" aria-label="Show HRV high or low">
+        <button type="button" class="d-pill" data-weather-btn="pool" aria-pressed="true"><span aria-hidden="true">↑</span> HRV high</button>
+        <button type="button" class="d-pill" data-weather-btn="storm" aria-pressed="false"><span aria-hidden="true">↓</span> HRV low</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Four simple stress levels -->
+  <div class="app-card d-hrv__card overflow-hidden p-6 lg:col-span-2 lg:grid lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-center lg:gap-10 lg:p-8" data-reveal-group>
+    <div class="d-lines" data-reveal>
+      <p>Then Cortisol+ turns your heart data into 4 simple stress levels, from Overloaded to Calm.</p>
+      <p class="d-lines__sub">Your companion wears the level, so you can read your day at a glance.</p>
+    </div>
+    <ul class="d-zones mt-5 grid grid-cols-2 gap-3.5 lg:mt-0 lg:grid-cols-4">
+      {zones.map((z, i) => (
+        <li class={`d-zone d-zone--${z.mood}`} data-pop style={`--i:${i};--delay:0.5s`}>
+          <span class="d-zone__title">{z.title}</span>
+          <span class={`d-zone__pebble ${'cls' in z ? z.cls : ''}`}><Pebble mood={z.mood} face={z.face} props={[...z.props]} /></span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</div>
+
+<style>
+  .d-lines > p { font-size: 1.5rem; font-weight: 900; line-height: 1.2; letter-spacing: -0.02em; color: var(--color-d-ink); text-wrap: pretty; }
+  .d-lines > p + p { margin-top: 0.875rem; }
+  .d-lines .d-lines__sub { font-size: 1.0625rem; font-weight: 700; line-height: 1.45; letter-spacing: 0; color: var(--color-ink-muted); }
+  @media (min-width: 1024px) { .d-lines > p { font-size: 1.75rem; } }
+  .d-lines--icons > p { display: flex; gap: 0.625rem; align-items: flex-start; }
+  .d-arrow { flex: none; display: grid; place-items: center; width: 1.75rem; height: 1.75rem; margin-top: 0.125rem; border-radius: 50%; color: #fff; font-size: 0.875rem; font-weight: 900; }
+  .d-arrow--up { background: var(--color-calm); }
+  .d-arrow--down { background: var(--color-overloaded); }
+
+  /* The heartbeat strip. */
+  .d-ecg { position: relative; margin: 2rem -0.5rem 0; height: 7.5rem; }
+  .d-ecg__trace { position: absolute; inset: auto 0 0; width: 100%; height: 62%; overflow: visible; }
+  .d-ecg__trace path { fill: none; stroke: var(--color-heart); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 6px rgb(255 77 109 / 0.35)); stroke-dasharray: 1; stroke-dashoffset: 0; }
+  :global(html[data-anim]) .d-ecg__trace path { stroke-dashoffset: 1; transition: stroke-dashoffset 2.2s cubic-bezier(0.33, 0, 0.2, 1) 0.6s; }
+  :global(html[data-anim]) .is-in .d-ecg__trace path { stroke-dashoffset: 0; }
+  .d-ecg__gaps span { position: absolute; top: 0; display: grid; justify-items: center; gap: 3px; padding: 0 3px; color: var(--color-heart); }
+  .d-ecg__gaps b { font-size: 0.75rem; font-weight: 800; }
+  .d-ecg__gaps i { width: 100%; height: 8px; border: 1.5px solid rgb(255 77 109 / 0.8); border-bottom: 0; }
+  :global(html[data-anim]) .d-ecg__gaps span { opacity: 0; translate: 0 6px; transition: opacity 0.45s ease-out, translate 0.45s ease-out; transition-delay: calc(2.4s + var(--i) * 0.15s); }
+  :global(html[data-anim]) .is-in .d-ecg__gaps span { opacity: 1; translate: none; }
+  .d-hrv__num { margin-top: 1.5rem; }
+  :global(html[data-anim]) .d-hrv__num { opacity: 0; translate: 0 14px; transition: opacity 0.4s ease-out 3.1s, translate 0.5s ease-out 3.1s; }
+  :global(html[data-anim]) .is-in .d-hrv__num { opacity: 1; translate: none; }
+
+  /* The pool and the storm. */
+  .d-weather { position: relative; margin-top: 1.75rem; }
+  .d-weather__scene { aspect-ratio: 380 / 250; border-radius: 1.75rem; overflow: hidden; box-shadow: 0 18px 30px -16px rgb(30 42 59 / 0.35); transition: opacity 0.45s ease, rotate 0.75s cubic-bezier(0.34, 1.3, 0.64, 1), scale 0.6s cubic-bezier(0.34, 1.3, 0.64, 1); }
+  .d-weather__scene--pool { rotate: -3deg; }
+  .d-weather__scene--storm { position: absolute; inset: 0 0 auto; rotate: 3deg; opacity: 0; scale: 0.9; }
+  .d-weather[data-state='storm'] .d-weather__scene--storm { opacity: 1; scale: 1; }
+  .d-weather[data-state='storm'] .d-weather__scene--pool { opacity: 0; }
+  .d-weather__switch { display: flex; justify-content: center; gap: 0.625rem; margin-top: 1.25rem; }
+  .d-weather__switch .d-pill { min-height: 2.75rem; font-size: 0.9375rem; }
+  .d-float { animation: d-bob 3.2s ease-in-out infinite; transform-origin: 190px 178px; }
+  @keyframes d-bob { 0%, 100% { translate: 0 0; rotate: -1.5deg; } 50% { translate: 0 4px; rotate: 1.5deg; } }
+  .d-ripple { animation: d-ripple 4s ease-in-out infinite; }
+  @keyframes d-ripple { 50% { translate: 10px 0; opacity: 0.15; } }
+  .d-rain { animation: d-rain 0.7s linear infinite; }
+  @keyframes d-rain { from { translate: 4px -24px; } to { translate: -4px 24px; } }
+  .d-bolt { animation: d-flash 2.6s steps(1) infinite; }
+  @keyframes d-flash { 0%, 100% { opacity: 1; } 8%, 14% { opacity: 0.2; } 11% { opacity: 1; } }
+  .d-cloud { animation: d-drift 6s ease-in-out infinite; }
+  @keyframes d-drift { 50% { translate: 8px 0; } }
+
+  /* The four levels: a tinted card with the level's Pebble peeking up. */
+  .d-zone { position: relative; aspect-ratio: 0.98; border-radius: 1.5rem; overflow: hidden; background: color-mix(in srgb, var(--z) 20%, white); }
+  .d-zone--overloaded { --z: var(--color-overloaded); --zi: var(--color-overloaded-ink); }
+  .d-zone--tense { --z: var(--color-tense); --zi: var(--color-tense-ink); }
+  .d-zone--balanced { --z: var(--color-balanced); --zi: var(--color-balanced-ink); }
+  .d-zone--calm { --z: var(--color-calm); --zi: var(--color-calm-ink); }
+  .d-zone__title { position: absolute; left: 0.875rem; top: 0.75rem; font-size: 1.0625rem; font-weight: 900; color: var(--zi); }
+  .d-zone__pebble { position: absolute; left: 5%; width: 90%; aspect-ratio: 1; bottom: -18%; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .d-float, .d-ripple, .d-rain, .d-bolt, .d-cloud { animation: none; }
+  }
+</style>

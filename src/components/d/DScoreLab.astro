@@ -1,0 +1,120 @@
+---
+// "See what moves your stress": pick last night's sleep, HRV and movement and
+// Pebble's mood, the stress score and the reasons change live (Flow D's
+// "I'll show you how ... changes your stress"). Example weights, labelled as
+// such; the logic is in lib/scoreLab.ts, the browser side in lib/flowd.ts.
+import Pebble from './Pebble.astro';
+import { MOODS } from '../../lib/pebble';
+import { LAB_GROUPS, LAB_BREATHER, LAB_DEFAULTS, labScore } from '../../lib/scoreLab';
+
+const start = labScore(LAB_DEFAULTS, false);
+const m = MOODS[start.mood];
+const sign = (n: number) => (n > 0 ? `+${n}` : `−${Math.abs(n)}`);
+---
+
+<div class="d-lab app-card overflow-hidden" data-lab data-reveal-group>
+  <div class="d-lab__stage" data-lab-stage style={`--m:${m.fill};--mi:${m.ink}`}>
+    <div class="d-lab__pebble" data-lab-pebble data-pop>
+      <Pebble mood={start.mood} face={start.face} props={start.props} />
+    </div>
+    <div class="d-lab__readout" aria-live="polite" aria-atomic="true">
+      <div class="d-lab__band" data-lab-band>{m.title}</div>
+      <div class="d-lab__score"><span data-lab-score>{start.score}</span><span class="sr-only">out of 100,</span> <small>stress score</small></div>
+      <div class="d-lab__bar" aria-hidden="true">
+        <i style="--c:var(--color-calm);flex:31"></i><i style="--c:var(--color-balanced);flex:20"></i><i style="--c:var(--color-tense);flex:9"></i><i style="--c:var(--color-overloaded);flex:40"></i>
+        <b data-lab-marker style={`left:${start.score}%`}></b>
+      </div>
+    </div>
+  </div>
+
+  <form class="d-lab__controls" data-lab-form onsubmit="return false">
+    {LAB_GROUPS.map((g) => (
+      <fieldset>
+        <legend class="d-lab__legend">{g.legend}</legend>
+        <div class="d-lab__opts">
+          {g.options.map((o) => (
+            <label>
+              <input class="sr-only" type="radio" name={g.id} value={o.id} checked={LAB_DEFAULTS[g.id] === o.id} />
+              <span class="d-pill">{o.label}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+    ))}
+    <label class="d-lab__breather">
+      <input class="sr-only" type="checkbox" name={LAB_BREATHER.id} />
+      <span class="d-pill">{LAB_BREATHER.label}</span>
+    </label>
+  </form>
+
+  <div class="d-lab__why">
+    <div class="d-lab__legend">What moved it</div>
+    <ul data-lab-why>
+      {start.reasons.map((r) => (
+        <li class={r.points > 0 ? 'is-up' : 'is-down'}><b>{sign(r.points)}</b>{r.why}</li>
+      ))}
+    </ul>
+  </div>
+  <p class="px-5 pb-5 text-xs leading-relaxed text-[color:var(--color-ink-muted)] lg:px-8 lg:pb-8">
+    Example only: these weights show the idea, not your data. In the app your stress score compares your own HRV, resting heart rate and sleep with your personal baseline. It's a wellness estimate, not a medical test.
+  </p>
+</div>
+
+<style>
+  .d-lab__stage {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 1.5rem 1.25rem 1.25rem;
+    background: color-mix(in srgb, var(--m) 18%, white);
+    transition: background-color 0.6s ease;
+  }
+  .d-lab__pebble { flex: none; width: 8.5rem; aspect-ratio: 1; }
+  .d-lab__readout { min-width: 0; flex: 1; }
+  .d-lab__band { font-size: 1.0625rem; font-weight: 900; color: var(--mi); transition: color 0.4s ease; }
+  .d-lab__score { display: flex; align-items: baseline; gap: 0.375rem; font-weight: 900; line-height: 1; color: var(--color-d-ink); }
+  .d-lab__score [data-lab-score] { font-size: 3.25rem; font-variant-numeric: tabular-nums; letter-spacing: -0.03em; }
+  .d-lab__score small { font-size: 0.875rem; font-weight: 800; color: var(--color-ink-muted); white-space: nowrap; }
+  .d-lab__bar { position: relative; display: flex; gap: 3px; height: 0.5rem; margin-top: 0.875rem; }
+  .d-lab__bar i { border-radius: 999px; background: var(--c); }
+  .d-lab__bar b {
+    position: absolute;
+    top: 50%;
+    width: 1.125rem;
+    height: 1.125rem;
+    margin: -0.5625rem 0 0 -0.5625rem;
+    border-radius: 50%;
+    background: #fff;
+    border: 3px solid var(--color-d-ink);
+    box-shadow: 0 2px 6px rgb(30 42 59 / 0.25);
+    transition: left 0.6s cubic-bezier(0.34, 1.3, 0.64, 1);
+  }
+  .d-lab__controls { display: grid; gap: 1.125rem; padding: 1.5rem 1.25rem 0.5rem; }
+  .d-lab__legend { margin-bottom: 0.5rem; font-size: 0.8125rem; font-weight: 900; letter-spacing: 0.05em; text-transform: uppercase; color: var(--color-ink-muted); }
+  .d-lab__opts { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .d-lab__opts .d-pill, .d-lab__breather .d-pill { min-height: 2.75rem; padding-inline: 1rem; font-size: 0.9375rem; background: var(--color-cream); box-shadow: inset 0 0 0 1.5px rgb(30 42 59 / 0.06); }
+  .d-lab input:checked + .d-pill { background: var(--color-teal); box-shadow: 0 8px 18px rgb(30 42 59 / 0.16); }
+  .d-lab__why { padding: 1rem 1.25rem 0.75rem; }
+  .d-lab__why ul { display: flex; flex-wrap: wrap; gap: 0.5rem; min-height: 2.25rem; }
+  .d-lab__why :global(li) { display: inline-flex; align-items: center; gap: 0.375rem; padding: 0.375rem 0.75rem; border-radius: 999px; font-size: 0.875rem; font-weight: 800; animation: d-chip 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+  .d-lab__why :global(li.is-up) { background: color-mix(in srgb, var(--color-overloaded) 16%, white); color: var(--color-overloaded-ink); }
+  .d-lab__why :global(li.is-down) { background: color-mix(in srgb, var(--color-calm) 18%, white); color: var(--color-calm-ink); }
+  .d-lab__why :global(li b) { font-variant-numeric: tabular-nums; }
+  @keyframes d-chip { from { scale: 0.6; opacity: 0; } }
+
+  @media (min-width: 1024px) {
+    .d-lab { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); grid-template-rows: auto auto 1fr; }
+    .d-lab__stage { grid-row: 1 / 4; flex-direction: column; justify-content: center; text-align: center; padding: 2.5rem; }
+    .d-lab__pebble { width: 15rem; }
+    .d-lab__score [data-lab-score] { font-size: 4.5rem; }
+    .d-lab__readout { width: 100%; max-width: 18rem; }
+    .d-lab__score { justify-content: center; }
+    .d-lab__controls { padding: 2rem 2rem 0.5rem; }
+    .d-lab__why { padding: 1rem 2rem 0.75rem; }
+    .d-lab > p { grid-column: 2; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .d-lab__why :global(li) { animation: none; }
+  }
+</style>

@@ -7,6 +7,7 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Footer from '../components/Footer.astro';
 import WebsiteAnalytics from '../components/WebsiteAnalytics.astro';
 import StickyCTA from '../components/StickyCTA.astro';
+import DReveal from '../components/d/DReveal.astro';
 
 interface Props {
   title?: string;
@@ -14,9 +15,11 @@ interface Props {
   image?: string;
   noindex?: boolean;
   schema?: Record<string, unknown> | Record<string, unknown>[];
+  /** Extra classes on <body> (the homepage adds its scroll glow). */
+  bodyClass?: string;
 }
 
-const { title, description, image, noindex, schema } = Astro.props;
+const { title, description, image, noindex, schema, bodyClass = '' } = Astro.props;
 ---
 
 <!doctype html>
@@ -29,7 +32,7 @@ const { title, description, image, noindex, schema } = Astro.props;
     <meta name="facebook-domain-verification" content="8he4ko2zztscsupggm61yd5v7zkeye" />
     <SEO {title} {description} {image} {noindex} {schema} />
     <ClientRouter />
-    <meta name="theme-color" content="#7ec0ee" />
+    <meta name="theme-color" content="#fbf8f2" />
     <script is:inline>
       // Tag the page with the visitor's phone so store buttons and copy can
       // follow it. iPadOS reports itself as a Mac, so touch support decides.
@@ -38,7 +41,15 @@ const { title, description, image, noindex, schema } = Astro.props;
         var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
         var android = /Android/.test(ua);
         var platform = ios ? 'ios' : android ? 'android' : 'other';
-        var tag = function () { document.documentElement.dataset.platform = platform; };
+        // Flow D's blur-in reveals (components/d/DReveal.astro) run unless the
+        // visitor asks for reduced motion. If that script never runs, show
+        // everything after 4 s instead of leaving sections hidden.
+        var motion = !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+        var tag = function () {
+          document.documentElement.dataset.platform = platform;
+          if (motion) document.documentElement.dataset.anim = '';
+        };
+        setTimeout(function () { if (!window.__dReveal) delete document.documentElement.dataset.anim; }, 4000);
         tag();
         // Client-side navigation replaces <html> attributes, so tag it again.
         if (!window.__cpPlatformTagged) {
@@ -48,7 +59,7 @@ const { title, description, image, noindex, schema } = Astro.props;
       })();
     </script>
   </head>
-  <body class="app-page min-h-screen flex flex-col">
+  <body class:list={['app-page min-h-screen flex flex-col', bodyClass]}>
     <Nav />
     <Breadcrumbs />
     <main class="flex-1">
@@ -57,5 +68,6 @@ const { title, description, image, noindex, schema } = Astro.props;
     <Footer />
     <StickyCTA />
     <WebsiteAnalytics />
+    <DReveal />
   </body>
 </html>

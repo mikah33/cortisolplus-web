@@ -17,6 +17,20 @@
   --color-sky-mid: #bfe0f7;
   --color-sky-bottom: #f4f9fd;
 
+  /* Flow D (iOS 6.1 onboarding): cream ground, navy ink, one flat color per
+     stress level (PebbleMood in FlowDPebble.swift). */
+  --color-cream: #fbf8f2;
+  --color-d-ink: #1e2a3b;
+  --color-calm: #45cf91;
+  --color-calm-ink: #1e9a63;
+  --color-balanced: #7f9bff;
+  --color-balanced-ink: #4f66d8;
+  --color-tense: #ffbe4d;
+  --color-tense-ink: #c98612;
+  --color-overloaded: #ff7466;
+  --color-overloaded-ink: #d9483a;
+  --color-heart: #ff4d6d;
+
   /* Light surfaces (default — matches iOS .systemBackground) */
   --color-bg: #ffffff;
   --color-surface: #f7f9f9;
@@ -64,12 +78,20 @@ body {
   min-height: 100dvh;
 }
 
-/* Every page sits on the app's sky: a blue wash at the top fading to the
-   pale sky the app's cards float on. */
+/* Every page sits on Flow D's ground (the iOS app's Flow D onboarding, Dec
+   2026): warm cream with a soft mint glow at the top. Flow D's navy ink
+   replaces the old near-black for text and buttons on these pages; the
+   funnels (/start/, /get/) use their own body class and keep the old tokens. */
 .app-page {
+  --color-ink: #1e2a3b;
+  --color-ink-muted: #5c6676;
+  --color-surface: #f6f2ea;
+  --color-surface-2: #f1ece2;
+  color: var(--color-ink);
   background:
-    linear-gradient(180deg, var(--color-sky-mid) 0, var(--color-sky-bottom) 32rem) top / 100% 32rem no-repeat,
-    var(--color-sky-bottom);
+    radial-gradient(120% 34rem at 30% -8%, rgb(143 214 180 / 0.5), rgb(143 214 180 / 0.16) 45%, transparent 75%) top / 100% 40rem no-repeat,
+    radial-gradient(60% 24rem at 95% 4%, rgb(143 214 180 / 0.26), transparent 70%) top / 100% 40rem no-repeat,
+    var(--color-cream);
 }
 
 h1, h2, h3, h4 {
@@ -248,49 +270,53 @@ nav, header { view-transition-name: app-header; }
    ===================================================================== */
 
 .app-sky {
-  /* Top layer fades whatever part of the sky shows into the page background. */
+  /* Flow D's section glow: cream with a pastel light from the top left
+     (DBackground in FlowDKit.swift). */
   background:
-    linear-gradient(180deg, transparent 55%, var(--color-sky-bottom) 100%),
-    url('/app-ui/sky.webp') top center / 100% auto no-repeat,
-    linear-gradient(180deg, var(--color-sky-top) 0%, var(--color-sky-mid) 40%, var(--color-sky-bottom) 85%);
+    radial-gradient(115% 80% at 30% -8%, rgb(143 214 180 / 0.55), rgb(143 214 180 / 0.18) 50%, transparent 80%),
+    radial-gradient(70% 60% at 95% 5%, rgb(143 214 180 / 0.28), transparent 70%),
+    var(--color-cream);
 }
 
 .app-card {
-  background: rgba(255, 255, 255, 0.92);
-  border-radius: 1.5rem;
-  box-shadow: 0 1px 2px rgba(18, 24, 38, 0.04), 0 12px 32px -18px rgba(40, 96, 140, 0.35);
+  background: #fff;
+  border-radius: 1.75rem;
+  box-shadow: 0 4px 16px rgb(30 42 59 / 0.07), 0 1px 2px rgb(30 42 59 / 0.04);
 }
 
 .app-glass {
-  background: rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.7);
   -webkit-backdrop-filter: blur(18px) saturate(1.4);
   backdrop-filter: blur(18px) saturate(1.4);
-  border: 1px solid rgba(255, 255, 255, 0.7);
-  border-radius: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 1.75rem;
 }
 
+/* Flow D's main button: a full-width navy capsule with a soft drop shadow
+   that springs when pressed (DButton). */
 .app-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  min-height: 3.5rem;
+  min-height: 3.625rem;
   padding: 0 1.75rem;
   border-radius: 999px;
-  background: rgba(18, 24, 38, 0.92);
+  background: var(--color-d-ink);
   color: white;
   font-weight: 700;
-  font-size: 1.0625rem;
-  transition: transform 160ms ease, background-color 160ms ease;
+  font-size: 1.125rem;
+  box-shadow: 0 6px 12px rgb(30 42 59 / 0.18);
+  transition: transform 250ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 200ms ease, background-color 160ms ease;
   -webkit-tap-highlight-color: transparent;
 }
-.app-btn:hover { background: var(--color-ink); }
+.app-btn:hover { background: #16202e; box-shadow: 0 8px 18px rgb(30 42 59 / 0.22); }
 .app-btn:active { transform: scale(0.97); }
 
 .app-btn--light {
   background: white;
-  color: var(--color-ink);
-  box-shadow: 0 6px 18px -10px rgba(40, 96, 140, 0.5);
+  color: var(--color-d-ink);
+  box-shadow: 0 4px 16px rgb(30 42 59 / 0.1);
 }
 .app-btn--light:hover { background: white; }
 
@@ -368,7 +394,7 @@ nav, header { view-transition-name: app-header; }
 }
 .card-seg__btn[aria-selected='true'] { opacity: 1; }
 .card-dot { width: 6px; height: 6px; border-radius: 999px; background: #d4d9e0; transition: width 0.25s, background-color 0.25s; }
-.card-dot.is-on { width: 18px; background: var(--color-ink); }
+.card-dot.is-on { width: 18px; background: var(--color-d-ink); }
 
 /* Room under the footer for the sticky download bar on phones */
 @media (max-width: 767px) {
@@ -390,4 +416,150 @@ html:not([data-platform]) [data-only-block~='other'] { display: block; }
 /* Wide tables in articles scroll sideways on phones instead of squashing. */
 @media (max-width: 767px) {
   .prose table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+}
+
+/* =====================================================================
+   Flow D — the iOS app's Flow D onboarding (FlowDKit.swift) on the web.
+   ===================================================================== */
+
+/* The caps label over a section (DSectionLabel). */
+.d-label {
+  display: inline-block;
+  font-size: 0.875rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--d-label, var(--color-calm-ink));
+}
+.d-label--stress { --d-label: #2e9467; }
+.d-label--sleep { --d-label: #5c67c9; }
+.d-label--activity { --d-label: #1f86c2; }
+.d-label--energy { --d-label: #b47712; }
+.d-label--profile { --d-label: #1f8f82; }
+
+/* Flow D's heavy rounded headline. */
+.d-title {
+  font-weight: 900;
+  letter-spacing: -0.022em;
+  line-height: 1.12;
+  color: var(--color-d-ink);
+  text-wrap: balance;
+}
+
+/* An answer pill (DAnswerPill): a white capsule that turns mint when picked. */
+.d-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 3rem;
+  padding: 0.5rem 1.125rem;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--color-d-ink);
+  font-weight: 800;
+  box-shadow: 0 4px 12px rgb(30 42 59 / 0.07);
+  cursor: pointer;
+  user-select: none;
+  transition: transform 300ms cubic-bezier(0.34, 1.56, 0.64, 1), background-color 200ms ease, color 200ms ease, box-shadow 200ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.d-pill:hover { box-shadow: 0 6px 16px rgb(30 42 59 / 0.11); }
+.d-pill:active { transform: scale(0.97); }
+.d-pill[aria-pressed='true'],
+.d-pill[aria-checked='true'],
+input:checked + .d-pill {
+  background: var(--color-teal);
+  color: #fff;
+  transform: scale(1.02);
+  box-shadow: 0 8px 18px rgb(30 42 59 / 0.16);
+}
+input:focus-visible + .d-pill { outline: 3px solid var(--color-teal-dark); outline-offset: 3px; }
+
+/* Lines that build up one by one: each blurs in (blur → sharp, fade, a
+   small rise) as the section scrolls into view, and in [data-dim] stacks
+   the lines above it dim (DStackedLines). BaseLayout sets html[data-anim]
+   and adds .is-in; with no script or with reduced motion everything shows. */
+html[data-anim] [data-reveal] > * {
+  opacity: 0;
+  filter: blur(12px);
+  translate: 0 10px;
+  transition: opacity 0.6s ease-out, filter 0.6s ease-out, translate 0.6s ease-out;
+  transition-delay: calc(var(--i, 0) * var(--step, 0.55s) + var(--delay, 0s));
+}
+html[data-anim] [data-reveal].is-in > * { opacity: 1; filter: none; translate: none; }
+html[data-anim] [data-reveal][data-dim].is-in > *:not(:last-child) {
+  animation: d-dim 0.6s ease-out forwards;
+  animation-delay: calc((var(--i, 0) + 1) * var(--step, 0.55s) + var(--delay, 0s));
+}
+@keyframes d-dim { from { opacity: 1; } to { opacity: 0.4; } }
+/* Pop in: springs out from small (cards, Pebbles). */
+html[data-anim] [data-pop] {
+  opacity: 0;
+  scale: 0.55 0.7;
+  transition: opacity 0.35s ease-out, scale 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition-delay: calc(var(--i, 0) * 0.09s + var(--delay, 0s));
+}
+html[data-anim] .is-in [data-pop],
+html[data-anim] [data-pop].is-in { opacity: 1; scale: 1; }
+/* Peek up from the bottom of a card (Pebble busts in Flow D). */
+html[data-anim] [data-peek] {
+  translate: 0 70%;
+  transition: translate 0.9s cubic-bezier(0.34, 1.3, 0.64, 1);
+  transition-delay: var(--delay, 0.4s);
+}
+html[data-anim] .is-in [data-peek] { translate: none; }
+
+/* Pebble's idle life: blinks and glances (DActor). */
+:not(svg) > .pebble { display: block; width: 100%; height: 100%; }
+.pebble { overflow: visible; }
+.pebble .pb-eye { transform-box: fill-box; transform-origin: center; animation: pb-blink 4.6s infinite; }
+.pebble .pb-pupil { animation: pb-glance 9s ease-in-out infinite; }
+.pebble.no-life .pb-eye, .pebble.no-life .pb-pupil { animation: none; }
+@keyframes pb-blink {
+  0%, 92%, 100% { scale: 1 1; }
+  95% { scale: 1 0.08; }
+}
+@keyframes pb-glance {
+  0%, 30%, 100% { translate: 0 0; }
+  36%, 50% { translate: -1.2px -0.6px; }
+  58%, 72% { translate: 1.3px 0.4px; }
+  78% { translate: 0 0; }
+}
+/* Flow D's squash-and-stretch pop when Pebble's mood changes (DHop). */
+.d-squash { animation: d-squash 0.55s cubic-bezier(0.34, 1.56, 0.64, 1); transform-origin: 50% 100%; }
+@keyframes d-squash {
+  0% { scale: 1 1; }
+  25% { scale: 1.1 0.88; }
+  55% { scale: 0.94 1.08; }
+  100% { scale: 1 1; }
+}
+
+/* The page glow that crossfades per section as the homepage scrolls (Flow D's
+   DBackground: green for stress, purple sleep, blue activity, amber energy). */
+.d-glow { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+.d-glow > i {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 85vh;
+  opacity: 0;
+  transition: opacity 0.9s ease-in-out;
+  background:
+    radial-gradient(115% 90% at 30% -8%, rgb(var(--g) / 0.5), rgb(var(--g) / 0.16) 50%, transparent 80%),
+    radial-gradient(70% 60% at 95% 5%, rgb(var(--g) / 0.26), transparent 70%);
+}
+.d-glow[data-on='intro'] > [data-g='intro'],
+.d-glow[data-on='stress'] > [data-g='stress'],
+.d-glow[data-on='sleep'] > [data-g='sleep'],
+.d-glow[data-on='activity'] > [data-g='activity'],
+.d-glow[data-on='energy'] > [data-g='energy'],
+.d-glow[data-on='profile'] > [data-g='profile'] { opacity: 1; }
+:root:has(body.d-home) { background: var(--color-cream); }
+body.d-home { background: transparent; }
+
+/* Overloaded Pebble shivers (DActor shivers). */
+.is-shiver { animation: d-shiver 0.18s linear infinite; }
+@keyframes d-shiver { 0%, 100% { translate: 0 0; } 25% { translate: -1.2px 0; } 75% { translate: 1.2px 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .pebble .pb-eye, .pebble .pb-pupil, .d-squash, .is-shiver { animation: none; }
 }
