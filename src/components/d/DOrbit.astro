@@ -1,0 +1,153 @@
+---
+// The homepage hero art: Flow D's landing page (DLandingPage). Pebble sleeps,
+// its eyes pop open, two orbit rings scale in, then the nine stickers fly in
+// from off screen and keep orbiting. CSS only; reduced motion shows the end.
+import Pebble from './Pebble.astro';
+
+// Same stickers, rings and starting angles (radians) as the app.
+const orbiters = [
+  { art: 'heart', ring: 1, angle: -2.2, size: 44 },
+  { art: 'watch', ring: 1, angle: -0.6, size: 46 },
+  { art: 'run', ring: 0, angle: -1.2, size: 38 },
+  { art: 'chart', ring: 0, angle: 2.75, size: 38 },
+  { art: 'bed', ring: 1, angle: 0.55, size: 42 },
+  { art: 'bolt', ring: 0, angle: 1.55, size: 38 },
+  { art: 'flame', ring: 1, angle: 2.3, size: 40 },
+  { art: 'moon', ring: 1, angle: -3.6, size: 40 },
+  { art: 'rings', ring: 0, angle: 0.2, size: 38 },
+];
+// The box is the outer ring (the app's full 390 pt width): ring radii 33% and
+// 50% of it; the stickers fly in from 130% out (the app's w * 1.3).
+const radii = [33, 50];
+const slot = (o: (typeof orbiters)[number], i: number) => {
+  const size = (o.size / 390) * 100;
+  const pct = (n: number) => `${((n / size) * 100).toFixed(1)}%`;
+  return `--a:${o.angle}rad;--size:${size.toFixed(2)}%;--to:${pct(radii[o.ring])};--from:${pct(130)};--delay:${(1.25 + i * 0.07).toFixed(2)}s`;
+};
+---
+
+<div class="d-orbit" aria-hidden="true">
+  <span class="d-orbit__ring" style="--r:66%;--d:0s"></span>
+  <span class="d-orbit__ring" style="--r:100%;--d:0.1s"></span>
+  {[0, 1].map((ring) => (
+    <div class={`d-orbit__spin d-orbit__spin--${ring}`}>
+      {orbiters.map((o, i) => o.ring === ring && (
+        <div class="d-orbit__slot" style={slot(o, i)}>
+          <div class="d-orbit__fly">
+            <div class="d-orbit__up">
+              <div class="d-orbit__counter">
+                <img src={`/app-ui/d/icon_${o.art}.webp`} alt="" width="80" height="80" decoding="async" style={`--w:${i}`} />
+              </div>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  ))}
+  <div class="d-orbit__pebble">
+    <div class="d-wake">
+      <Pebble mood="calm" face="asleep" still class="d-wake__asleep" />
+      <Pebble mood="calm" face="happy" class="d-wake__awake" />
+    </div>
+    <span class="d-orbit__shadow"></span>
+  </div>
+</div>
+
+<style>
+  .d-orbit {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1;
+    container-type: inline-size;
+  }
+  .d-orbit__ring {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: var(--r);
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    border-radius: 50%;
+    border: 1.5px solid rgb(30 42 59 / 0.08);
+    animation: d-ring-in 0.9s cubic-bezier(0.34, 1.3, 0.64, 1) both;
+    animation-delay: calc(0.8s + var(--d));
+  }
+  @keyframes d-ring-in { from { scale: 0.6; opacity: 0; } }
+
+  /* Each ring turns at the app's speed: inner 0.11 rad/s, outer -0.07 rad/s. */
+  .d-orbit__spin { position: absolute; inset: 0; animation: d-spin 57.1s linear infinite; }
+  .d-orbit__spin--1 { animation-duration: 89.8s; animation-direction: reverse; }
+  @keyframes d-spin { to { rotate: 360deg; } }
+
+  .d-orbit__slot {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: var(--size);
+    aspect-ratio: 1;
+    margin: calc(var(--size) / -2) 0 0 calc(var(--size) / -2);
+    rotate: var(--a);
+  }
+  /* Fly in along the slot's radius from well outside the frame. */
+  .d-orbit__fly {
+    width: 100%;
+    height: 100%;
+    translate: var(--to) 0;
+    animation: d-fly 0.9s cubic-bezier(0.215, 0.61, 0.355, 1) both;
+    animation-delay: var(--delay);
+  }
+  @keyframes d-fly {
+    from { translate: var(--from) 0; opacity: 0; }
+  }
+  /* Keep each sticker upright while its ring turns, with a little wobble. */
+  .d-orbit__up { width: 100%; height: 100%; rotate: calc(var(--a) * -1); }
+  .d-orbit__counter { width: 100%; height: 100%; }
+  .d-orbit__spin--0 .d-orbit__counter { animation: d-spin 57.1s linear infinite reverse; }
+  .d-orbit__spin--1 .d-orbit__counter { animation: d-spin 89.8s linear infinite; }
+  .d-orbit__up img {
+    width: 100%;
+    height: 100%;
+    animation: d-wobble 4.8s ease-in-out infinite;
+    animation-delay: calc(var(--w) * -0.7s);
+  }
+  @keyframes d-wobble { 0%, 100% { rotate: -8deg; } 50% { rotate: 8deg; } }
+
+  .d-orbit__pebble {
+    position: absolute;
+    left: 20%;
+    top: 18%;
+    width: 60%;
+    aspect-ratio: 1;
+  }
+  .d-orbit__shadow {
+    position: absolute;
+    left: 50%;
+    bottom: -3%;
+    width: 48%;
+    height: 5%;
+    translate: -50% 0;
+    border-radius: 50%;
+    background: rgb(30 42 59 / 0.1);
+    filter: blur(2px);
+    z-index: -1;
+  }
+  .d-wake { position: relative; width: 100%; height: 100%; transform-origin: 50% 97%; animation: d-wake-hop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.75s both, d-breathe 4.2s ease-in-out 1.6s infinite; }
+  .d-wake :global(.pebble) { position: absolute; inset: 0; }
+  .d-wake :global(.d-wake__awake) { opacity: 0; animation: d-show 0.01s linear 0.78s forwards; }
+  .d-wake :global(.d-wake__asleep) { animation: d-hide 0.01s linear 0.78s forwards; }
+  @keyframes d-show { to { opacity: 1; } }
+  @keyframes d-hide { to { opacity: 0; } }
+  @keyframes d-wake-hop {
+    0% { scale: 1 1; }
+    20% { scale: 1.08 0.9; }
+    50% { scale: 0.95 1.07; translate: 0 -4%; }
+    100% { scale: 1 1; translate: 0 0; }
+  }
+  @keyframes d-breathe { 0%, 100% { scale: 1 1; } 50% { scale: 1.012 0.985; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .d-orbit *, .d-orbit :global(*) { animation: none !important; }
+    .d-wake :global(.d-wake__asleep) { opacity: 0; }
+    .d-wake :global(.d-wake__awake) { opacity: 1; }
+  }
+</style>

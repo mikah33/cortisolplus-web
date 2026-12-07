@@ -1,0 +1,37 @@
+---
+// Pebble the astronaut (Flow D's paywall art, DScenes): helmet, star eyes,
+// a heart balloon and sparkles, drifting in a soft periwinkle glow.
+import Pebble from './Pebble.astro';
+---
+
+<div class="d-astro" aria-hidden="true">
+  <span class="d-astro__trail" style="--i:0"></span><span class="d-astro__trail" style="--i:1"></span><span class="d-astro__trail" style="--i:2"></span>
+  <div class="d-astro__pebble"><Pebble mood="calm" face={{ starEyes: true, mouth: 'open' }} props={['helmet']} /></div>
+  <svg class="d-astro__balloon" viewBox="0 0 60 120"><path d="M30 46 C26 70 38 86 24 118" fill="none" stroke="#a9adbb" stroke-width="2" /><path d="M30 46 C10 32 2 18 12 8 C20 0 28 4 30 12 C32 4 40 0 48 8 C58 18 50 32 30 46Z" fill="#ff5a73" /><path d="M14 14 a8 8 0 0 1 8 -6" fill="none" stroke="#fff" stroke-opacity="0.7" stroke-width="3" stroke-linecap="round" /></svg>
+  {[[14, 22, 1.2], [82, 64, 1], [70, 14, 0.8], [24, 74, 0.7], [90, 30, 0.6]].map(([x, y, s], i) => (
+    <svg class="d-astro__spark" style={`left:${x}%;top:${y}%;--s:${s};--i:${i}`} viewBox="0 0 20 20"><path d="M10 0 Q11.6 8.4 20 10 Q11.6 11.6 10 20 Q8.4 11.6 0 10 Q8.4 8.4 10 0Z" fill="#ffc94d" /></svg>
+  ))}
+</div>
+
+<style>
+  .d-astro {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background:
+      radial-gradient(80% 90% at 30% 0%, rgb(160 175 233 / 0.55), transparent 75%),
+      radial-gradient(60% 70% at 90% 20%, rgb(143 214 180 / 0.4), transparent 70%),
+      var(--color-cream);
+  }
+  .d-astro__pebble { position: absolute; left: 50%; top: 50%; width: 42%; aspect-ratio: 1; translate: -50% -46%; animation: d-drift-a 6s ease-in-out infinite; }
+  @keyframes d-drift-a { 50% { translate: -50% -52%; rotate: 4deg; } }
+  .d-astro__balloon { position: absolute; left: 66%; top: 6%; width: 11%; animation: d-drift-b 5s ease-in-out infinite; transform-origin: 40% 100%; }
+  @keyframes d-drift-b { 50% { rotate: 6deg; translate: 0 -4px; } }
+  .d-astro__trail { position: absolute; left: 12%; top: calc(56% + var(--i) * 6%); width: 22%; height: 0.5rem; border-radius: 999px; background: rgb(160 175 233 / 0.55); rotate: -22deg; animation: d-trail 2.4s ease-in-out infinite; animation-delay: calc(var(--i) * -0.6s); }
+  @keyframes d-trail { 50% { translate: -6px 3px; opacity: 0.5; } }
+  .d-astro__spark { position: absolute; width: calc(1.25rem * var(--s)); animation: d-twinkle 2.2s ease-in-out infinite; animation-delay: calc(var(--i) * -0.5s); }
+  @keyframes d-twinkle { 50% { scale: 0.5; opacity: 0.6; } }
+  @media (prefers-reduced-motion: reduce) {
+    .d-astro *, .d-astro :global(*) { animation: none !important; }
+  }
+</style>

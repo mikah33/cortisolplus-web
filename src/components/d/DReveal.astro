@@ -1,0 +1,33 @@
+---
+// Flow D's entrances on every page: [data-reveal] stacks blur in line by line,
+// [data-pop] springs in and [data-peek] rises from the bottom when their
+// section (or the element itself) scrolls into view. Also numbers each
+// reveal child (--i) so the lines come in one after another. BaseLayout sets
+// html[data-anim]; with reduced motion nothing is hidden in the first place.
+---
+
+<script>
+  declare global { interface Window { __dReveal?: boolean } }
+  let io: IntersectionObserver | undefined;
+  function initReveal() {
+    window.__dReveal = true;
+    io?.disconnect();
+    io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        e.target.classList.add('is-in');
+        io!.unobserve(e.target);
+      }
+    }, { rootMargin: '0px 0px -12% 0px', threshold: 0.15 });
+    document.querySelectorAll<HTMLElement>('[data-reveal], [data-reveal-group], [data-pop]:not([data-reveal-group] [data-pop])').forEach((el) => {
+      if (el.hasAttribute('data-reveal')) {
+        [...el.children].forEach((c, i) => {
+          const child = c as HTMLElement;
+          if (!child.style.getPropertyValue('--i')) child.style.setProperty('--i', String(i));
+        });
+      }
+      io!.observe(el);
+    });
+  }
+  document.addEventListener('astro:page-load', initReveal);
+</script>

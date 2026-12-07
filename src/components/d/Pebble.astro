@@ -1,0 +1,18 @@
+---
+// Pebble, drawn in code exactly like the app (src/lib/pebble.ts).
+import { pebbleSVG, type PebbleMood, type PebbleFace, type PebbleFaceName, type PebbleProp } from '../../lib/pebble';
+
+interface Props {
+  mood?: PebbleMood;
+  face?: PebbleFace | PebbleFaceName;
+  props?: PebbleProp[];
+  class?: string;
+  /** Turn off blinking and glancing. */
+  still?: boolean;
+  label?: string;
+}
+const { mood = 'calm', face, props = [], class: className = '', still = false, label } = Astro.props;
+const svg = pebbleSVG({ mood, face, props, label, className: [still ? 'no-life' : '', className].join(' ').trim() });
+---
+
+<Fragment set:html={svg} />
