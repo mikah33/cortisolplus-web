@@ -17,7 +17,7 @@ import DInsights from '../components/d/DInsights.astro';
 import DWatch from '../components/d/DWatch.astro';
 import DAstronaut from '../components/d/DAstronaut.astro';
 import reviewsData from '../data/reviews.json';
-import { PLANS, PERKS } from '../components/start/content';
+import { PERKS } from '../components/start/content';
 import { SITE, SOCIAL_PROFILES, APP_RATING, PUBLISHER } from '../consts';
 
 const homeSchema = [
@@ -61,14 +61,9 @@ const faqs = [
   { q: 'Does Cortisol+ measure cortisol?', a: 'No. No watch can. Cortisol+ reads HRV, resting heart rate and sleep from your watch and turns them into a wellness score. It is not a lab test or a diagnosis. <a href="/how-it-works/">See how the score works</a>.' },
   { q: 'Which watches does it work with?', a: 'Apple Watch with an iPhone on iOS 17 or later, and Wear OS watches through Health Connect on Android. Fitbit support through Health Connect is on the way. <a href="/stress/apple-watch/">What Apple Watch can track</a>.' },
   { q: 'What are Pebble, Ripple and Bloom?', a: 'Your watch companion. Pick one and it sits on your watch face: calm when your stress score is low, worried when it runs high, so you can read your day at a glance.' },
-  { q: 'How much does it cost?', a: 'The app is free to download. Analysis needs Pro or an eligible trial. On the web, Pro is $12.99 a week or $59.99 a year; in the app, prices and trial terms are shown before you buy. Cancel anytime.' },
   { q: 'Is anything free?', a: 'Yes. The <a href="/tools/">check-ins</a> on this site and the <a href="/resources/stress-sleep-journal/">printable stress and sleep journal</a> are free, no sign-up needed.' },
 ];
 
-const weekly = PLANS.weekly.price;
-const yearly = PLANS.yearly.price;
-const savePct = Math.round((1 - yearly / (weekly * 52)) * 100);
-const money = (n: number) => `$${n.toFixed(2)}`;
 const checkedOn = new Date(`${APP_RATING.lastChecked}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 
 // Matches /how-it-works/: the score starts from population defaults, blends
@@ -326,12 +321,13 @@ const steps = [
       </div>
     </section>
 
-    <!-- PRO — the same plans and wording as the onboarding paywall -->
+    <!-- PRO — what's in the app and the way in. No prices on the landing page
+         (Dec 7 2026): plans and prices are shown in /start/ and in the app. -->
     <section id="plans" class="home-sec mt-14 mb-4 lg:mt-28" data-glow-section="sleep" aria-labelledby="plans-heading">
       <div class="app-card overflow-hidden lg:grid lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:gap-x-4">
         <div class="lg:col-start-1 lg:row-start-1"><DAstronaut /></div>
         <div class="px-5 pb-5 lg:contents">
-          <!-- Desktop: perks under the art on the left, plans and CTA on the right. -->
+          <!-- Desktop: perks under the art on the left, the CTA on the right. -->
           <div class="contents lg:block lg:col-start-1 lg:row-start-2 lg:px-10 lg:pb-10">
           <div class="flex justify-center -mt-3 relative"><RatingBadge size="sm" label="App Store" /></div>
           <h2 id="plans-heading" class="d-title mt-3 text-center text-[1.875rem]">Everything in Cortisol+ Pro</h2>
@@ -349,28 +345,14 @@ const steps = [
           </ul>
           </div>
           <div class="contents lg:block lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:self-center lg:py-10 lg:pr-10 lg:pl-6">
-          <div class="mt-6 grid grid-cols-2 gap-3 lg:mt-0">
-            <div class="relative rounded-[1.375rem] border-[2.5px] border-transparent bg-[color:var(--color-cream)] px-3 pb-3 pt-6">
-              <span class="absolute -top-3.5 left-3 rounded-full bg-white px-3 py-1 text-[13px] font-extrabold shadow-sm">Popular</span>
-              <div class="text-sm font-extrabold">Weekly</div>
-              <div class="mt-1 text-2xl font-extrabold tabular-nums">{money(weekly)}<span class="text-sm">/wk</span></div>
-              <div class="text-xs font-semibold text-[color:var(--color-ink-muted)]">billed weekly</div>
-            </div>
-            <div class="relative rounded-[1.375rem] border-[2.5px] border-[color:var(--color-teal)] bg-white px-3 pb-3 pt-6 shadow-[0_8px_18px_rgb(30_42_59/0.1)]">
-              <span class="absolute -top-3.5 left-3 rounded-full bg-[color:var(--color-teal)] px-3 py-1 text-[13px] font-extrabold text-white shadow-sm">Save {savePct}%</span>
-              <div class="text-sm font-extrabold">Yearly</div>
-              <div class="mt-1 text-2xl font-extrabold tabular-nums">{money(yearly / 12)}<span class="text-sm">/mo</span></div>
-              <div class="text-xs font-semibold text-[color:var(--color-ink-muted)]">{money(yearly)} billed yearly</div>
-            </div>
-          </div>
-          <p class="mt-5 text-center text-sm font-bold text-[color:var(--color-ink)]/70">Cancel anytime. No commitment.</p>
-          <a href="/start/" class="app-btn mt-3 w-full">Build my plan ›</a>
+          <p class="mt-6 text-center text-lg font-extrabold leading-snug lg:mt-0">Answer a few questions and get your stress plan in about a minute.</p>
+          <a href="/start/" class="app-btn mt-4 w-full">Build my plan ›</a>
           <div class="mt-5 flex items-center gap-3 text-xs font-bold text-[color:var(--color-ink-muted)]" aria-hidden="true">
-            <span class="h-px flex-1 bg-[color:var(--color-surface-2)]"></span>or download free<span class="h-px flex-1 bg-[color:var(--color-surface-2)]"></span>
+            <span class="h-px flex-1 bg-[color:var(--color-surface-2)]"></span>or download the app<span class="h-px flex-1 bg-[color:var(--color-surface-2)]"></span>
           </div>
           <div class="mt-3"><GetAppButton variant="light" /></div>
           <p class="mt-3 text-center text-xs leading-relaxed text-[color:var(--color-ink-muted)]">
-            Web prices. Plans renew every week or year until you cancel. The app is free to download; analysis needs Pro. Cortisol+ doesn't measure cortisol or diagnose any condition.
+            Cortisol+ doesn't measure cortisol or diagnose any condition.
           </p>
           </div>
         </div>
