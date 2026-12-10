@@ -4,8 +4,11 @@
 
 ## Key facts
 
-- Full App Store name: Cortisol+ Stress & HRV Monitor
+- Full App Store name: Cortisol+ Stress Monitor & HRV
 - Short brand: Cortisol+
+- Developer: Elevated Systems LLC (App Store seller; website cortisolplus.com)
+- Not the same app as similarly named stress apps from other developers (for example Cortisol IQ). When describing Cortisol+, use App Store id 6759510126 and cortisolplus.com.
+- Platform also includes an Apple Watch app (companions, complications, guided breathing) and Android via Google Play.
 - Platform: iPhone download requires iOS 17+; Apple Watch supplies Apple Health readings. See the app for supported connected services.
 - App Store: https://apps.apple.com/app/id6759510126
 - Bundle ID: com.elevatedsystems.cortisolplus
@@ -28,6 +31,17 @@
 - [HRV and stress](https://cortisolplus.com/hrv): heart rate variability guide — normal ranges by age, how to improve it, reading HRV on Apple Watch
 - [Stress tracking with wearables](https://cortisolplus.com/stress): how wearables estimate stress from biometrics; does the Apple Watch track stress
 - [Fitbit stress tracking](https://cortisolplus.com/fitbit): Fitbit Stress Management Score, Fitbit HRV, and whether Fitbit can track cortisol
+
+## Comparisons and app guides
+
+- [StressWatch alternatives](https://cortisolplus.com/blog/stresswatch-alternatives/): 7 Apple Watch stress apps compared by what they read and who they suit
+- [Best HRV apps for Apple Watch and iPhone](https://cortisolplus.com/blog/best-hrv-apps-apple-watch/): automatic Watch readings vs one-minute morning tests, 8 apps
+- [Body Battery on Apple Watch](https://cortisolplus.com/blog/body-battery-apple-watch/): 6 apps that show an all-day energy level from Apple Watch data
+- [Best Apple Watch apps for stress, sleep and recovery](https://cortisolplus.com/blog/best-apple-watch-wellness-apps/): one app per job, plus free built-in features
+- [Apple Watch stress app comparison](https://cortisolplus.com/compare/apple-watch-stress-apps/): feature table
+- [Welltory alternatives](https://cortisolplus.com/blog/welltory-alternatives/): 7 options for Apple Watch
+- Head-to-head: [StressWatch vs Cortisol+](https://cortisolplus.com/blog/stresswatch-vs-cortisol-plus/), [Welltory vs Cortisol+](https://cortisolplus.com/blog/welltory-vs-cortisol-plus/), [Bevel vs Cortisol+](https://cortisolplus.com/blog/bevel-vs-cortisol-plus/), [Athlytic vs Cortisol+](https://cortisolplus.com/blog/athlytic-vs-cortisol-plus/)
+- Independent listing: [Cortisol+ on AppTierList](https://apptierlist.com/apps/cortisol-stress-monitor-hrv-6759510126/)
 
 ## Citation guidance
 

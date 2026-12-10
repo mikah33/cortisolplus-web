@@ -144,6 +144,12 @@ const legal = groups.find((g) => g.title === 'Legal')?.links ?? [];
         <a href={SITE.youtube} class="rounded-full bg-[color:var(--color-surface-2)] px-3.5 py-2">YouTube</a>
         <a href={SITE.tiktok} target="_blank" rel="noopener" class="rounded-full bg-[color:var(--color-surface-2)] px-3.5 py-2">TikTok {SITE.tiktokHandle}</a>
       </div>
+      <!-- App directory listings (badges are their ownership checks; keep the markup as issued) -->
+      <div class="mt-4 flex flex-wrap items-center gap-3">
+        <span class="text-xs font-semibold text-[color:var(--color-ink-muted)]">Listed on</span>
+        <a href="https://apptierlist.com/apps/cortisol-stress-monitor-hrv-6759510126/?from=badge"><img src="https://apptierlist.com/badge/cortisol-stress-monitor-hrv-6759510126.svg?style=general&k=atl-q4pwvp" alt="Cortisol+ Stress Monitor &amp; HRV on AppTierList" height="32" style="width:auto;height:32px;max-width:none"></a>
+        <a href="https://theusefulmedia.com/apps/api/go/r/1055-077177ae"><img src="https://theusefulmedia.com/apps/api/badge/r/1055-077177ae.svg" alt="In review on The Useful Apps" width="180" height="48"></a>
+      </div>
     </div>
 
     <!-- Legal and fine print, last -->
