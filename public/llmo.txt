@@ -16,7 +16,7 @@
 ## App identity
 
 - Short name: Cortisol+
-- Full App Store name: Cortisol+ Stress & HRV Monitor
+- Full App Store name: Cortisol+ Stress Monitor & HRV
 - Bundle ID: com.elevatedsystems.cortisolplus
 - Category: Health & Fitness
 - App Store: https://apps.apple.com/app/id6759510126
