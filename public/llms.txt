@@ -20,6 +20,8 @@
 
 ## Documentation
 
+Every page has a Markdown copy: add `index.md` to its URL (for example https://cortisolplus.com/how-it-works/index.md).
+
 - [How can I better track my cortisol?](https://cortisolplus.com/cortisol/track/): distinguish laboratory testing, daily logs and wearable signals
 - [How to track cortisol levels at home](https://cortisolplus.com/cortisol/test/): saliva and urine collection, clinical context and test limitations
 

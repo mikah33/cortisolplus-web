@@ -36,7 +36,7 @@ const faqs: FAQItem[] = [
     a: "Fitbit does not measure a stress hormone. It infers physical signs of stress from sensor data your device already collects: heart rate, heart-rate variability (HRV), electrodermal activity (EDA) on supported devices, and sleep. These signals reflect your autonomic nervous system, which shifts toward 'fight or flight' under strain. Fitbit combines more than 10 factors into a daily Resilience rating (formerly the 1–100 Stress Management Score).",
   },
   {
-    q: 'What is the EDA sensor on Fitbit?',
+    q: 'What is an EDA scan on Fitbit?',
     a: "EDA stands for electrodermal activity. The sensor detects tiny changes in the sweat level of your skin, which is controlled by the sympathetic nervous system. Charge 5, Charge 6 and Sense support on-demand EDA scans; Fitbit Sense devices and Pixel Watch 2 and later use continuous EDA (cEDA) for Body Responses.",
   },
   {
@@ -66,7 +66,7 @@ const toc = [
   { id: 'how-to-track-stress', label: 'How to track stress levels on Fitbit' },
   { id: 'does-fitbit-track-stress', label: 'Does Fitbit track stress?' },
   { id: 'how-fitbit-measures-stress', label: 'How does Fitbit measure stress?' },
-  { id: 'eda-sensor', label: 'What is the EDA sensor on Fitbit?' },
+  { id: 'eda-sensor', label: 'What is an EDA scan on Fitbit?' },
   { id: 'good-eda-score', label: 'What is a good EDA score on Fitbit?' },
   { id: 'resilience', label: 'Resilience (the old Stress Management Score)' },
   { id: 'limits', label: 'What Fitbit stress tracking can’t tell you' },
@@ -183,14 +183,17 @@ const proseCard = `app-card px-5 py-6 sm:px-8 sm:py-8 prose prose-base sm:prose-
 
       <ZenPicture src="/app-ui/start/zen_watch.webp" caption="Heart rate, HRV, skin sweat and sleep: the four signals behind Fitbit's stress features." />
 
-      <h2 id="eda-sensor">What is the EDA sensor on Fitbit?</h2>
-      <p>EDA stands for <strong>electrodermal activity</strong>. In Google's words, it's "tiny changes in the sweat level of your skin." Your "fight or flight" system controls your sweat glands. So these changes can show trends in how your body responds to stress (<a href="https://www.fitbit.com/content/assets/help/manuals/manual_charge_5_en_US.pdf">Fitbit Charge 5 manual</a>).</p>
+      <h2 id="eda-sensor">What is an EDA scan on Fitbit?</h2>
+      <p><strong>An EDA scan is a short, still reading of your skin's sweat response that Fitbit uses as a sign of stress.</strong> EDA stands for <strong>electrodermal activity</strong>. In Google's words, it's "tiny changes in the sweat level of your skin." Your "fight or flight" system controls your sweat glands. So these changes can show trends in how your body responds to stress (<a href="https://www.fitbit.com/content/assets/help/manuals/manual_charge_5_en_US.pdf">Fitbit Charge 5 manual</a>).</p>
       <p>On devices with an EDA sensor, such as Fitbit Sense and Charge 5 and later, you can run an EDA Scan by holding the device still with your hand or fingers. More responses during a scan can mean a more reactive stress state.</p>
       <p>Fitbit uses EDA in two ways:</p>
       <ul>
         <li><strong>Spot-check EDA scans</strong> run when you start them, on Charge 5, Charge 6 and Sense. Google says these results now stay on the device and no longer sync to the phone app.</li>
         <li><strong>Continuous EDA (cEDA)</strong> on the Sense series and Pixel Watch 2 and later runs in the background and powers Body Responses (<a href="https://support.google.com/googlehealth/answer/14237928?hl=en">Google Health Help</a>).</li>
       </ul>
+
+      <h3 id="eda-scan-charge-6">How to do an EDA scan on Fitbit Charge 6</h3>
+      <p>On Charge 6, open the EDA Scan app on the tracker, then rest your fingers on the sides of the device and keep still until the scan ends. You'll see how many EDA responses it counted. Charge 5 and the Sense series work the same way; Sense uses your palm over the screen. Since these results stay on the device, note the count yourself if you want to compare scans.</p>
 
       <h2 id="good-eda-score">What is a good EDA score on Fitbit?</h2>
       <p><strong>Fitbit doesn't define a "good" EDA score or a target number of responses.</strong></p>

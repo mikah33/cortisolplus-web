@@ -28,6 +28,7 @@ const fullTitle = title === SITE.title ? title : `${title} | ${SITE.name}`;
 <title>{fullTitle}</title>
 <meta name="description" content={description} />
 <link rel="canonical" href={canonical} />
+{!noindex && Astro.url.pathname.endsWith('/') && <link rel="alternate" type="text/markdown" href={`${Astro.url.pathname}index.md`} />}
 {noindex && <meta name="robots" content="noindex,nofollow" />}
 
 <meta property="og:type" content="website" />
