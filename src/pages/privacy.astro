@@ -1,15 +1,36 @@
 ---
-import ArticleLayout from '../layouts/ArticleLayout.astro';
+import LegalLayout from '../layouts/LegalLayout.astro';
 import { PUBLISHER } from '../consts';
 ---
 
-<ArticleLayout
+<LegalLayout
   title="Privacy policy"
-  description="How Cortisol+ handles your biometric data: on-device processing, no data selling, opt-in cloud sync, and your rights under GDPR and CCPA — in plain English."
-  updated="2026-12-14"
-  hideDisclaimer={true}
+  description="How Cortisol+ handles your data: health numbers scored on your iPhone, optional Smarter Zen AI, no data selling, and your rights under GDPR and CCPA — in plain English."
+  lead="What Cortisol+ collects, what stays on your phone, and the choices you have. Written to be read, not skimmed past."
+  effective="2026-12-14"
+  current="privacy"
 >
-  <p><strong>Effective date: December 14, 2026.</strong></p>
+  <div slot="glance">
+    <span class="glance-icon" style="background:color-mix(in srgb, var(--color-calm) 20%, white);color:var(--color-calm-ink)"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M12 15.5c-1.8-1.3-3-2.4-3-3.8a1.6 1.6 0 0 1 3-.8 1.6 1.6 0 0 1 3 .8c0 1.4-1.2 2.5-3 3.8z"/></svg></span>
+    <h3>Your health data stays on your phone</h3>
+    <p>Apple Health and Oura numbers are read and scored on your iPhone. We don't upload them to our servers.</p>
+  </div>
+  <div slot="glance">
+    <span class="glance-icon" style="background:color-mix(in srgb, var(--color-balanced) 20%, white);color:var(--color-balanced-ink)"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span>
+    <h3>Smarter Zen is your choice</h3>
+    <p>Only if you turn it on do Zen's messages and a few summary numbers go to Google's Gemini to answer you. It's off until you agree.</p>
+  </div>
+  <div slot="glance">
+    <span class="glance-icon" style="background:color-mix(in srgb, var(--color-tense) 20%, white);color:var(--color-tense-ink)"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
+    <h3>We never sell your data</h3>
+    <p>Not to advertisers, insurers or employers. We measure our ads without any health data.</p>
+  </div>
+  <div slot="glance">
+    <span class="glance-icon" style="background:color-mix(in srgb, var(--color-overloaded) 20%, white);color:var(--color-overloaded-ink)"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></span>
+    <h3>Delete it whenever you like</h3>
+    <p>Delete your account and everything in it from the app, or <a href="/delete-account/">ask us by email</a>.</p>
+  </div>
+
   <p>
     This Privacy Policy describes how <strong>{PUBLISHER.name}</strong> ("we," "our," "us")
     collects, uses, and protects information when you use the Cortisol+ mobile app (the "App"),
@@ -40,7 +61,7 @@ import { PUBLISHER } from '../consts';
 
   <h2>3. Information we collect</h2>
 
-  <h3>3.1 Biometric data from Apple HealthKit (on-device only)</h3>
+  <h3>3.1 Biometric data from Apple HealthKit (processed on your device)</h3>
   <p>With your explicit consent, the App reads the following data types from Apple HealthKit:</p>
   <ul>
     <li>Heart rate, heart rate variability (HRV / SDNN, and RMSSD where available), resting heart rate, walking heart rate</li>
@@ -51,8 +72,10 @@ import { PUBLISHER } from '../consts';
     <li>Year of birth, if you allow it (used only to personalize baselines)</li>
   </ul>
   <p>
-    <strong>This data is processed entirely on your device.</strong>
-    It is never uploaded to our servers, never shared with third parties, and never used for advertising.
+    <strong>This data is processed on your device.</strong>
+    It is never uploaded to our servers to be stored, never sold, and never used for advertising. The only time any of it leaves your
+    iPhone is if you turn on Smarter Zen: then a few summary numbers travel with your Zen messages to Google's Gemini AI to write Zen's reply
+    (see <a href="#zen">section 3.7</a>).
     The App writes to Apple Health only when you ask it to: workouts and nights of sleep you log by hand, and breathing sessions saved as Mindful Minutes. It never changes or deletes data from other sources.
   </p>
 
@@ -68,8 +91,21 @@ import { PUBLISHER } from '../consts';
   </ul>
   <p>
     <strong>Google user data is processed on your device like HealthKit data. Access to it is read-only, and it is never sold or used for advertising.</strong>
-    You can disconnect Fitbit at any time in the App (Settings → Health Data) or revoke access at
+    You can disconnect Fitbit at any time in the App (Settings › Device) or revoke access at
     <a href="https://myaccount.google.com/permissions" rel="noopener">myaccount.google.com/permissions</a>.
+  </p>
+
+  <h3>3.1b Biometric data from Oura (optional)</h3>
+  <p>
+    If you choose Oura as your device, you sign in on Oura's own page and choose what to share. The App then reads, directly from Oura's
+    API on your iPhone: sleep sessions and stages, heart rate and heart rate variability, resting heart rate, blood oxygen (SpO₂),
+    daily activity and workouts, cardio fitness (VO₂ max / cardio age), and your age and sex if your Oura profile has them.
+  </p>
+  <p>
+    <strong>Oura data is processed on your device like HealthKit data, read-only, and never sold or used for advertising.</strong>
+    To connect, the one-time sign-in code Oura gives the App is exchanged for an access key through our server (Oura requires this
+    exchange to happen on a server); the key is stored in your iPhone's Keychain, and our server does not keep it or read your Oura data.
+    You can disconnect Oura at any time in the App (Settings › Device) or revoke access in your Oura account.
   </p>
 
   <h3>3.2 Account information (only if you create an account)</h3>
@@ -88,6 +124,11 @@ import { PUBLISHER } from '../consts';
     Apple provides us with anonymized transaction identifiers and subscription status only.
     On Android, subscriptions are processed by Google Play in the same way.
     We use RevenueCat to check subscription status; it receives your purchase receipts and an app user ID, not your payment details.
+  </p>
+  <p>
+    If you subscribe on cortisolplus.com instead, the payment is processed by Stripe through RevenueCat Web Billing. You enter your
+    card details on their secure checkout; we never see or store them. We receive the email address you give at checkout (to send
+    your receipt and the link that unlocks the App), your plan, and the purchase status.
   </p>
 
   <h3 id="analytics">3.4 Usage analytics and crash reports (App)</h3>
@@ -302,6 +343,8 @@ import { PUBLISHER } from '../consts';
     <li><strong>Google</strong> — Google Play and Health Connect on Android; Firebase for accounts, notifications, app configuration, usage analytics (Google Analytics for Firebase) and crash reports (Crashlytics); Gemini on Google Cloud for Smarter Zen (opt-in)</li>
     <li><strong>Anthropic</strong> — the AI that drafts and translates our support chat replies</li>
     <li><strong>RevenueCat and Superwall</strong> — subscription status and paywall screens</li>
+    <li><strong>Stripe</strong> — card payments for subscriptions bought on cortisolplus.com (through RevenueCat Web Billing)</li>
+    <li><strong>Oura</strong> — sleep and heart data, only if you connect an Oura ring (section 3.1b)</li>
     <li><strong>Meta Platforms</strong> — the Meta SDK, for advertising measurement (section 3.6)</li>
     <li><strong>AppsFlyer</strong> — advertising measurement on iPhone (section 3.6)</li>
   </ul>
@@ -330,4 +373,4 @@ import { PUBLISHER } from '../consts';
 <p>Google and Meta process permitted events under their own privacy policies. Browser protections and consent choices can limit reporting. An App Store click is not proof of an installation or purchase.</p>
 <h2>Delete your account</h2>
 <p>See our <a href="/delete-account/">account deletion instructions</a> to request removal of your Cortisol+ account and associated data.</p>
-</ArticleLayout>
+</LegalLayout>
