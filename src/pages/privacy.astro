@@ -7,7 +7,7 @@ import { PUBLISHER } from '../consts';
   title="Privacy policy"
   description="How Cortisol+ handles your data: health numbers scored on your iPhone, optional Smarter Zen AI, no data selling, and your rights under GDPR and CCPA — in plain English."
   lead="What Cortisol+ collects, what stays on your phone, and the choices you have. Written to be read, not skimmed past."
-  effective="2026-12-14"
+  effective="2026-12-15"
   current="privacy"
 >
   <div slot="glance">
@@ -18,7 +18,7 @@ import { PUBLISHER } from '../consts';
   <div slot="glance">
     <span class="glance-icon" style="background:color-mix(in srgb, var(--color-balanced) 20%, white);color:var(--color-balanced-ink)"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span>
     <h3>Smarter Zen is your choice</h3>
-    <p>Only if you turn it on do Zen's messages and a few summary numbers go to Google's Gemini to answer you. It's off until you agree.</p>
+    <p>Zen asks the first time you send him a message, and you can turn it off any time in Settings. Nothing goes to Google's Gemini unless you agree.</p>
   </div>
   <div slot="glance">
     <span class="glance-icon" style="background:color-mix(in srgb, var(--color-tense) 20%, white);color:var(--color-tense-ink)"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
@@ -42,7 +42,7 @@ import { PUBLISHER } from '../consts';
 
   <h2>1. Summary</h2>
   <ul>
-    <li><strong>Your biometric data stays on your device.</strong> We do not upload your Apple HealthKit data to our servers. The one exception is optional: if you turn on Smarter Zen, the few numbers Zen needs to answer you are sent with your messages to Google's Gemini AI (see <a href="#zen">section 3.7</a>).</li>
+    <li><strong>Your biometric data stays on your device.</strong> We do not upload your Apple HealthKit data to our servers. The one exception is optional: if you agree to Smarter Zen (Zen asks the first time you message him), the few numbers Zen needs to answer you are sent with your messages to Google's Gemini AI (see <a href="#zen">section 3.7</a>).</li>
     <li><strong>We do not sell your data — ever.</strong> Not to advertisers, insurers, employers, or third parties.</li>
     <li><strong>We measure our ads, not your health.</strong> The App includes Meta's SDK (and AppsFlyer on iPhone) so we can tell which ads lead to installs and subscriptions. Health readings are never part of this. See <a href="#ad-measurement">section 3.6</a>.</li>
     <li><strong>We count how the App is used, not what your body does.</strong> Google Analytics for Firebase and Crashlytics tell us which features are used and when the App crashes. They never receive health values, stress scores or anything you type (see <a href="#analytics">section 3.4</a>).</li>
@@ -74,7 +74,7 @@ import { PUBLISHER } from '../consts';
   <p>
     <strong>This data is processed on your device.</strong>
     It is never uploaded to our servers to be stored, never sold, and never used for advertising. The only time any of it leaves your
-    iPhone is if you turn on Smarter Zen: then a few summary numbers travel with your Zen messages to Google's Gemini AI to write Zen's reply
+    iPhone is if you agree to Smarter Zen: then a few summary numbers travel with your Zen messages to Google's Gemini AI to write Zen's reply
     (see <a href="#zen">section 3.7</a>).
     The App writes to Apple Health only when you ask it to: workouts and nights of sleep you log by hand, and breathing sessions saved as Mindful Minutes. It never changes or deletes data from other sources.
   </p>
@@ -178,8 +178,9 @@ import { PUBLISHER } from '../consts';
     If you talk to Zen instead of typing, your voice is turned into text on your iPhone; the recording never leaves it.
   </p>
   <p>
-    <strong>Smarter Zen (optional, off until you agree)</strong> lets Zen answer with Google's Gemini AI, so it works on any iPhone and in every language.
-    Before anything is sent, the App shows a card explaining what is shared and asks you to turn it on. With it on, each time you send Zen a message we send,
+    <strong>Smarter Zen (optional, asked the first time you message Zen)</strong> lets Zen answer with Google's Gemini AI, so it works on any iPhone and in every language.
+    The first time you send Zen a message, the App shows a card explaining what is shared and asks whether to use Smarter Zen. Nothing is sent until you agree;
+    if you don't, Zen answers on your iPhone instead. Once you agree, each time you send Zen a message we send,
     through our servers, to Gemini on Google Cloud (Vertex AI):
   </p>
   <ul>
@@ -194,8 +195,9 @@ import { PUBLISHER } from '../consts';
     crisis conversations, contact details or last names. We keep a count of messages per day to prevent abuse.
   </p>
   <p>
-    You can see and delete Zen's notes at any time in Settings → Support &amp; Info → About → What Zen remembers ("Forget Everything" deletes them all),
-    turn Smarter Zen off in the same place, and deleting your account deletes them too. Turning Smarter Zen off stops anything new being sent.
+    You can see and delete Zen's notes at any time in Settings → Support &amp; Info → About → What Zen remembers ("Forget Everything" deletes them all).
+    You can turn Smarter Zen on or off at any time in Settings → Support &amp; Info → About → Smarter Zen; turning it off stops anything new being sent.
+    Deleting your account deletes Zen's notes and chat summaries too.
   </p>
   <p>
     <strong>Support chat.</strong> When you message us through Settings → Support &amp; Info → FAQs → Report a Problem, your message and basic technical
@@ -234,7 +236,7 @@ import { PUBLISHER } from '../consts';
     <li><strong>Apple Inc., when you request a refund</strong> — if you ask Apple to refund a purchase made in the App, we (directly or through RevenueCat) may send Apple information about that purchase and your use of the App so Apple can evaluate your request: for example, account age, whether the premium content or features you bought were delivered and used, approximate time spent in the App, and your purchase and refund history with us. You agree to this sharing in our <a href="/terms">Terms of Service</a>. We never include HealthKit, Fitbit, or other health or biometric data.</li>
     <li><strong>Google</strong> — for Google Play distribution and subscription billing on Android</li>
     <li><strong>Meta Platforms and AppsFlyer</strong> — the limited advertising-measurement data described in section 3.6</li>
-    <li><strong>Google (Gemini on Google Cloud)</strong> — only if you turn on Smarter Zen: your Zen messages and the summary numbers listed in section 3.7, to write Zen's replies</li>
+    <li><strong>Google (Gemini on Google Cloud)</strong> — only if you agree to Smarter Zen: your Zen messages and the summary numbers listed in section 3.7, to write Zen's replies</li>
     <li><strong>Google (Firebase)</strong> — usage analytics and crash reports (section 3.4), with no health data</li>
     <li><strong>Anthropic</strong> — messages you send to our support chat, to draft and translate replies (section 3.7)</li>
     <li><strong>Cloud hosting providers</strong> — for storing account data (Cortisol+ accounts are hosted with Google Cloud / Firebase): your profile, activity totals of walks you record in the App (never the GPS route or heart data), and, if you use Smarter Zen, Zen's notes and chat summaries</li>
