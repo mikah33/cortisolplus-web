@@ -1,13 +1,15 @@
 ---
-import ArticleLayout from '../layouts/ArticleLayout.astro';
+import LegalLayout from '../layouts/LegalLayout.astro';
 import { PUBLISHER } from '../consts';
 ---
 
-<ArticleLayout
+<LegalLayout
   title="Delete your account"
   description="How to permanently delete your Cortisol+ account and all associated data — directly in the app, or by request if you've uninstalled. Processed within 30 days."
-  updated="2026-07-18"
-  hideDisclaimer={true}
+  lead="Delete your Cortisol+ account and everything in it yourself in the app, or ask us by email."
+  effective="2026-07-18"
+  updated="2026-12-14"
+  current="delete"
 >
   <p>
     This page explains how to permanently delete your <strong>Cortisol+</strong> account and all data
@@ -53,7 +55,8 @@ import { PUBLISHER } from '../consts';
   </p>
   <ul>
     <li>Your profile and username</li>
-    <li>Health and fitness data synced to the Cortisol+ cloud (cortisol scores, HRV, sleep, and related metrics)</li>
+    <li>Scores and stats you shared with friends</li>
+    <li>Zen's notes and chat summaries (if you used Smarter Zen)</li>
     <li>Walks and activity records</li>
     <li>Social posts, friend connections, and interactions</li>
     <li>Support messages and conversation history</li>
@@ -85,4 +88,4 @@ import { PUBLISHER } from '../consts';
     <strong>App:</strong> Cortisol+<br/>
     <strong>Developer:</strong> {PUBLISHER.legalName}
   </p>
-</ArticleLayout>
+</LegalLayout>

@@ -1,15 +1,36 @@
 ---
-import ArticleLayout from '../layouts/ArticleLayout.astro';
+import LegalLayout from '../layouts/LegalLayout.astro';
 import { PUBLISHER, SITE } from '../consts';
 ---
 
-<ArticleLayout
+<LegalLayout
   title="Terms of service"
-  description="Terms of use for Cortisol+. Subscription terms, no-refunds policy, medical disclaimer, acceptable use, limitation of liability, and your responsibilities."
-  updated="2026-11-06"
-  hideDisclaimer={true}
+  description="Terms of use for Cortisol+: what the app is and isn't, Zen's AI answers, subscriptions and refunds, acceptable use, and your responsibilities."
+  lead="The agreement between you and us when you use Cortisol+. The summary below is the short version; the full terms follow."
+  effective="2026-12-14"
+  current="terms"
 >
-  <p><strong>Effective date: November 6, 2026.</strong></p>
+  <div slot="glance">
+    <span class="glance-icon" style="background:color-mix(in srgb, var(--color-calm) 20%, white);color:var(--color-calm-ink)"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg></span>
+    <h3>A wellness app, not a medical device</h3>
+    <p>Your stress score is an estimate from your wearable, for general wellness. It isn't a diagnosis or a lab test.</p>
+  </div>
+  <div slot="glance">
+    <span class="glance-icon" style="background:color-mix(in srgb, var(--color-balanced) 20%, white);color:var(--color-balanced-ink)"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span>
+    <h3>Zen's answers are written by AI</h3>
+    <p>Helpful, but they can be wrong, and they're never medical advice. In an emergency, call your local emergency number.</p>
+  </div>
+  <div slot="glance">
+    <span class="glance-icon" style="background:color-mix(in srgb, var(--color-tense) 20%, white);color:var(--color-tense-ink)"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8M4 4v4h4M4 13a8 8 0 0 0 14.5 4.5L20 16M20 20v-4h-4"/></svg></span>
+    <h3>Subscriptions renew until you cancel</h3>
+    <p>Cancel at least 24 hours before the next renewal: in your Apple ID settings, Google Play, or from your web receipt.</p>
+  </div>
+  <div slot="glance">
+    <span class="glance-icon" style="background:color-mix(in srgb, var(--color-overloaded) 20%, white);color:var(--color-overloaded-ink)"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></span>
+    <h3>We don't give refunds ourselves</h3>
+    <p>Apple, Google or the law where you live may still give you one. <a href="#refunds">How refunds work</a>.</p>
+  </div>
+
   <p>
     These Terms of Service ("Terms") govern your use of the Cortisol+ mobile app (the "App"),
     the cortisolplus.com website (the "Website"), and any related services (together, the "Service"),
@@ -22,10 +43,11 @@ import { PUBLISHER, SITE } from '../consts';
 
   <h2>1. The Service — what it is and what it isn't</h2>
   <p>
-    Cortisol+ is a consumer wellness app that estimates your cortisol pattern using biometric
-    correlates from Apple Watch (heart rate variability, sleep stages, resting heart rate,
-    recovery balance, wrist temperature). It is intended for general wellness, education, and
-    self-tracking purposes.
+    Cortisol+ is a consumer wellness app. It gives you a stress score and related estimates
+    (such as energy, sleep and Bio Age) from signals your wearable records, such as heart rate variability,
+    sleep stages, resting heart rate, activity and wrist temperature, from Apple Watch (through Apple Health)
+    or an Oura ring. It also includes Zen, an in-app coach (section 2a), and breathing and other calm exercises.
+    It is intended for general wellness, education, and self-tracking purposes.
   </p>
   <p><strong>Cortisol+ is NOT:</strong></p>
   <ul>
@@ -38,7 +60,9 @@ import { PUBLISHER, SITE } from '../consts';
 
   <h2>2. Medical disclaimer</h2>
   <p>
-    The Service provides educational and wellness information only. Cortisol estimates are research-grade pattern indicators based on validated biometric correlates; they are not absolute values in clinical units (such as mcg/dL or nmol/L).
+    The Service provides educational and wellness information only. Stress scores and other estimates are pattern indicators
+    based on biometric signals; they do not measure cortisol or any other hormone, and they are not values in clinical units
+    (such as mcg/dL or nmol/L).
   </p>
   <p>
     <strong>Always consult a qualified healthcare provider for medical questions or concerns.</strong>
@@ -54,6 +78,20 @@ import { PUBLISHER, SITE } from '../consts';
     <strong>In a medical emergency, call your local emergency number (911 in the US) or go to the nearest emergency room.</strong>
     Do not rely on the Service for emergency notifications, diagnosis, or response.
   </p>
+
+  <h2>2a. Zen and other AI features</h2>
+  <p>
+    Zen's chat answers are generated by artificial intelligence: on your iPhone with Apple Intelligence, or, if you turn on
+    Smarter Zen, with Google's Gemini (see our <a href="/privacy/#zen">Privacy Policy</a> for what that shares). Our support chat
+    also uses AI to draft and translate replies, which our team can review.
+  </p>
+  <ul>
+    <li>AI answers can be incomplete, out of date or wrong. Check anything important, and don't rely on Zen for medical, legal or financial decisions.</li>
+    <li>Zen is a wellness coach for stress, sleep, recovery and the App. It is not a doctor, therapist or crisis service, and it does not diagnose or treat anything.</li>
+    <li>If you mention being in danger, Zen points you to crisis lines; it cannot contact anyone for you. In an emergency, call your local emergency number.</li>
+    <li>Smarter Zen is part of the premium subscription and has fair-use limits (for example, a number of messages per day) so it stays fast for everyone.</li>
+    <li>You may not use Zen to produce content unrelated to its purpose, or try to get around its safeguards (see section 6).</li>
+  </ul>
 
   <h2>3. Eligibility</h2>
   <p>To use the Service you must be at least 16 years old. By using the Service you represent that:</p>
@@ -77,7 +115,7 @@ import { PUBLISHER, SITE } from '../consts';
   <h2>5. Subscriptions, billing, and NO REFUNDS</h2>
   <p>
     Cortisol+ is free to download and use at a basic level. Advanced features are available through
-    a premium subscription billed through the Apple App Store or Google Play.
+    a premium subscription billed through the Apple App Store, Google Play, or our website (cortisolplus.com).
   </p>
 
   <h3>5.1 Billing and auto-renewal</h3>
@@ -89,9 +127,10 @@ import { PUBLISHER, SITE } from '../consts';
     <li>Cancellation takes effect at the end of the current paid period; you keep access until then</li>
     <li>If a free trial is offered, any unused portion is forfeited when you start a paid subscription</li>
     <li>If you subscribe on Android, Google Play handles billing, renewal, and cancellation instead of Apple, and you can manage your subscription in the Google Play app</li>
+    <li>If you subscribe on cortisolplus.com, your card is charged by Stripe through RevenueCat Web Billing at the price shown at checkout, and the subscription renews automatically at the end of each period until you cancel. You can cancel or manage it from the link in your receipt email, or in the App under Settings › Account › Manage Subscription. Cancelling at least 24 hours before the renewal date stops the next charge; you keep access until the end of the paid period</li>
   </ul>
 
-  <h3>5.2 No refunds</h3>
+  <h3 id="refunds">5.2 No refunds</h3>
   <p>
     <strong>All subscription fees and in-app purchases are non-refundable.</strong>
     We do not provide refunds, partial refunds, or credits for unused subscription periods, accidental
@@ -100,7 +139,8 @@ import { PUBLISHER, SITE } from '../consts';
   </p>
   <p>
     Because purchases are processed through the Apple App Store or Google Play, Apple or Google may,
-    at its sole discretion, issue refunds in accordance with its own policies. To request a refund of
+    at its sole discretion, issue refunds in accordance with its own policies. For subscriptions bought on our website,
+    email us if you believe you were charged in error. To request a refund of
     an App Store purchase from Apple, visit <a href="https://reportaproblem.apple.com" target="_blank" rel="noopener">reportaproblem.apple.com</a>.
     Apple makes the final decision on App Store refunds; we cannot issue a refund ourselves or reverse
     a denial. Google Play purchases are handled under
@@ -137,6 +177,7 @@ import { PUBLISHER, SITE } from '../consts';
     <li>Misrepresent the Service's output as medical advice, professional opinion, or a diagnostic result</li>
     <li>Use the Service to develop a competing product</li>
     <li>Bypass authentication, rate limits, or access controls</li>
+    <li>Try to make Zen ignore its instructions or safeguards, or use it to produce content unrelated to stress, sleep, wellbeing or the App</li>
     <li>Upload malicious code, exploit vulnerabilities, or attempt to disrupt the Service</li>
     <li>Use the Service in violation of any applicable law or regulation</li>
     <li>Impersonate any person or entity</li>
@@ -174,7 +215,8 @@ import { PUBLISHER, SITE } from '../consts';
 
   <h2>10. Third-party services and links</h2>
   <p>
-    The Service may link to or interoperate with third-party services (including Apple, the App Store, and HealthKit).
+    The Service may link to or interoperate with third-party services (including Apple, the App Store, HealthKit, Oura,
+    Google, and our payment and subscription providers).
     We are not responsible for the content, accuracy, availability, or practices of third-party services.
     Your use of third-party services is governed by their own terms and privacy policies.
   </p>
@@ -186,8 +228,8 @@ import { PUBLISHER, SITE } from '../consts';
     OR ACCURACY OF CONTENT.
   </p>
   <p>
-    We do not warrant that the Service will be uninterrupted, error-free, secure, or that cortisol estimates will
-    match clinical measurements. We do not warrant any specific health outcome from use of the Service.
+    We do not warrant that the Service will be uninterrupted, error-free, secure, that stress scores or other estimates will
+    match clinical measurements, or that AI answers will be accurate. We do not warrant any specific health outcome from use of the Service.
   </p>
   <p>
     Some jurisdictions do not allow exclusion of certain warranties; in those cases the foregoing exclusions apply
@@ -278,4 +320,4 @@ import { PUBLISHER, SITE } from '../consts';
     <strong>Operator:</strong> {PUBLISHER.name}<br/>
     <strong>Service URL:</strong> <a href={SITE.url}>{SITE.url.replace('https://', '')}</a>
   </p>
-</ArticleLayout>
+</LegalLayout>

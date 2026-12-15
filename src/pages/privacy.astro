@@ -1,15 +1,36 @@
 ---
-import ArticleLayout from '../layouts/ArticleLayout.astro';
+import LegalLayout from '../layouts/LegalLayout.astro';
 import { PUBLISHER } from '../consts';
 ---
 
-<ArticleLayout
+<LegalLayout
   title="Privacy policy"
-  description="How Cortisol+ handles your biometric data: on-device processing, no data selling, opt-in cloud sync, and your rights under GDPR and CCPA — in plain English."
-  updated="2026-11-24"
-  hideDisclaimer={true}
+  description="How Cortisol+ handles your data: health numbers scored on your iPhone, optional Smarter Zen AI, no data selling, and your rights under GDPR and CCPA — in plain English."
+  lead="What Cortisol+ collects, what stays on your phone, and the choices you have. Written to be read, not skimmed past."
+  effective="2026-12-14"
+  current="privacy"
 >
-  <p><strong>Effective date: November 2, 2026.</strong></p>
+  <div slot="glance">
+    <span class="glance-icon" style="background:color-mix(in srgb, var(--color-calm) 20%, white);color:var(--color-calm-ink)"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M12 15.5c-1.8-1.3-3-2.4-3-3.8a1.6 1.6 0 0 1 3-.8 1.6 1.6 0 0 1 3 .8c0 1.4-1.2 2.5-3 3.8z"/></svg></span>
+    <h3>Your health data stays on your phone</h3>
+    <p>Apple Health and Oura numbers are read and scored on your iPhone. We don't upload them to our servers.</p>
+  </div>
+  <div slot="glance">
+    <span class="glance-icon" style="background:color-mix(in srgb, var(--color-balanced) 20%, white);color:var(--color-balanced-ink)"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span>
+    <h3>Smarter Zen is your choice</h3>
+    <p>Only if you turn it on do Zen's messages and a few summary numbers go to Google's Gemini to answer you. It's off until you agree.</p>
+  </div>
+  <div slot="glance">
+    <span class="glance-icon" style="background:color-mix(in srgb, var(--color-tense) 20%, white);color:var(--color-tense-ink)"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
+    <h3>We never sell your data</h3>
+    <p>Not to advertisers, insurers or employers. We measure our ads without any health data.</p>
+  </div>
+  <div slot="glance">
+    <span class="glance-icon" style="background:color-mix(in srgb, var(--color-overloaded) 20%, white);color:var(--color-overloaded-ink)"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></span>
+    <h3>Delete it whenever you like</h3>
+    <p>Delete your account and everything in it from the app, or <a href="/delete-account/">ask us by email</a>.</p>
+  </div>
+
   <p>
     This Privacy Policy describes how <strong>{PUBLISHER.name}</strong> ("we," "our," "us")
     collects, uses, and protects information when you use the Cortisol+ mobile app (the "App"),
@@ -21,9 +42,10 @@ import { PUBLISHER } from '../consts';
 
   <h2>1. Summary</h2>
   <ul>
-    <li><strong>Your biometric data stays on your device.</strong> We do not upload your Apple HealthKit data to our servers.</li>
+    <li><strong>Your biometric data stays on your device.</strong> We do not upload your Apple HealthKit data to our servers. The one exception is optional: if you turn on Smarter Zen, the few numbers Zen needs to answer you are sent with your messages to Google's Gemini AI (see <a href="#zen">section 3.7</a>).</li>
     <li><strong>We do not sell your data — ever.</strong> Not to advertisers, insurers, employers, or third parties.</li>
     <li><strong>We measure our ads, not your health.</strong> The App includes Meta's SDK (and AppsFlyer on iPhone) so we can tell which ads lead to installs and subscriptions. Health readings are never part of this. See <a href="#ad-measurement">section 3.6</a>.</li>
+    <li><strong>We count how the App is used, not what your body does.</strong> Google Analytics for Firebase and Crashlytics tell us which features are used and when the App crashes. They never receive health values, stress scores or anything you type (see <a href="#analytics">section 3.4</a>).</li>
     <li><strong>You can delete the App and all on-device data at any time.</strong> If you have an account, you can delete it in-app.</li>
   </ul>
 
@@ -39,7 +61,7 @@ import { PUBLISHER } from '../consts';
 
   <h2>3. Information we collect</h2>
 
-  <h3>3.1 Biometric data from Apple HealthKit (on-device only)</h3>
+  <h3>3.1 Biometric data from Apple HealthKit (processed on your device)</h3>
   <p>With your explicit consent, the App reads the following data types from Apple HealthKit:</p>
   <ul>
     <li>Heart rate, heart rate variability (HRV / SDNN, and RMSSD where available), resting heart rate, walking heart rate</li>
@@ -50,8 +72,10 @@ import { PUBLISHER } from '../consts';
     <li>Year of birth, if you allow it (used only to personalize baselines)</li>
   </ul>
   <p>
-    <strong>This data is processed entirely on your device.</strong>
-    It is never uploaded to our servers, never shared with third parties, and never used for advertising.
+    <strong>This data is processed on your device.</strong>
+    It is never uploaded to our servers to be stored, never sold, and never used for advertising. The only time any of it leaves your
+    iPhone is if you turn on Smarter Zen: then a few summary numbers travel with your Zen messages to Google's Gemini AI to write Zen's reply
+    (see <a href="#zen">section 3.7</a>).
     The App writes to Apple Health only when you ask it to: workouts and nights of sleep you log by hand, and breathing sessions saved as Mindful Minutes. It never changes or deletes data from other sources.
   </p>
 
@@ -67,8 +91,21 @@ import { PUBLISHER } from '../consts';
   </ul>
   <p>
     <strong>Google user data is processed on your device like HealthKit data. Access to it is read-only, and it is never sold or used for advertising.</strong>
-    You can disconnect Fitbit at any time in the App (Settings → Health Data) or revoke access at
+    You can disconnect Fitbit at any time in the App (Settings › Device) or revoke access at
     <a href="https://myaccount.google.com/permissions" rel="noopener">myaccount.google.com/permissions</a>.
+  </p>
+
+  <h3>3.1b Biometric data from Oura (optional)</h3>
+  <p>
+    If you choose Oura as your device, you sign in on Oura's own page and choose what to share. The App then reads, directly from Oura's
+    API on your iPhone: sleep sessions and stages, heart rate and heart rate variability, resting heart rate, blood oxygen (SpO₂),
+    daily activity and workouts, cardio fitness (VO₂ max / cardio age), and your age and sex if your Oura profile has them.
+  </p>
+  <p>
+    <strong>Oura data is processed on your device like HealthKit data, read-only, and never sold or used for advertising.</strong>
+    To connect, the one-time sign-in code Oura gives the App is exchanged for an access key through our server (Oura requires this
+    exchange to happen on a server); the key is stored in your iPhone's Keychain, and our server does not keep it or read your Oura data.
+    You can disconnect Oura at any time in the App (Settings › Device) or revoke access in your Oura account.
   </p>
 
   <h3>3.2 Account information (only if you create an account)</h3>
@@ -88,12 +125,23 @@ import { PUBLISHER } from '../consts';
     On Android, subscriptions are processed by Google Play in the same way.
     We use RevenueCat to check subscription status; it receives your purchase receipts and an app user ID, not your payment details.
   </p>
-
-  <h3>3.4 Diagnostic data (opt-in)</h3>
   <p>
-    If you opt in, the App may send anonymized crash reports and aggregated usage metrics
-    (e.g., which features are used, error rates). This data does not contain biometric values
-    or personally identifying information.
+    If you subscribe on cortisolplus.com instead, the payment is processed by Stripe through RevenueCat Web Billing. You enter your
+    card details on their secure checkout; we never see or store them. We receive the email address you give at checkout (to send
+    your receipt and the link that unlocks the App), your plan, and the purchase status.
+  </p>
+
+  <h3 id="analytics">3.4 Usage analytics and crash reports (App)</h3>
+  <p>
+    The App uses Google Analytics for Firebase to count how features are used, and Firebase Crashlytics to report crashes.
+    They collect app events (for example, which screens are opened, which buttons and settings are tapped, how long a screen is open,
+    and whether a scan or a Zen answer worked), a pseudonymous app instance ID, and basic device information (device model,
+    operating system, app version, language and approximate region). Crash reports include technical details about the crash.
+  </p>
+  <p>
+    <strong>They never receive your health or biometric data, your stress scores, the text you type or say, your name or your email address.</strong>
+    For a few questions we record only a coarse, non-health category, such as the length range of a message rather than the message.
+    We use this to find bugs and to improve the App, not to advertise to you. Google processes it as our service provider under its own terms.
   </p>
 
   <h3>3.5 Website information</h3>
@@ -124,12 +172,44 @@ import { PUBLISHER } from '../consts';
     On iPhone, choose "Ask App Not to Track" when prompted, or turn off Settings → Privacy &amp; Security → Tracking.
   </p>
 
+  <h3 id="zen">3.7 Zen, the in-app coach, and support chat</h3>
+  <p>
+    <strong>Without Smarter Zen</strong>, Zen's chat runs on your iPhone with Apple Intelligence. Your questions, Zen's answers and your numbers stay on your device.
+    If you talk to Zen instead of typing, your voice is turned into text on your iPhone; the recording never leaves it.
+  </p>
+  <p>
+    <strong>Smarter Zen (optional, off until you agree)</strong> lets Zen answer with Google's Gemini AI, so it works on any iPhone and in every language.
+    Before anything is sent, the App shows a card explaining what is shared and asks you to turn it on. With it on, each time you send Zen a message we send,
+    through our servers, to Gemini on Google Cloud (Vertex AI):
+  </p>
+  <ul>
+    <li>your recent messages in that chat</li>
+    <li>your first name, if you gave one</li>
+    <li>a few summary numbers: your current stress score and level, 7-day average and trend, last night's sleep length and sleep score, HRV, resting heart rate and steps</li>
+  </ul>
+  <p>
+    Google processes this to write Zen's reply, as our service provider, and does not use it to train its AI models.
+    Zen also keeps short notes from these chats in your Cortisol+ account ("What Zen remembers": for example your routine or what helps you)
+    and a one-line summary of each chat, so later chats can pick up where you left off. Zen does not keep medications, diagnoses,
+    crisis conversations, contact details or last names. We keep a count of messages per day to prevent abuse.
+  </p>
+  <p>
+    You can see and delete Zen's notes at any time in Settings → Support &amp; Info → About → What Zen remembers ("Forget Everything" deletes them all),
+    turn Smarter Zen off in the same place, and deleting your account deletes them too. Turning Smarter Zen off stops anything new being sent.
+  </p>
+  <p>
+    <strong>Support chat.</strong> When you message us through Settings → Support &amp; Info → FAQs → Report a Problem, your message and basic technical
+    details about the App (such as app version and device model) are handled by our support system, which uses Anthropic's Claude AI to draft and translate
+    replies that our team can review. Anthropic processes this as our service provider and does not use it to train its models.
+  </p>
+
   <h2>4. How we use information</h2>
   <ul>
     <li>Compute your real-time cortisol score and surface biometric trends (on-device only)</li>
     <li>Deliver the features you've signed up for (insights, Zen mode, friend connections)</li>
     <li>Provide customer support when you contact us</li>
-    <li>Improve the App through aggregate, anonymized analytics (only with your opt-in consent)</li>
+    <li>Answer your questions in Zen's chat, and with Smarter Zen on, remember what helps you (section 3.7)</li>
+    <li>Find bugs and improve the App through usage analytics and crash reports (section 3.4)</li>
     <li>Measure which of our ads lead to installs and subscriptions (see section 3.6)</li>
     <li>Communicate important service changes, security notices, or required legal updates</li>
     <li>Detect and prevent fraud, abuse, and security incidents</li>
@@ -141,9 +221,9 @@ import { PUBLISHER } from '../consts';
   <h2>5. Legal bases (GDPR / UK GDPR)</h2>
   <p>If you are in the European Economic Area, United Kingdom, or Switzerland, we rely on the following lawful bases:</p>
   <ul>
-    <li><strong>Consent</strong> — for HealthKit access, diagnostic opt-in, and any optional features</li>
+    <li><strong>Consent</strong> — for HealthKit access, Smarter Zen, and any optional features</li>
     <li><strong>Contract</strong> — to provide the Service you sign up for</li>
-    <li><strong>Legitimate interest</strong> — for security, fraud prevention, basic service improvement, and measuring our advertising (where the law requires consent for ad measurement, we rely on consent instead)</li>
+    <li><strong>Legitimate interest</strong> — for security, fraud prevention, usage analytics and crash reports to improve the App, and measuring our advertising (where the law requires consent for ad measurement, we rely on consent instead)</li>
     <li><strong>Legal obligation</strong> — to comply with tax, accounting, and regulatory requirements</li>
   </ul>
 
@@ -154,7 +234,10 @@ import { PUBLISHER } from '../consts';
     <li><strong>Apple Inc., when you request a refund</strong> — if you ask Apple to refund a purchase made in the App, we (directly or through RevenueCat) may send Apple information about that purchase and your use of the App so Apple can evaluate your request: for example, account age, whether the premium content or features you bought were delivered and used, approximate time spent in the App, and your purchase and refund history with us. You agree to this sharing in our <a href="/terms">Terms of Service</a>. We never include HealthKit, Fitbit, or other health or biometric data.</li>
     <li><strong>Google</strong> — for Google Play distribution and subscription billing on Android</li>
     <li><strong>Meta Platforms and AppsFlyer</strong> — the limited advertising-measurement data described in section 3.6</li>
-    <li><strong>Cloud hosting providers</strong> — for storing account data only (Cortisol+ accounts are hosted with industry-standard providers; biometric data is never sent to them)</li>
+    <li><strong>Google (Gemini on Google Cloud)</strong> — only if you turn on Smarter Zen: your Zen messages and the summary numbers listed in section 3.7, to write Zen's replies</li>
+    <li><strong>Google (Firebase)</strong> — usage analytics and crash reports (section 3.4), with no health data</li>
+    <li><strong>Anthropic</strong> — messages you send to our support chat, to draft and translate replies (section 3.7)</li>
+    <li><strong>Cloud hosting providers</strong> — for storing account data (Cortisol+ accounts are hosted with Google Cloud / Firebase): your profile, activity totals of walks you record in the App (never the GPS route or heart data), and, if you use Smarter Zen, Zen's notes and chat summaries</li>
     <li><strong>Friends you connect with in-app</strong> — display name and selected wellness milestones you opt to share</li>
     <li><strong>Legal compliance</strong> — when required by law, subpoena, or to protect rights/safety</li>
     <li><strong>Business transfer</strong> — in the event of a merger or acquisition, with notice and same protections continuing</li>
@@ -166,7 +249,7 @@ import { PUBLISHER } from '../consts';
 
   <h2>7. Where data lives and international transfers</h2>
   <p>
-    Biometric data stays on your device.
+    Biometric data stays on your device, except the summary numbers sent with your messages when Smarter Zen is on (section 3.7), which are processed by Google in the United States.
     Account data (if you create an account) is stored on cloud infrastructure that may be located in the United States.
     If you are in the EEA, UK, or Switzerland and account data is transferred to the US, the transfer is protected by Standard Contractual Clauses or equivalent safeguards.
   </p>
@@ -174,6 +257,8 @@ import { PUBLISHER } from '../consts';
   <h2>8. Data retention</h2>
   <ul>
     <li><strong>On-device biometric data</strong>: kept until you delete the App or revoke HealthKit access</li>
+    <li><strong>Zen's notes and chat summaries (Smarter Zen)</strong>: kept in your account until you delete them in What Zen remembers or delete your account; Google keeps Smarter Zen requests only as long as needed to answer and to meet its legal obligations</li>
+    <li><strong>Usage analytics</strong>: kept for a limited period set in Google Analytics, then deleted</li>
     <li><strong>Account data</strong>: kept while your account is active; deleted within 30 days of account deletion</li>
     <li><strong>Support communications</strong>: kept up to 2 years for service-quality and audit purposes</li>
     <li><strong>Anonymized analytics</strong>: aggregated and kept indefinitely; cannot be tied back to you</li>
@@ -219,6 +304,7 @@ import { PUBLISHER } from '../consts';
     <li>HealthKit data is never shared with third parties for marketing</li>
     <li>HealthKit data is never sold</li>
     <li>HealthKit data is processed on-device unless you opt into a feature that explicitly requires sync</li>
+    <li>With your explicit consent (Smarter Zen), a few HealthKit-derived summary numbers are sent to Google's Gemini AI only to answer your Zen messages; they are never used for advertising</li>
   </ul>
 
 
@@ -253,10 +339,12 @@ import { PUBLISHER } from '../consts';
   <p>The Service relies on a small set of third-party providers:</p>
   <ul>
     <li><strong>Apple Inc.</strong> — App Store, HealthKit, Sign in with Apple, iCloud (if you opt into iCloud sync)</li>
-    <li><strong>Crash reporting (opt-in)</strong> — anonymized crash data only</li>
     <li><strong>Cloud hosting</strong> — for account data storage (Cortisol+ accounts only; never biometrics)</li>
-    <li><strong>Google</strong> — Google Play and Health Connect on Android; Firebase for accounts, notifications and app configuration</li>
+    <li><strong>Google</strong> — Google Play and Health Connect on Android; Firebase for accounts, notifications, app configuration, usage analytics (Google Analytics for Firebase) and crash reports (Crashlytics); Gemini on Google Cloud for Smarter Zen (opt-in)</li>
+    <li><strong>Anthropic</strong> — the AI that drafts and translates our support chat replies</li>
     <li><strong>RevenueCat and Superwall</strong> — subscription status and paywall screens</li>
+    <li><strong>Stripe</strong> — card payments for subscriptions bought on cortisolplus.com (through RevenueCat Web Billing)</li>
+    <li><strong>Oura</strong> — sleep and heart data, only if you connect an Oura ring (section 3.1b)</li>
     <li><strong>Meta Platforms</strong> — the Meta SDK, for advertising measurement (section 3.6)</li>
     <li><strong>AppsFlyer</strong> — advertising measurement on iPhone (section 3.6)</li>
   </ul>
@@ -285,4 +373,4 @@ import { PUBLISHER } from '../consts';
 <p>Google and Meta process permitted events under their own privacy policies. Browser protections and consent choices can limit reporting. An App Store click is not proof of an installation or purchase.</p>
 <h2>Delete your account</h2>
 <p>See our <a href="/delete-account/">account deletion instructions</a> to request removal of your Cortisol+ account and associated data.</p>
-</ArticleLayout>
+</LegalLayout>

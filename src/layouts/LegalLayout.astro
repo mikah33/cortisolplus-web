@@ -1,0 +1,220 @@
+---
+// Privacy, Terms and Delete account: the site's (and the app's) 6.3 look
+// for legal pages. Cream ground, white cards, heavy navy headings. A short
+// "at a glance" summary up top (slot "glance"), the full text in one card,
+// and an "On this page" list: a fold-out card on phones, a sticky sidebar
+// from 1024 px. None of the article extras (byline, stress-plan pitch,
+// related guides, newsletter) that legal pages used to inherit.
+import BaseLayout from './BaseLayout.astro';
+import { SITE, PUBLISHER } from '../consts';
+
+interface Props {
+  title: string;
+  description: string;
+  /** One or two plain sentences under the title. */
+  lead: string;
+  /** ISO dates. */
+  effective: string;
+  updated?: string;
+  current: 'privacy' | 'terms' | 'delete';
+}
+
+const { title, description, lead, effective, updated, current } = Astro.props;
+const fmt = (d: string) => new Date(d).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+const canonical = new URL(Astro.url.pathname, SITE.url).toString();
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: title,
+  description,
+  url: canonical,
+  dateModified: updated ?? effective,
+  publisher: { '@type': 'Organization', name: PUBLISHER.name, url: PUBLISHER.url },
+};
+const tabs = [
+  { id: 'privacy', href: '/privacy/', label: 'Privacy' },
+  { id: 'terms', href: '/terms/', label: 'Terms' },
+  { id: 'delete', href: '/delete-account/', label: 'Delete account' },
+] as const;
+const hasGlance = Astro.slots.has('glance');
+---
+
+<BaseLayout {title} {description} {schema}>
+  <div class="legal mx-auto max-w-3xl px-4 pb-16 pt-4 lg:grid lg:max-w-6xl lg:grid-cols-[minmax(0,46rem)_16rem] lg:justify-center lg:gap-x-12">
+    <div class="min-w-0">
+      <header class="px-1">
+        <p class="text-[0.8125rem] font-extrabold uppercase tracking-[0.14em] text-[color:var(--color-teal-dark)]">Legal</p>
+        <h1 class="mt-2 text-[2.25rem] font-black leading-[1.05] tracking-tight text-balance sm:text-5xl">{title}</h1>
+        <p class="mt-3 text-[1.0625rem] leading-relaxed text-[color:var(--color-ink-muted)] text-pretty sm:text-xl">{lead}</p>
+        <div class="mt-4 flex flex-wrap items-center gap-2 text-[0.8125rem] font-bold">
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 shadow-sm">
+            <span class="h-2 w-2 rounded-full bg-[color:var(--color-calm)]" aria-hidden="true"></span>
+            Effective {fmt(effective)}
+          </span>
+          {updated && updated !== effective && (
+            <span class="rounded-full bg-white/70 px-3 py-1.5 text-[color:var(--color-ink-muted)]">Updated {fmt(updated)}</span>
+          )}
+        </div>
+        <nav aria-label="Legal pages" class="mt-5 flex gap-1 overflow-x-auto rounded-full bg-[color:var(--color-surface-2)] p-1 text-sm font-extrabold [scrollbar-width:none]">
+          {tabs.map((t) => (
+            <a
+              href={t.href}
+              aria-current={t.id === current ? 'page' : undefined}
+              class:list={[
+                'flex-1 whitespace-nowrap rounded-full px-4 py-2 text-center transition',
+                t.id === current ? 'bg-[color:var(--color-ink)] text-white shadow-sm' : 'text-[color:var(--color-ink-muted)] hover:text-[color:var(--color-ink)]',
+              ]}
+            >{t.label}</a>
+          ))}
+        </nav>
+      </header>
+
+      {hasGlance && (
+        <section aria-labelledby="glance-title" class="mt-8">
+          <h2 id="glance-title" class="px-1 text-[1.375rem] font-black tracking-tight">At a glance</h2>
+          <div class="legal-glance mt-3 grid gap-3 sm:grid-cols-2">
+            <slot name="glance" />
+          </div>
+        </section>
+      )}
+
+      <!-- Phones and tablets: the sections as a fold-out card. -->
+      <details data-legal-toc-mobile hidden class="app-card mt-6 lg:hidden">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-3 px-5 py-4 font-extrabold">
+          <span>On this page <span data-legal-toc-count class="font-bold text-[color:var(--color-ink-muted)]"></span></span>
+          <svg class="legal-chevron h-5 w-5 shrink-0 text-[color:var(--color-ink-muted)] transition-transform" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" /></svg>
+        </summary>
+        <ol data-legal-toc-list class="legal-toc border-t border-[color:var(--color-border)] px-3 py-2 text-[0.9375rem]"></ol>
+      </details>
+
+      <div data-legal-body class="legal-body app-card mt-6 px-5 py-6 sm:px-9 sm:py-9 prose prose-base max-w-none
+        prose-headings:font-black prose-headings:tracking-tight prose-headings:text-[color:var(--color-ink)] prose-headings:text-balance
+        prose-h2:mt-10 prose-h2:mb-3 prose-h2:text-[1.375rem] sm:prose-h2:text-[1.625rem] prose-h2:leading-tight
+        prose-h3:mt-7 prose-h3:mb-2 prose-h3:text-[1.0625rem] sm:prose-h3:text-[1.1875rem]
+        prose-p:text-[color:var(--color-ink)] prose-p:leading-[1.7] prose-p:my-3.5
+        prose-li:text-[color:var(--color-ink)] prose-li:leading-[1.65] prose-li:my-1
+        prose-strong:text-[color:var(--color-ink)]">
+        <slot />
+      </div>
+
+      <aside class="app-sky mt-6 overflow-hidden rounded-[1.75rem] px-5 py-6 sm:px-8">
+        <h2 class="text-xl font-black tracking-tight">Questions?</h2>
+        <p class="mt-1.5 leading-relaxed text-[color:var(--color-ink)]/80">
+          Email us and we'll get back to you. You can also reach us from the app: Settings › Support &amp; Info › FAQs › Report a Problem.
+        </p>
+        <a href={`mailto:${PUBLISHER.email}`} class="mt-4 inline-flex h-12 max-w-full items-center justify-center rounded-full bg-[color:var(--color-ink)] px-6 font-extrabold text-white shadow-sm transition hover:brightness-110 [overflow-wrap:anywhere]">Email {PUBLISHER.email}</a>
+      </aside>
+    </div>
+
+    <!-- Desktop: the sections, following the reader. -->
+    <aside class="hidden lg:block" aria-label="On this page">
+      <div class="sticky top-20">
+        <nav data-legal-toc-side hidden class="app-card max-h-[calc(100vh-6rem)] overflow-y-auto px-4 py-4">
+          <p class="px-2 text-xs font-extrabold uppercase tracking-widest text-[color:var(--color-ink-muted)]">On this page</p>
+          <ol data-legal-toc-list class="legal-toc mt-2 text-[0.875rem] leading-snug"></ol>
+        </nav>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    // One list of the body's h2s, shown twice: the phone fold-out and the
+    // desktop sidebar (which marks the section being read).
+    let cleanup: (() => void) | undefined;
+    function initLegalToc() {
+      cleanup?.();
+      const body = document.querySelector('[data-legal-body]');
+      if (!body) return;
+      const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      const used = new Set<string>();
+      const heads = [...body.querySelectorAll<HTMLElement>('h2')];
+      const items = heads.map((h) => {
+        if (!h.id) {
+          let id = slug(h.textContent || '') || 'section';
+          while (document.getElementById(id) || used.has(id)) id += '-x';
+          h.id = id;
+        }
+        used.add(h.id);
+        return { id: h.id, text: (h.textContent || '').trim() };
+      });
+      if (items.length < 3) return;
+      const allLinks: HTMLAnchorElement[][] = [];
+      document.querySelectorAll('[data-legal-toc-list]').forEach((list) => {
+        list.replaceChildren();
+        allLinks.push(items.map(({ id, text }) => {
+          const li = document.createElement('li');
+          const a = document.createElement('a');
+          a.href = `#${encodeURIComponent(id)}`;
+          a.textContent = text;
+          li.append(a);
+          list.append(li);
+          return a;
+        }));
+      });
+      const mobile = document.querySelector<HTMLDetailsElement>('[data-legal-toc-mobile]');
+      if (mobile) {
+        mobile.hidden = false;
+        const count = mobile.querySelector('[data-legal-toc-count]');
+        if (count) count.textContent = `· ${items.length} sections`;
+        // Picking a section folds the list away again.
+        mobile.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => { mobile.open = false; }));
+      }
+      const side = document.querySelector<HTMLElement>('[data-legal-toc-side]');
+      if (side) side.hidden = false;
+      const onScroll = () => {
+        let active = 0;
+        heads.forEach((h, i) => { if (h.getBoundingClientRect().top < 140) active = i; });
+        allLinks.forEach((links) => links.forEach((a, i) => a.toggleAttribute('aria-current', i === active)));
+      };
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+      cleanup = () => window.removeEventListener('scroll', onScroll);
+    }
+    initLegalToc();
+    document.addEventListener('astro:after-swap', initLegalToc);
+  </script>
+
+  <style is:global>
+    .legal-body h2 {
+      scroll-margin-top: 5.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--color-border);
+    }
+    .legal-body h2:first-child, .legal-body > p:first-child + h2 { border-top: 0; padding-top: 0; }
+    .legal-body h3 { scroll-margin-top: 5.5rem; }
+    /* Long addresses (emails, URLs) wrap instead of pushing the card wider than a phone. */
+    .legal-body a, .legal-body li, .legal-body p { overflow-wrap: anywhere; }
+    .legal-body ul > li::marker { color: var(--color-teal); }
+    .legal-toc a {
+      display: block;
+      border-radius: 0.75rem;
+      padding: 0.45rem 0.6rem;
+      color: var(--color-ink-muted);
+      font-weight: 650;
+      text-decoration: none;
+    }
+    .legal-toc a:hover { color: var(--color-ink); background: var(--color-surface); }
+    .legal-toc a[aria-current] { color: var(--color-teal-dark); background: var(--color-mint-soft); }
+    details[open] .legal-chevron { transform: rotate(180deg); }
+    /* Icon beside the title, text under the title: compact on phones. */
+    .legal-glance > * {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      column-gap: 0.85rem;
+      align-items: start;
+      background: #fff;
+      border-radius: 1.5rem;
+      padding: 1rem 1.1rem 1.05rem;
+      box-shadow: 0 4px 16px rgb(30 42 59 / 0.07), 0 1px 2px rgb(30 42 59 / 0.04);
+    }
+    .legal-glance .glance-icon {
+      grid-row: span 2;
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 2.5rem; height: 2.5rem; border-radius: 9999px;
+    }
+    .legal-glance h3 { margin-top: 0.1rem; }
+    .legal-glance h3 { font-size: 1.0625rem; font-weight: 900; line-height: 1.25; letter-spacing: -0.015em; }
+    .legal-glance p { margin-top: 0.3rem; font-size: 0.9375rem; line-height: 1.55; color: var(--color-ink-muted); }
+    .legal-glance a { color: var(--color-teal-dark); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+  </style>
+</BaseLayout>
