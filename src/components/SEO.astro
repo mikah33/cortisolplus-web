@@ -22,7 +22,8 @@ const {
 
 const canonical = new URL(Astro.url.pathname, SITE.url).toString();
 const ogImage = new URL(image, SITE.url).toString();
-const fullTitle = title === SITE.title ? title : `${title} | ${SITE.name}`;
+// Skip the brand suffix when the title already names the brand.
+const fullTitle = title === SITE.title || title.includes(SITE.name) ? title : `${title} | ${SITE.name}`;
 ---
 
 <title>{fullTitle}</title>
