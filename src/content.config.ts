@@ -5,6 +5,8 @@ const blog = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/blog' }),
   schema: z.object({
     title: z.string(),
+    /** Shorter <title> for search results; the H1 keeps `title`. */
+    seoTitle: z.string().optional(),
     description: z.string(),
     pubDate: z.coerce.date(),
     updatedDate: z.coerce.date().optional(),
@@ -36,6 +38,7 @@ const foods = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/foods' }),
   schema: z.object({
     title: z.string(),
+    seoTitle: z.string().optional(),
     description: z.string(),
     food: z.string(),
     effect: z.enum(['lowers', 'raises', 'neutral']),

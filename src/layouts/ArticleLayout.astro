@@ -7,6 +7,8 @@ import { SITE, PUBLISHER } from '../consts';
 
 interface Props {
   title: string;
+  /** Shorter <title> for search results. The H1 and schema headline keep `title`. */
+  seoTitle?: string;
   description: string;
   published?: string;
   updated?: string;
@@ -17,7 +19,7 @@ interface Props {
   hideDisclaimer?: boolean;
 }
 
-const { title, description, published, updated, image, schema, noindex, hideDisclaimer } = Astro.props;
+const { title, seoTitle, description, published, updated, image, schema, noindex, hideDisclaimer } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, SITE.url).toString();
 const heroImage = image ? new URL(image, SITE.url).toString() : new URL(SITE.ogImage, SITE.url).toString();
@@ -45,7 +47,7 @@ const combinedSchema = schema
   : articleSchema;
 ---
 
-<BaseLayout {title} {description} {image} {noindex} schema={combinedSchema}>
+<BaseLayout title={seoTitle ?? title} {description} {image} {noindex} schema={combinedSchema}>
   <div class="reading-progress" id="reading-progress"></div>
 
   <article class="max-w-3xl mx-auto px-4 pt-6 pb-16 lg:max-w-6xl lg:grid lg:grid-cols-[minmax(0,48rem)_16rem] lg:justify-center lg:gap-x-12 xl:gap-x-16">

@@ -1,4 +1,6 @@
 ---
+// Editorial date for the sitemap <lastmod>. Bump it when the content changes.
+const updated = '2026-11-13';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import QuizHero from '../../components/QuizHero.astro';
 import { webApplication } from '../../lib/schema';
@@ -35,7 +37,7 @@ const schema = webApplication({
 ---
 
 <BaseLayout
-  title="Cortisol quiz: a 60-second stress & habits check-in"
+  title="Cortisol quiz: a 60-second stress check-in"
   description="Reflect on stress, sleep and everyday habits in eight questions. This free cortisol quiz cannot measure hormones or diagnose a condition."
   image="/screenshots/live-stress-levels.png"
   schema={schema}
