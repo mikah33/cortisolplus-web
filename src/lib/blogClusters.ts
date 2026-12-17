@@ -28,6 +28,7 @@ export const BLOG_CLUSTERS: BlogCluster[] = [
       'cortisol-double-chin',
       // body and weight
       'cortisol-weight-gain-midsection',
+      'cortisol-belly-vs-hormonal-belly',
       'cortisol-sugar-cravings',
       'cortisol-bloating-gut',
       'cortisol-back-pain',
@@ -41,6 +42,10 @@ export const BLOG_CLUSTERS: BlogCluster[] = [
       'cortisol-libido-drop',
       'high-cortisol-symptoms-women',
       'high-cortisol-symptoms-men',
+      // is it cortisol or something else?
+      'cortisol-or-thyroid',
+      'cortisol-or-perimenopause',
+      'cortisol-or-pcos',
       // mind and energy
       'cortisol-fatigue-tired',
       'cortisol-brain-fog',
@@ -57,6 +62,7 @@ export const BLOG_CLUSTERS: BlogCluster[] = [
       'what-is-cortisol',
       'cortisol-spike-meaning',
       'cortisol-spike-causes',
+      'caffeine-and-cortisol',
       'cortisol-3am-wakeup',
       'cortisol-sleep-insomnia',
       'cortisol-reset-overnight',
