@@ -91,7 +91,7 @@ export const BLOG_CLUSTERS: BlogCluster[] = [
   },
   {
     id: 'apple-watch-apps',
-    pillar: { href: '/compare/apple-watch-stress-apps/', title: 'Best Apple Watch stress apps', hint: 'Six apps compared' },
+    pillar: { href: '/compare/apple-watch-stress-apps/', title: 'Best Apple Watch stress apps', hint: 'Five apps compared' },
     posts: [
       'apple-watch-stress-score',
       'compare-stress-scores-between-apps',
@@ -102,6 +102,10 @@ export const BLOG_CLUSTERS: BlogCluster[] = [
       'stresswatch-vs-cortisol-plus',
       'oura-vs-whoop-stress-tracking',
       'apple-health-stress-app-permissions',
+      'stresswatch-alternatives',
+      'best-apple-watch-wellness-apps',
+      'best-hrv-apps-apple-watch',
+      'body-battery-apple-watch',
     ],
   },
   {
