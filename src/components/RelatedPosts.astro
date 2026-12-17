@@ -1,0 +1,27 @@
+---
+import { getCollection } from 'astro:content';
+import RelatedLinks from './RelatedLinks.astro';
+import { relatedForPost } from '../lib/blogClusters';
+
+interface Props {
+  slug: string;
+}
+
+const { slug } = Astro.props;
+const posts = (await getCollection('blog')).filter((p) => !p.data.draft);
+const byId = new Map(posts.map((p) => [p.id, p]));
+const result = relatedForPost(slug, new Set(byId.keys()));
+if (!result) {
+  throw new Error(`Blog post "${slug}" is not in any cluster. Add it to src/lib/blogClusters.ts.`);
+}
+
+const links = [
+  ...result.slugs.map((s) => {
+    const p = byId.get(s)!;
+    return { href: `/blog/${s}/`, title: p.data.title };
+  }),
+  result.cluster.pillar,
+];
+---
+
+<RelatedLinks title="Related reading" links={links} />

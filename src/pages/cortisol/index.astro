@@ -39,6 +39,9 @@ const pillars: Pillar[] = [
       { href: '/cortisol/lower/sleep/', label: 'Sleep and cortisol' },
       { href: '/cortisol/lower/supplements/', label: 'Supplements: evidence and limits' },
       { href: '/cortisol/lower/foods/', label: 'Foods that lower cortisol' },
+      { href: '/cortisol/lower/exercise/', label: 'Exercise and cortisol' },
+      { href: '/cortisol/lower/breathing-exercises/', label: 'Breathing exercises' },
+      { href: '/cortisol/foods/', label: 'Food-by-food evidence' },
     ],
   },
   {
@@ -201,7 +204,7 @@ const medicalSchema = medicalWebPage({
       {pillars.map((p) => {
         const c = colorClasses[p.color];
         return (
-          <a href={p.href} class={`group relative block p-6 sm:p-7 rounded-3xl bg-gradient-to-br ${c.card} border hover:-translate-y-1 transition-all duration-300 overflow-hidden`}>
+          <div class={`group relative block p-6 sm:p-7 rounded-3xl bg-gradient-to-br ${c.card} border hover:-translate-y-1 transition-all duration-300 overflow-hidden`}>
             <div class={`absolute -top-16 -right-16 w-48 h-48 rounded-full blur-3xl transition-colors duration-500 ${c.glow}`}></div>
 
             <div class="relative">
@@ -214,14 +217,14 @@ const medicalSchema = medicalWebPage({
                 <span class={`px-2.5 py-1 rounded-full text-xs font-semibold ${c.badge}`}>{p.count}</span>
               </div>
 
-              <h3 class={`text-2xl font-bold mb-2 ${c.hoverText} transition-colors`}>{p.title}</h3>
+              <h3 class={`text-2xl font-bold mb-2 ${c.hoverText} transition-colors`}><a href={p.href} class="after:absolute after:inset-0 after:content-['']">{p.title}</a></h3>
               <p class="text-[color:var(--color-ink-muted)] leading-relaxed mb-5">{p.body}</p>
 
               <ul class="space-y-1.5 mb-5">
                 {p.topLinks.map((l) => (
                   <li class={`text-sm text-[color:var(--color-ink-muted)] ${c.topLink} flex items-center gap-2 transition-colors`}>
                     <span class="text-[color:var(--color-ink-muted)]/40">·</span>
-                    {l.label}
+                    <a href={l.href} class="relative z-10 hover:underline underline-offset-2">{l.label}</a>
                   </li>
                 ))}
               </ul>
@@ -231,7 +234,7 @@ const medicalSchema = medicalWebPage({
                 <svg class="w-4 h-4 ml-1 group-hover:translate-x-1.5 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
               </div>
             </div>
-          </a>
+          </div>
         );
       })}
     </div>
