@@ -10,6 +10,16 @@
     "trailingSlash": true,
     "redirects": [
       {
+        "source": "/tiktok-trial",
+        "destination": "https://apps.apple.com/redeem/?ctx=offercodes&id=6759510126&code=TIKTOKTRIAL",
+        "type": 302
+      },
+      {
+        "source": "/tiktok-trial/",
+        "destination": "https://apps.apple.com/redeem/?ctx=offercodes&id=6759510126&code=TIKTOKTRIAL",
+        "type": 302
+      },
+      {
         "source": "/screenshots/track-cortisol-levels.@(png|webp)",
         "destination": "/screenshots/live-stress-levels.png",
         "type": 301
