@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "npm run validate:content && npm run og && astro build && node scripts/build-manifest.mjs",
+    "build": "npm run validate:content && npm run og && astro build && node scripts/build-manifest.mjs && node scripts/build-markdown.mjs",
     "preview": "astro preview",
     "astro": "astro",
     "og": "node scripts/generate-og.mjs",
@@ -40,6 +40,7 @@
     "@tailwindcss/typography": "^0.5.19",
     "gray-matter": "^4.0.3",
     "marked": "^18.0.4",
+    "turndown": "^7.2.5",
     "yaml": "^2.9.0"
   }
 }
