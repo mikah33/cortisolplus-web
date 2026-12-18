@@ -44,6 +44,19 @@ jobs:
       - name: Plan changed URLs for IndexNow
         run: node scripts/indexnow.mjs plan
 
+      - name: Apply private hosting route
+        env:
+          PRIVATE_HOSTING_REWRITE: ${{ secrets.PRIVATE_HOSTING_REWRITE }}
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const config = JSON.parse(fs.readFileSync('firebase.json','utf8'));
+          const rule = JSON.parse(process.env.PRIVATE_HOSTING_REWRITE);
+          if (!rule.function?.functionId || !rule.source?.startsWith('/')) process.exit(1);
+          config.hosting.rewrites = [rule, ...(config.hosting.rewrites || [])];
+          fs.writeFileSync('firebase.json', JSON.stringify(config, null, 2));
+          NODE
+
       - name: Deploy to Firebase Hosting (live)
         uses: FirebaseExtended/action-hosting-deploy@v0
         with:
