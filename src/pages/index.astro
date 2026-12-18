@@ -5,9 +5,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import GetAppButton from '../components/GetAppButton.astro';
 import HeroCTA from '../components/HeroCTA.astro';
 import RatingBadge from '../components/RatingBadge.astro';
-import NowCard from '../components/NowCard.astro';
-import SleepCard from '../components/SleepCard.astro';
-import BioAgeCard from '../components/BioAgeCard.astro';
 import QuizTeaser from '../components/QuizTeaser';
 import Pebble from '../components/d/Pebble.astro';
 import DOrbit from '../components/d/DOrbit.astro';
@@ -62,7 +59,7 @@ const reviews = reviewsData.reviews;
 const faqs = [
   { q: 'Does Cortisol+ measure cortisol?', a: 'No. No watch can. Cortisol+ reads HRV, resting heart rate and sleep from your watch and turns them into a wellness score. It is not a lab test or a diagnosis. <a href="/how-it-works/">See how the score works</a>.' },
   { q: 'Which watches does it work with?', a: 'Apple Watch with an iPhone on iOS 17 or later, and Wear OS watches through Health Connect on Android. Fitbit support through Health Connect is on the way. <a href="/stress/apple-watch/">What Apple Watch can track</a>.' },
-  { q: 'What are Pebble, Ripple and Bloom?', a: 'Your watch companion. Pick one and it sits on your watch face: calm when your stress score is low, worried when it runs high, so you can read your day at a glance.' },
+  { q: 'Who is Pebble?', a: 'Your stress companion. Pebble sits on your watch face and changes with your stress score, calm and green when it is low, red and worried when it runs high, so you can read your day at a glance.' },
   { q: 'Is anything free?', a: 'Yes. The <a href="/tools/">check-ins</a> on this site and the <a href="/resources/stress-sleep-journal/">printable stress and sleep journal</a> are free, no sign-up needed.' },
 ];
 
@@ -101,12 +98,12 @@ const steps = [
         <div class="home-hero__text lg:order-1">
           <div class="hidden lg:flex mb-6"><RatingBadge size="md" label="App Store" /></div>
           <h1 class="d-title mt-2 text-[2.625rem] leading-[1.04] lg:mt-0 lg:text-[4.25rem] xl:text-[4.75rem] lg:leading-[1.0]">
-            Meet your stress companions.
+            Meet your stress companion.
           </h1>
           <p class="mt-4 text-[1.0625rem] font-semibold leading-relaxed text-[color:var(--color-ink-muted)] text-pretty lg:mt-6 lg:max-w-[32rem] lg:text-xl">
-            Pebble, Ripple and Bloom show your stress at a glance on
-            <span data-only="ios">your Apple Watch</span><span data-only="android">your Wear OS watch</span><span data-only="other">your watch</span>.
-            Pick your favorite. Zen helps you calm it.
+            Pebble shows your stress at a glance on
+            <span data-only="ios">your Apple Watch</span><span data-only="android">your Wear OS watch</span><span data-only="other">your watch</span>,
+            from calm to overloaded. Zen helps you calm it.
           </p>
           <div class="mt-7 lg:mt-9 lg:max-w-sm">
             <HeroCTA />
@@ -222,12 +219,12 @@ const steps = [
           <div class="card-slide" role="tabpanel" aria-label="Now">
             <div class="flex items-center justify-between px-1 mb-3 text-xs font-bold text-[color:var(--color-ink-muted)]">
               <span class="flex items-center gap-1.5">
-                <span class="w-2 h-2 rounded-full bg-[color:var(--color-level-low)]"></span>
+                <span class="w-2 h-2 rounded-full bg-[#45CF91]"></span>
                 Now · example
               </span>
-              <span class="tabular-nums">Tue · 2:34 PM</span>
+              <span>Today</span>
             </div>
-            <NowCard />
+            <img src="/app-ui/63/phone-now.webp" alt="The Cortisol+ Now screen on iPhone: Pebble in a tree pose, an example stress score of 22 labeled Calm, HRV 68 ms and resting heart rate 58 bpm" width="640" height="1319" loading="lazy" decoding="async" class="card-phone" />
           </div>
           <div class="card-slide" role="tabpanel" aria-label="Sleep">
             <div class="flex items-center justify-between px-1 mb-3 text-xs font-bold text-[color:var(--color-ink-muted)]">
@@ -235,19 +232,19 @@ const steps = [
                 <span class="w-2 h-2 rounded-full bg-[#6d4fd8]"></span>
                 Last night · example
               </span>
-              <span class="tabular-nums">Tue, Sep 1</span>
+              <span class="tabular-nums">Dec 14–15</span>
             </div>
-            <SleepCard />
+            <img src="/app-ui/63/phone-sleep.webp" alt="The Cortisol+ Sleep tab on iPhone: an example night of 8 hours 10 minutes asleep scored 93 Excellent, bedtime 11:14 PM, woke up 7:46 AM, and sleep stages" width="640" height="1319" loading="lazy" decoding="async" class="card-phone" />
           </div>
           <div class="card-slide" role="tabpanel" aria-label="Bio Age">
             <div class="flex items-center justify-between px-1 mb-3 text-xs font-bold text-[color:var(--color-ink-muted)]">
               <span class="flex items-center gap-1.5">
-                <span class="w-2 h-2 rounded-full bg-[color:var(--color-teal)]"></span>
+                <span class="w-2 h-2 rounded-full bg-[#45CF91]"></span>
                 Bio Age · example
               </span>
-              <span>Last 30 days</span>
+              <span>Insights</span>
             </div>
-            <BioAgeCard />
+            <img src="/app-ui/63/phone-bioage.webp" alt="The Cortisol+ Bio Age page on iPhone: Zen presents an example biological age of 27, 3 years younger than a calendar age of 30, and a pace of aging of 0.90x" width="640" height="1319" loading="lazy" decoding="async" class="card-phone" />
           </div>
         </div>
         <div class="mt-3 flex justify-center gap-1.5" aria-hidden="true">

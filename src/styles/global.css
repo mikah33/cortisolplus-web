@@ -361,6 +361,8 @@ nav, header { view-transition-name: app-header; }
 }
 .card-track::-webkit-scrollbar { display: none; }
 .card-slide { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; padding: 0 1px 0.75rem; }
+/* Homepage Now / Sleep / Bio Age: the real 6.2 screens in an iPhone. */
+.card-phone { display: block; width: min(100%, 17.5rem); height: auto; margin: 0 auto; filter: drop-shadow(0 16px 24px rgb(30 42 59 / 0.16)); }
 /* iOS-style segmented control; the thumb follows the swipe. */
 .card-seg {
   position: relative;

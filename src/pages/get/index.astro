@@ -12,12 +12,14 @@ const qrSvg = await QRCode.toString(`${SITE.url}/get/`, { type: 'svg', margin: 0
 
 // The live App Store screenshots, in listing order.
 const shots = [
-  { src: '/get/stress.webp', alt: 'Live stress levels: a stress dial with HRV and resting heart rate' },
-  { src: '/get/insights.webp', alt: 'Insights from your wearable: stress, sleep and recovery cards' },
-  { src: '/get/sleep.webp', alt: 'Sleep quality: duration, efficiency and sleep stages' },
-  { src: '/get/activities.webp', alt: 'Activities: readiness, cardio load, steps and workouts' },
-  { src: '/get/bio-age.webp', alt: 'Bio Age and pace of aging' },
-  { src: '/get/zen.webp', alt: 'Zen, the AI assistant, explaining what is driving your score' },
+  { src: '/get/now.webp', alt: 'See your stress right on your wrist: the Now screen with a stress score of 22, Calm, and an Apple Watch' },
+  { src: '/get/stress-patterns.webp', alt: 'Spot your stress patterns: a 24-hour chart with a caffeine spike and your weekly average' },
+  { src: '/get/bio-age-63.webp', alt: 'How old is your body, really? Bio Age 27, 3 years younger, with a pace of aging of 0.90x' },
+  { src: '/get/sleep-63.webp', alt: 'Understand how sleep shapes your stress: 8 hours 10 minutes asleep, score 93, and sleep stages' },
+  { src: '/get/companion.webp', alt: 'Meet your stress companion: Pebble in its four moods, on an Apple Watch face and complications' },
+  { src: '/get/energy.webp', alt: 'Know your energy level: an hourly chart of when your body is charging and draining' },
+  { src: '/get/zen-sounds.webp', alt: 'Breathe, meditate and unwind: meditations, calming sounds and gentle movement with Zen' },
+  { src: '/get/ask-zen.webp', alt: 'Ask Zen: answers about your stress built on your own Apple Watch data' },
 ];
 
 const highlights = [
@@ -25,8 +27,8 @@ const highlights = [
   { icon: 'compass', tint: '#007aff', title: "Today's call", text: 'One clear answer for the day: push, keep it steady, or recover.' },
   { icon: 'moon', tint: '#5e5ce6', title: 'Full sleep analysis', text: 'Stages, a quality score and your overnight heart rate and HRV.' },
   { icon: 'hourglass', tint: '#0b7a5f', title: 'Bio Age', text: 'See how fast your body is aging, from your recovery data.' },
-  { icon: 'chat', tint: '#ff9500', title: 'Zen, your AI coach', text: 'Ask about your day, or reset with 2‑minute guided breathing.' },
-  { icon: 'watch', tint: '#ff375f', title: 'Companions on your wrist', text: 'Glossy 3D characters that change color with your stress level.' },
+  { icon: 'chat', tint: '#ff9500', title: 'Zen, your AI coach', text: 'Ask about your day, or unwind with breathing, meditations and calming sounds.' },
+  { icon: 'watch', tint: '#ff375f', title: 'Pebble on your wrist', text: 'Your stress companion changes color with your stress, right on your watch face.' },
 ];
 
 const reviews = reviewsData.reviews.filter((r) => r.rating >= 4);
@@ -42,7 +44,7 @@ const formatDate = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateStr
   mainClass="lp-main"
 >
   <link rel="preload" as="image" href="/get/icon.webp" />
-  <link rel="preload" as="image" href="/get/stress.webp" />
+  <link rel="preload" as="image" href="/get/now.webp" />
 
   <!-- ─── Header, like the App Store listing ─── -->
   <section class="lp-hero">
@@ -133,7 +135,7 @@ const formatDate = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateStr
           <span class="lp-more-btn">more</span>
         </summary>
         <p class="lp-desc">Every morning, Today's call tells you whether to push, keep it steady or recover, from your stress, sleep, HRV and resting heart rate. See how today compares with your own 30‑day normal, get a monthly recap of your highs and wins, and keep your walks, runs, rides and swims in one place.</p>
-        <p class="lp-desc">On your wrist, Pebble, Ripple and Bloom change color with your stress level. Add complications to any watch face, start guided breathing with gentle haptics, or just ask Siri: "What's my stress score in Cortisol Plus?"</p>
+        <p class="lp-desc">On your wrist, Pebble changes color with your stress level, from calm to overloaded. Add complications to any watch face, start guided breathing and calming sounds right on your watch, or just ask Siri: "What's my stress score in Cortisol Plus?"</p>
       </details>
     </section>
 
@@ -193,12 +195,12 @@ const formatDate = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateStr
     <!-- ─── What's New ─── -->
     <section class="lp-section">
       <h2>What's New</h2>
-      <p class="lp-version">Version 6.0</p>
+      <p class="lp-version">Version 6.2</p>
       <ul class="lp-new">
-        <li>Holiday looks: your companion becomes a Christmas tree, a snowman, gingerbread or Santa as your stress changes.</li>
-        <li>Glossy 3D companions on your Apple Watch that blink, look around and react to a tap.</li>
-        <li>Walk to earn 20 outfits, from a baseball cap to a king's crown.</li>
-        <li>Zen has his own tab, with saved chats and quick calm.</li>
+        <li>A calmer new look, redesigned from top to bottom, with Pebble keeping you company.</li>
+        <li>Your 2026 in Stress: your calmest day, your toughest day, your best month and your stress personality.</li>
+        <li>Talk to Zen with your voice, and unwind with new calming Sounds like rain and ocean waves.</li>
+        <li>Redesigned widgets, and Pebble, breathing and Sounds right on your Apple Watch.</li>
       </ul>
     </section>
 

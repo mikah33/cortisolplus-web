@@ -46,7 +46,12 @@
       },
       {
         "source": "/screenshots/track-metrics.@(png|webp)",
-        "destination": "/screenshots/activities.png",
+        "destination": "/screenshots/wearable-insights.png",
+        "type": 301
+      },
+      {
+        "source": "/screenshots/activities.@(png|webp)",
+        "destination": "/screenshots/wearable-insights.png",
         "type": 301
       },
       {
