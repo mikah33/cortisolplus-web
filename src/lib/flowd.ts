@@ -172,7 +172,7 @@ function initWatch() {
   const io = new IntersectionObserver((entries) => {
     visible = entries[0].isIntersecting;
     clearInterval(timer);
-    if (visible) timer = window.setInterval(step, 1900);
+    if (visible) timer = window.setInterval(step, 3500);
   });
   io.observe(root);
   onStop(() => { io.disconnect(); clearInterval(timer); });

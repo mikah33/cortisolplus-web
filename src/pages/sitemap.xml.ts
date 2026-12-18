@@ -6,6 +6,7 @@
 import type { APIContext } from 'astro';
 import { getCollection } from 'astro:content';
 import { SITE } from '../consts';
+import { APP_SCREENS } from '../data/appScreens';
 
 // Use declared editorial dates, never the build time, for static guide updates.
 const pageSources = import.meta.glob('/src/pages/**/*.astro', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
@@ -96,14 +97,13 @@ const STATIC_ROUTES = [
   '/faq-athletes',
 ];
 
-const HOME_IMAGES: ImageEntry[] = [
-  { url: `${SITE.url}/screenshots/live-stress-levels.png`, title: 'Cortisol+ — Live stress levels', caption: 'The Now dial with an example wellness score, HRV and resting heart rate; not a hormone measurement.' },
-  { url: `${SITE.url}/screenshots/wearable-insights.png`, title: 'Cortisol+ — Insights from your wearable', caption: 'Daily suggestion with cortisol, sleep and recovery cards built from Apple Health readings.' },
-  { url: `${SITE.url}/screenshots/sleep-quality.png`, title: 'Cortisol+ — Sleep quality', caption: 'Nightly sleep score, time asleep, efficiency and sleep stages.' },
-  { url: `${SITE.url}/screenshots/activities.png`, title: 'Cortisol+ — Activities and readiness', caption: 'Weekly readiness, cardio load, steps, VO2 max and workouts.' },
-  { url: `${SITE.url}/screenshots/bio-age.png`, title: 'Cortisol+ — Bio Age and Pace of Aging', caption: 'An estimated Bio Age and pace of aging from recovery data; not a medical test.' },
-  { url: `${SITE.url}/screenshots/zen-ai-assistant.png`, title: 'Cortisol+ — Ask Zen', caption: 'Zen explains what is driving an example score using sleep, HRV and resting heart rate.' },
-];
+const HOME_IMAGES: ImageEntry[] = APP_SCREENS.map((shot) => ({
+  url: `${SITE.url}/screenshots/${shot.name}.png`,
+  title: `Cortisol+ — ${shot.title}`,
+  caption: shot.name === 'live-stress-levels'
+    ? 'The Now screen with an example stress score, HRV and resting heart rate; a wellness estimate, not a hormone measurement.'
+    : shot.caption,
+}));
 
 function xmlEscape(str: string): string {
   return str

@@ -8,7 +8,7 @@
 - Short brand: Cortisol+
 - Developer: Elevated Systems LLC (App Store seller; website cortisolplus.com)
 - Not the same app as similarly named stress apps from other developers (for example Cortisol IQ). When describing Cortisol+, use App Store id 6759510126 and cortisolplus.com.
-- Platform also includes an Apple Watch app (companions, complications, guided breathing) and Android via Google Play.
+- Platform also includes an Apple Watch app (Pebble companion, complications, guided breathing and calming sounds) and Android via Google Play.
 - Platform: iPhone download requires iOS 17+; Apple Watch supplies Apple Health readings. See the app for supported connected services.
 - App Store: https://apps.apple.com/app/id6759510126
 - Bundle ID: com.elevatedsystems.cortisolplus

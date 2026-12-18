@@ -2,7 +2,7 @@
 // The methodology page every score claim on the site links to. Redesigned in
 // the app style (Nov 4, 2026); the facts, weights and sources are unchanged
 // from the Sep 9 revision, with Health Connect / Wear OS and the watch
-// companions added.
+// companion added (6.2: Pebble only, Dec 2026).
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HeroCTA from '../components/HeroCTA.astro';
 import { SITE, PUBLISHER } from '../consts';
@@ -10,7 +10,7 @@ import { SITE, PUBLISHER } from '../consts';
 const title = 'How Cortisol+ Works: Stress Score, Inputs & Limits';
 const description = 'The watch signals behind the Cortisol+ wellness score, how each is weighted, how your personal baseline forms, when it updates and the limits of HRV-based stress tracking.';
 const published = '2026-05-23';
-const updated = '2026-11-04';
+const updated = '2026-12-17';
 const canonical = new URL('/how-it-works/', SITE.url).toString();
 
 const schema = {
@@ -132,15 +132,15 @@ const affects = ['Exercise', 'Illness', 'Alcohol', 'Medication', 'Posture', 'Bre
     <!-- COMPANION -->
     <section class="mt-12 lg:mt-20 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:grid-rows-[1fr_auto_auto_1fr_auto] lg:gap-x-14" aria-labelledby="companion-heading">
       <h2 id="companion-heading" class="px-1 text-[1.75rem] font-extrabold tracking-tight leading-tight lg:col-start-1 lg:row-start-2 lg:text-4xl">Your companion shows the score</h2>
-      <p class="mt-1 px-1 text-[color:var(--color-ink-muted)] lg:col-start-1 lg:row-start-3 lg:mt-4 lg:max-w-lg lg:text-lg lg:leading-relaxed">On your watch, Pebble, Ripple or Bloom reflects your latest score and its level: calm when it's Low, worried when it's High.</p>
+      <p class="mt-1 px-1 text-[color:var(--color-ink-muted)] lg:col-start-1 lg:row-start-3 lg:mt-4 lg:max-w-lg lg:text-lg lg:leading-relaxed">On your watch, Pebble reflects your latest score and its level: green and calm when the score is low, red and worried when it runs high.</p>
       <div class="mt-4 grid grid-cols-2 gap-3 lg:col-start-2 lg:row-start-1 lg:row-span-4 lg:mt-0 lg:gap-4">
         <figure class="app-card overflow-hidden p-2">
-          <img src="/app-ui/watch/pebble-low.webp" alt="Pebble on the Cortisol+ watch screen, calm at a Low score of 22" width="416" height="496" loading="lazy" class="w-full rounded-[1.25rem] bg-black" />
-          <figcaption class="px-1 pt-2 pb-1 text-xs font-bold">Low · calm</figcaption>
+          <img src="/app-ui/watch/pebble-calm.webp" alt="Pebble on the Cortisol+ watch screen, green and calm at a score of 22, Calm" width="422" height="514" loading="lazy" class="w-full rounded-[1.25rem] bg-black" />
+          <figcaption class="px-1 pt-2 pb-1 text-xs font-bold">Calm · 22</figcaption>
         </figure>
         <figure class="app-card overflow-hidden p-2">
-          <img src="/app-ui/watch/bloom-high.webp" alt="Bloom on the Cortisol+ watch screen, worried at a High score of 72" width="416" height="496" loading="lazy" class="w-full rounded-[1.25rem] bg-black" />
-          <figcaption class="px-1 pt-2 pb-1 text-xs font-bold">High · worried</figcaption>
+          <img src="/app-ui/watch/pebble-overloaded.webp" alt="Pebble on the Cortisol+ watch screen, red and worried at a score of 72, Overloaded" width="422" height="514" loading="lazy" class="w-full rounded-[1.25rem] bg-black" />
+          <figcaption class="px-1 pt-2 pb-1 text-xs font-bold">Overloaded · 72</figcaption>
         </figure>
       </div>
       <p class="mt-2 px-1 text-xs text-[color:var(--color-ink-muted)] lg:col-start-2 lg:row-start-5">Watch screens use sample data.</p>

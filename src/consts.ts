@@ -38,11 +38,11 @@ export const appStoreCampaignLink = (campaign: string) =>
  */
 export const APP_RATING = {
   value: 4.4,           // weighted averageUserRating, all storefronts (rounded 1dp)
-  precise: 4.36426,     // weighted average across storefronts
-  count: 442,           // userRatingCount summed across storefronts
+  precise: 4.39586,     // weighted average across storefronts
+  count: 581,           // userRatingCount summed across storefronts
   best: 5,
   worst: 1,
-  lastChecked: '2026-11-24',
+  lastChecked: '2026-12-17',
   country: 'ALL',
 } as const;
 
