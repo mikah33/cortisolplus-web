@@ -54,6 +54,14 @@ jobs:
           const rule = JSON.parse(process.env.PRIVATE_HOSTING_REWRITE);
           if (!rule.function?.functionId || !rule.source?.startsWith('/')) process.exit(1);
           config.hosting.rewrites = [rule, ...(config.hosting.rewrites || [])];
+          config.hosting.headers = [...(config.hosting.headers || []), {
+            source: rule.source,
+            headers: [
+              {key: 'Cache-Control', value: 'private, no-store, max-age=0'},
+              {key: 'Referrer-Policy', value: 'no-referrer'},
+              {key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive'}
+            ]
+          }];
           fs.writeFileSync('firebase.json', JSON.stringify(config, null, 2));
           NODE
 
