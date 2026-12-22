@@ -120,8 +120,10 @@
       return;
     }
     if (production && link && isFreeTrialLink(link.href) && analyticsAllowed(choice)) {
-      w.gtag?.('event', 'free_trial_click', { ...context, page_location: `https://cortisolplus.com${location.pathname}`, page_referrer: referrerOrigin, transport_type: 'beacon' });
-      if (adsAllowed(choice) && metaPage(location.pathname)) w.fbq?.('trackCustom', 'AppStoreClick', { destination: 'FreeTrial' });
+      // The hero button only opens the popup; its Continue link goes to Apple.
+      const opensPopup = link.dataset?.trialPopup !== undefined;
+      w.gtag?.('event', opensPopup ? 'free_trial_open' : 'free_trial_click', { ...context, page_location: `https://cortisolplus.com${location.pathname}`, page_referrer: referrerOrigin, transport_type: 'beacon' });
+      if (!opensPopup && adsAllowed(choice) && metaPage(location.pathname)) w.fbq?.('trackCustom', 'AppStoreClick', { destination: 'FreeTrial' });
       return;
     }
     if (!production || !link || !isAppStoreLink(link.href) || !analyticsAllowed(choice)) return;

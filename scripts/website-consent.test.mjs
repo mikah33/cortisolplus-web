@@ -173,4 +173,7 @@ test('the free trial button keeps its offer code and is counted once', () => {
   assert.equal(trial.href, 'https://apps.apple.com/redeem?ctx=offercodes&id=6759510126&code=EXAMPLE');
   assert.equal(page.window.dataLayer.filter(args => args[1] === 'free_trial_click').length, 1);
   assert.equal(page.window.dataLayer.filter(args => args[1] === 'app_store_click').length, 0);
+  page.click({ ...trial, dataset: { trialPopup: '' } });
+  assert.equal(page.window.dataLayer.filter(args => args[1] === 'free_trial_open').length, 1);
+  assert.equal(page.window.dataLayer.filter(args => args[1] === 'free_trial_click').length, 1);
 });

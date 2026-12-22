@@ -21,7 +21,7 @@ const startEvent = trial ? 'free-trial-cta' : 'start-cta';
 ---
 
 <div class="hero-cta">
-  <a href={startHref} class="app-btn w-full" data-only-block="ios" data-event={startEvent}>
+  <a href={startHref} class="app-btn w-full" data-only-block="ios" data-event={startEvent} data-trial-popup={trial ? '' : undefined}>
     <svg viewBox="0 0 24 24" fill="currentColor" class="h-5 w-5 -mt-0.5" aria-hidden="true"><path d={APPLE_PATH} /></svg>
     {trial ? 'Start 3-day free trial' : 'Get Cortisol+ for iPhone'}
   </a>
@@ -29,17 +29,24 @@ const startEvent = trial ? 'free-trial-cta' : 'start-cta';
     <GooglePlayIcon class="h-5 w-5" />
     Get Cortisol+ for Android
   </a>
-  <a href={startHref} class="app-btn w-full" data-only-block="other" data-event={startEvent} data-trial-qr={trial ? '' : undefined}>{trial ? 'Start 3-day free trial ›' : 'Get started ›'}</a>
+  <a href={startHref} class="app-btn w-full" data-only-block="other" data-event={startEvent} data-trial-popup={trial ? '' : undefined}>{trial ? 'Start 3-day free trial ›' : 'Get started ›'}</a>
   {trial && (
     <p class="hero-cta__terms mt-3 text-center text-sm font-semibold text-[color:var(--color-ink-muted)]">3 days free on iPhone, then renews yearly. Cancel anytime.</p>
   )}
   {trial && (
-    <dialog id="trial-qr" class="trial-qr" aria-labelledby="trial-qr-title">
-      <form method="dialog"><button class="trial-qr__close" aria-label="Close">✕</button></form>
-      <h2 id="trial-qr-title" class="text-2xl font-extrabold tracking-tight">Scan with your iPhone</h2>
-      <p class="mt-2 text-[0.9375rem] font-semibold text-[color:var(--color-ink-muted)]">Your 3-day free trial opens in the App Store.</p>
-      <div class="trial-qr__code" role="img" aria-label="QR code for the Cortisol+ free trial" set:html={trialQr} />
-      <p class="text-sm text-[color:var(--color-ink-muted)]">3 days free, then renews yearly. Cancel anytime.</p>
+    <dialog id="trial-popup" class="trial-popup" aria-labelledby="trial-popup-title">
+      <form method="dialog"><button class="trial-popup__close" aria-label="Close">✕</button></form>
+      <h2 id="trial-popup-title" tabindex="-1" autofocus class="outline-none text-2xl font-extrabold tracking-tight">
+        <span data-only="ios">Your 3-day free trial</span><span data-only="other">Scan with your iPhone</span>
+      </h2>
+      <div data-only-block="other"><div class="trial-popup__code" role="img" aria-label="QR code for the Cortisol+ free trial" set:html={trialQr} /></div>
+      <ol class="trial-popup__steps">
+        <li><span>Redeem the free trial in the App Store.</span></li>
+        <li><span>Open Cortisol+ and go through the setup.</span></li>
+        <li class="trial-popup__key"><span>When you see the plans screen, tap <strong>Restore Purchases</strong> to unlock your trial. Don't buy a plan again.</span></li>
+      </ol>
+      <a href={SITE.freeTrialUrl} class="app-btn w-full" data-only-block="ios" data-event="free-trial-continue">Continue to the App Store</a>
+      <p class="mt-3 text-sm text-[color:var(--color-ink-muted)]">3 days free, then renews yearly. Cancel anytime.</p>
     </dialog>
   )}
 
@@ -59,22 +66,26 @@ const startEvent = trial ? 'free-trial-cta' : 'start-cta';
   :global(html[data-platform='other']) .hero-cta .app-btn[data-only-block='other'],
   :global(html:not([data-platform])) .hero-cta .app-btn[data-only-block='other'] { display: inline-flex; }
 
-  .trial-qr { margin: auto; width: min(24rem, calc(100vw - 2rem)); padding: 2rem; border: 0; border-radius: 28px; background: white; color: var(--color-ink); text-align: center; }
-  .trial-qr p { text-align: center !important; margin-inline: auto; }
-  .trial-qr::backdrop { background: rgba(30, 42, 59, 0.45); }
-  .trial-qr__code { width: 14rem; margin: 1.25rem auto; }
-  .trial-qr__code :global(svg) { display: block; width: 100%; height: auto; }
-  .trial-qr__close { position: absolute; top: 0.75rem; right: 0.75rem; width: 2.5rem; height: 2.5rem; border-radius: 999px; font-weight: 800; color: var(--color-ink-muted); }
+  .trial-popup { margin: auto; width: min(24rem, calc(100vw - 2rem)); padding: 1.75rem 1.5rem; border: 0; border-radius: 28px; background: white; color: var(--color-ink); text-align: center; }
+  .trial-popup p { text-align: center !important; margin-inline: auto; }
+  .trial-popup::backdrop { background: rgba(30, 42, 59, 0.45); }
+  .trial-popup__steps { display: grid; gap: 0.625rem; margin: 1.25rem 0; padding: 0; list-style: none; counter-reset: step; text-align: left; font-size: 0.9375rem; font-weight: 600; line-height: 1.4; }
+  .trial-popup__steps li { display: flex; gap: 0.75rem; padding: 0 0.875rem; counter-increment: step; }
+  .trial-popup__steps li::before { content: counter(step); flex: none; font-weight: 800; color: var(--color-teal-dark); }
+  .trial-popup__steps .trial-popup__key { padding-block: 0.75rem; border-radius: 16px; background: #e6f7ee; }
+  .trial-popup__code { width: 12rem; margin: 1rem auto; }
+  .trial-popup__code :global(svg) { display: block; width: 100%; height: auto; }
+  .trial-popup__close { position: absolute; top: 0.75rem; right: 0.75rem; width: 2.5rem; height: 2.5rem; border-radius: 999px; font-weight: 800; color: var(--color-ink-muted); }
 </style>
 
 <script>
   // Delegated once, so it survives client-side navigation. The link itself stays
-  // for no-JS visitors, and the analytics handler counts the click as usual.
+  // for no-JS visitors. Analytics: opening = free_trial_open, continuing = free_trial_click.
   document.addEventListener('click', (event) => {
     const target = event.target instanceof Element ? event.target : null;
-    const dialog = document.getElementById('trial-qr') as HTMLDialogElement | null;
+    const dialog = document.getElementById('trial-popup') as HTMLDialogElement | null;
     if (!dialog) return;
     if (target === dialog) { dialog.close(); return; }
-    if (target?.closest('[data-trial-qr]')) { event.preventDefault(); dialog.showModal(); }
+    if (target?.closest('[data-trial-popup]')) { event.preventDefault(); dialog.showModal(); }
   });
 </script>
