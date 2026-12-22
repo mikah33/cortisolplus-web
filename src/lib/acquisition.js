@@ -60,6 +60,16 @@ export function isAppStoreLink(href) {
   return url.origin + url.pathname === ONELINK;
 }
 
+// The App Store offer-code link behind the homepage free trial button. It must
+// reach Apple untouched (the OneLink redirect would drop the code).
+export function isFreeTrialLink(href) {
+  try {
+    const url = new URL(href);
+    return url.origin === 'https://apps.apple.com' && /^\/redeem\/?$/.test(url.pathname)
+      && url.searchParams.get('id') === '6759510126' && url.searchParams.has('code');
+  } catch { return false; }
+}
+
 export function appStoreCampaignUrl(href, context) {
   if (!isAppStoreLink(href)) return null;
   // Our own App Store Connect campaign link (consts.ts appStoreCampaignLink, e.g.

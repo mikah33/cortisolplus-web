@@ -6,6 +6,8 @@ export const SITE = {
     'Explore your Apple Watch HRV, sleep and recovery with Cortisol+. A stress tracking app with a wellness score, guided breathing and clear limitations.',
   url: 'https://cortisolplus.com',
   appStoreUrl: 'https://apps.apple.com/app/id6759510126',
+  /** Offer code link: 3 days free, then the yearly plan at full price. iPhone only, new and lapsed subscribers. */
+  freeTrialUrl: 'https://apps.apple.com/redeem?ctx=offercodes&id=6759510126&code=TRYCORTISOL',
   googlePlayUrl: 'https://play.google.com/store/apps/details?id=com.elevatedsystems.cortisolplus',
   appStoreId: '6759510126',
   /** App Store Connect provider token for campaign links (Analytics › Acquisition › Campaigns). */

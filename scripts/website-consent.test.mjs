@@ -165,3 +165,12 @@ test('/start/ (no ClientRouter, so no astro:page-load) still loads analytics and
   assert.equal(views(), 1);
   assert.equal(page.window.dataLayer.filter(args => args[0] === 'event' && args[1] === 'page_view').length, 1);
 });
+
+test('the free trial button keeps its offer code and is counted once', () => {
+  const page = mount('analytics');
+  const trial = { href: 'https://apps.apple.com/redeem?ctx=offercodes&id=6759510126&code=EXAMPLE' };
+  page.click(trial);
+  assert.equal(trial.href, 'https://apps.apple.com/redeem?ctx=offercodes&id=6759510126&code=EXAMPLE');
+  assert.equal(page.window.dataLayer.filter(args => args[1] === 'free_trial_click').length, 1);
+  assert.equal(page.window.dataLayer.filter(args => args[1] === 'app_store_click').length, 0);
+});

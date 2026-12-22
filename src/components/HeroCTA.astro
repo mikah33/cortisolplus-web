@@ -3,21 +3,45 @@
 // onboarding (plan, checkout, then the app). A small link underneath goes
 // straight to that phone's store. Desktop gets a generic start button.
 // BaseLayout tags <html data-platform="ios|android|other">.
+import QRCode from 'qrcode';
 import { SITE } from '../consts';
 import GooglePlayIcon from './icons/GooglePlayIcon.astro';
 import { APPLE_PATH } from '../lib/storeIcons';
+
+interface Props {
+  /** Test (Dec 2026): iPhone and desktop go straight to the 3-day free trial
+      offer code instead of /start/. The code is App Store only, so Android keeps /start/. */
+  trial?: boolean;
+}
+const { trial = false } = Astro.props;
+const startHref = trial ? SITE.freeTrialUrl : '/start/';
+// Apple's redeem page is blank in desktop browsers, so desktop gets a QR code to scan.
+const trialQr = trial ? await QRCode.toString(SITE.freeTrialUrl, { type: 'svg', margin: 1, errorCorrectionLevel: 'M' }) : '';
+const startEvent = trial ? 'free-trial-cta' : 'start-cta';
 ---
 
 <div class="hero-cta">
-  <a href="/start/" class="app-btn w-full" data-only-block="ios" data-event="start-cta">
+  <a href={startHref} class="app-btn w-full" data-only-block="ios" data-event={startEvent}>
     <svg viewBox="0 0 24 24" fill="currentColor" class="h-5 w-5 -mt-0.5" aria-hidden="true"><path d={APPLE_PATH} /></svg>
-    Get Cortisol+ for iPhone
+    {trial ? 'Start 3-day free trial' : 'Get Cortisol+ for iPhone'}
   </a>
   <a href="/start/" class="app-btn w-full" data-only-block="android" data-event="start-cta">
     <GooglePlayIcon class="h-5 w-5" />
     Get Cortisol+ for Android
   </a>
-  <a href="/start/" class="app-btn w-full" data-only-block="other" data-event="start-cta">Get started ›</a>
+  <a href={startHref} class="app-btn w-full" data-only-block="other" data-event={startEvent} data-trial-qr={trial ? '' : undefined}>{trial ? 'Start 3-day free trial ›' : 'Get started ›'}</a>
+  {trial && (
+    <p class="hero-cta__terms mt-3 text-center text-sm font-semibold text-[color:var(--color-ink-muted)]">3 days free on iPhone, then renews yearly. Cancel anytime.</p>
+  )}
+  {trial && (
+    <dialog id="trial-qr" class="trial-qr" aria-labelledby="trial-qr-title">
+      <form method="dialog"><button class="trial-qr__close" aria-label="Close">✕</button></form>
+      <h2 id="trial-qr-title" class="text-2xl font-extrabold tracking-tight">Scan with your iPhone</h2>
+      <p class="mt-2 text-[0.9375rem] font-semibold text-[color:var(--color-ink-muted)]">Your 3-day free trial opens in the App Store.</p>
+      <div class="trial-qr__code" role="img" aria-label="QR code for the Cortisol+ free trial" set:html={trialQr} />
+      <p class="text-sm text-[color:var(--color-ink-muted)]">3 days free, then renews yearly. Cancel anytime.</p>
+    </dialog>
+  )}
 
   <p class="mt-3 text-center text-sm text-[color:var(--color-ink-muted)]">
     <a href={SITE.appStoreUrl} data-only="ios" data-event="appstore-click" class="underline underline-offset-2">Or download from the App Store</a>
@@ -28,9 +52,29 @@ import { APPLE_PATH } from '../lib/storeIcons';
 
 <style>
   /* data-only-block shows as display:block; buttons need their flex layout back. */
+  :global(html[data-platform='android']) .hero-cta__terms { display: none; }
   :global(html[data-platform]) .hero-cta .app-btn[data-only-block] { display: none; }
   :global(html[data-platform='ios']) .hero-cta .app-btn[data-only-block='ios'],
   :global(html[data-platform='android']) .hero-cta .app-btn[data-only-block='android'],
   :global(html[data-platform='other']) .hero-cta .app-btn[data-only-block='other'],
   :global(html:not([data-platform])) .hero-cta .app-btn[data-only-block='other'] { display: inline-flex; }
+
+  .trial-qr { margin: auto; width: min(24rem, calc(100vw - 2rem)); padding: 2rem; border: 0; border-radius: 28px; background: white; color: var(--color-ink); text-align: center; }
+  .trial-qr p { text-align: center !important; margin-inline: auto; }
+  .trial-qr::backdrop { background: rgba(30, 42, 59, 0.45); }
+  .trial-qr__code { width: 14rem; margin: 1.25rem auto; }
+  .trial-qr__code :global(svg) { display: block; width: 100%; height: auto; }
+  .trial-qr__close { position: absolute; top: 0.75rem; right: 0.75rem; width: 2.5rem; height: 2.5rem; border-radius: 999px; font-weight: 800; color: var(--color-ink-muted); }
 </style>
+
+<script>
+  // Delegated once, so it survives client-side navigation. The link itself stays
+  // for no-JS visitors, and the analytics handler counts the click as usual.
+  document.addEventListener('click', (event) => {
+    const target = event.target instanceof Element ? event.target : null;
+    const dialog = document.getElementById('trial-qr') as HTMLDialogElement | null;
+    if (!dialog) return;
+    if (target === dialog) { dialog.close(); return; }
+    if (target?.closest('[data-trial-qr]')) { event.preventDefault(); dialog.showModal(); }
+  });
+</script>
