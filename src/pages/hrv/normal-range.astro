@@ -23,6 +23,8 @@ const faqSchema = {
   '@type': 'FAQPage',
   mainEntity: [
     { '@type': 'Question', name: 'What is a normal HRV for my age?', acceptedAnswer: { '@type': 'Answer', text: "There is no single normal HRV range for everyone of the same age. Published averages go down with age, but people of the same age vary a lot. A useful comparison has to match the metric, how long the recording was and how it was taken. A quick Apple Watch reading, a 5-minute resting ECG and a 24-hour ECG are not the same thing." } },
+    { '@type': 'Question', name: 'What is the average heart rate variability range for adults?', acceptedAnswer: { '@type': 'Answer', text: 'In one large study of 1,906 healthy adults, average SDNN went from about 49–50 ms at ages 25–34 to about 28–30 ms at ages 65–74. Average RMSSD went from about 40–43 ms to about 19 ms. People of the same age varied widely around those averages, so they describe a group, not a normal range for you.' } },
+    { '@type': 'Question', name: 'Is there a sleeping heart rate variability chart?', acceptedAnswer: { '@type': 'Answer', text: 'Not one you can grade an overnight wearable reading against. Published HRV charts, including the one on this page, come from short recordings taken awake and lying still. HRV changes through the night and between sleep stages, so the best comparison for a sleeping reading is your own readings from similar nights.' } },
     { '@type': 'Question', name: 'What is RMSSD?', acceptedAnswer: { '@type': 'Answer', text: 'RMSSD stands for root mean square of successive differences between normal heartbeats. It looks at how much each gap between beats differs from the next one, so it shows short-term, beat-to-beat change. It is measured in milliseconds.' } },
     { '@type': 'Question', name: 'What is SDNN?', acceptedAnswer: { '@type': 'Answer', text: 'SDNN is the standard deviation of normal-to-normal (NN) beat intervals. It describes the overall spread of the gaps between beats during a recording, measured in milliseconds. It is the HRV metric Apple Health stores for Apple Watch.' } },
     { '@type': 'Question', name: 'Can I compare my Apple Watch HRV with an HRV-by-age chart?', acceptedAnswer: { '@type': 'Answer', text: "Only loosely. Apple Watch records SDNN, so a chart's SDNN columns are the closest match. But the Watch takes automatic samples while you are still, not a 5-minute ECG lying down after a rest. Use a chart to see the general age trend, and mainly compare your Watch readings with your own history." } },
@@ -32,7 +34,7 @@ const faqSchema = {
 <ArticleLayout seoTitle="Normal HRV by Age: Chart, RMSSD &amp; SDNN"
   title="Normal HRV by Age: Chart, RMSSD, SDNN & Apple Watch"
   description="An HRV-by-age chart from a 1,906-person study, plain definitions of RMSSD and SDNN, and why Apple Watch HRV can't be compared one-to-one with published norms."
-  updated="2026-11-12"
+  updated="2026-12-15"
   schema={faqSchema}
 >
 <InShort points={[
@@ -87,6 +89,16 @@ const faqSchema = {
 <ZenTip image="/app-ui/zen_presenting_new.webp">
   Use the chart to see the <strong>trend</strong>, not to grade yourself. Your own readings over time tell you more.
 </ZenTip>
+
+<h2 id="average-hrv-range">What is the average heart rate variability range for adults?</h2>
+<p><strong>In the study above, average SDNN went from about 49–50 ms at ages 25–34 to about 28–30 ms at ages 65–74. Average RMSSD went from about 40–43 ms to about 19 ms.</strong></p>
+<p>Those are averages, not a normal range. The standard deviations in the table are often almost half the average, so plenty of healthy people sat well above or below them.</p>
+<p>A "normal" heart rate variability for you depends on your age, the metric, how long the recording was and how it was taken. That's why your own average over several weeks is a better reference than any single table.</p>
+
+<h2 id="sleeping-hrv-chart">Is there a sleeping heart rate variability chart?</h2>
+<p><strong>Not one you can grade an overnight wearable reading against.</strong> Published HRV charts, including the one on this page, come from short recordings taken while awake and lying still.</p>
+<p>HRV changes through the night and between sleep stages, and wearables sample it at different times. A sleeping reading from your watch or ring is a different measurement from a 5-minute daytime ECG.</p>
+<p>Compare an overnight number with your own similar nights instead. Our guide to <a href="/blog/hrv-during-sleep/">low HRV during sleep</a> walks through what to check.</p>
 
 <h2 id="apple-watch-hrv-by-age">Apple Watch HRV by age: can I compare it with a chart?</h2>
 <p><strong>Only loosely. Apple Watch records SDNN, so a chart's SDNN columns are the closest match.</strong> But the Watch takes automatic samples while you are still, not a 5-minute ECG lying down after a rest.</p>
