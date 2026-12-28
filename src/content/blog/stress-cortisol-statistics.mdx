@@ -1,0 +1,170 @@
+---
+title: "Stress and cortisol statistics (2027)"
+seoTitle: "Stress and cortisol statistics (2027)"
+description: "Current numbers on stress, burnout, sleep, cortisol, HRV and wearables. Each one is linked to its original source and checked in December 2026."
+pubDate: 2026-12-28
+tags: [stress, cortisol, sleep, hrv, wearables, burnout]
+draft: false
+targetTool: /tools/stress-score/
+---
+import InShort from '../../components/article/InShort.astro';
+import ZenTip from '../../components/article/ZenTip.astro';
+import ZenPicture from '../../components/article/ZenPicture.astro';
+
+<InShort image="/app-ui/start/zen_presenting.webp" points={[
+  '<strong>72% of US adults</strong> say stress is just something to live with.',
+  '<strong>4 in 10 employees</strong> worldwide felt a lot of stress the day before.',
+  'Every number links to <strong>the team that measured it</strong>.',
+]} />
+
+This page collects the most useful recent numbers on stress and cortisol in one place. **We opened every source and checked each number against it on December 28, 2026.**
+
+## The 6 numbers to know
+
+<div class="not-prose my-6 grid gap-3 sm:grid-cols-2">
+  <div class="rounded-2xl border border-[color:var(--color-border)] p-4">
+    <p class="text-3xl font-extrabold text-[color:var(--color-ink)]">72%</p>
+    <p class="mt-1 text-[0.9375rem] leading-snug text-[color:var(--color-ink)]">of US adults say stress is “just something I have to live with”</p>
+    <p class="mt-2 text-sm"><a class="text-[color:var(--color-teal-dark)] underline" href="https://www.apa.org/news/press/releases/2026/10/stress-reshaping-lives">American Psychological Association, 2026</a></p>
+  </div>
+  <div class="rounded-2xl border border-[color:var(--color-border)] p-4">
+    <p class="text-3xl font-extrabold text-[color:var(--color-ink)]">40%</p>
+    <p class="mt-1 text-[0.9375rem] leading-snug text-[color:var(--color-ink)]">of employees worldwide felt a lot of stress the day before</p>
+    <p class="mt-2 text-sm"><a class="text-[color:var(--color-teal-dark)] underline" href="https://www.gallup.com/workplace/697904/state-of-the-global-workplace-global-data.aspx">Gallup, 2025 data</a></p>
+  </div>
+  <div class="rounded-2xl border border-[color:var(--color-border)] p-4">
+    <p class="text-3xl font-extrabold text-[color:var(--color-ink)]">29%</p>
+    <p class="mt-1 text-[0.9375rem] leading-snug text-[color:var(--color-ink)]">of full-time US workers feel burned out very often or always</p>
+    <p class="mt-2 text-sm"><a class="text-[color:var(--color-teal-dark)] underline" href="https://www.gallup.com/workplace/716780/workers-report-frequent-burnout.aspx">Gallup, 2026</a></p>
+  </div>
+  <div class="rounded-2xl border border-[color:var(--color-border)] p-4">
+    <p class="text-3xl font-extrabold text-[color:var(--color-ink)]">30.5%</p>
+    <p class="mt-1 text-[0.9375rem] leading-snug text-[color:var(--color-ink)]">of US adults average less than 7 hours of sleep</p>
+    <p class="mt-2 text-sm"><a class="text-[color:var(--color-teal-dark)] underline" href="https://www.cdc.gov/nchs/products/databriefs/db559.htm">CDC, 2024 data</a></p>
+  </div>
+  <div class="rounded-2xl border border-[color:var(--color-border)] p-4">
+    <p class="text-3xl font-extrabold text-[color:var(--color-ink)]">50–160%</p>
+    <p class="mt-1 text-[0.9375rem] leading-snug text-[color:var(--color-ink)]">rise in cortisol in the first 30 minutes after waking, in healthy adults</p>
+    <p class="mt-2 text-sm"><a class="text-[color:var(--color-teal-dark)] underline" href="https://pubmed.ncbi.nlm.nih.gov/15204030/">Clow et al., 2004</a></p>
+  </div>
+  <div class="rounded-2xl border border-[color:var(--color-border)] p-4">
+    <p class="text-3xl font-extrabold text-[color:var(--color-ink)]">37%</p>
+    <p class="mt-1 text-[0.9375rem] leading-snug text-[color:var(--color-ink)]">of US adults have a smartwatch</p>
+    <p class="mt-2 text-sm"><a class="text-[color:var(--color-teal-dark)] underline" href="https://www.pewresearch.org/chart/just-under-half-of-adults-under-50-have-a-smartwatch-while-smaller-shares-of-older-adults-say-so/">Pew Research Center, 2026</a></p>
+  </div>
+</div>
+
+<h2 id="stress">How many people are stressed?</h2>
+
+These are US surveys. They show what people say about their own stress.
+
+- **72%** of US adults agree that "stress is just something I have to live with" ([American Psychological Association, 2026](https://www.apa.org/news/press/releases/2026/10/stress-reshaping-lives); 3,132 adults).
+- **77%** name the cost of living as a significant source of stress ([same survey](https://www.apa.org/news/press/releases/2026/10/stress-reshaping-lives)).
+- **74%** name the future of the nation as a significant source of stress ([same survey](https://www.apa.org/news/press/releases/2026/10/stress-reshaping-lives)).
+- **47%** pulled back from at least one kind of social activity in the past year because of stress, uncertainty or feeling overwhelmed ([same survey](https://www.apa.org/news/press/releases/2026/10/stress-reshaping-lives)).
+- **48%** say they're more anxious than last year, up from **43%** in 2025 ([American Psychiatric Association, 2026](https://www.psychiatry.org/News-room/News-Releases/2026-Annual-Mental-Health-Poll); 2,201 adults).
+- **48%** name stress and **38%** name sleep as affecting their mental health. They're the top two factors ([same poll](https://www.psychiatry.org/News-room/News-Releases/2026-Annual-Mental-Health-Poll)).
+
+<h2 id="work">How common are work stress and burnout?</h2>
+
+- **40%** of employees worldwide felt a lot of stress the previous day ([Gallup, 2025 data](https://www.gallup.com/workplace/697904/state-of-the-global-workplace-global-data.aspx); 141,444 employed people).
+- **50%** of employees in the US and Canada said the same, the highest of any region ([Gallup](https://www.gallup.com/workplace/697904/state-of-the-global-workplace-global-data.aspx)).
+- **43%** of women and **39%** of men who work felt a lot of daily stress ([Gallup](https://www.gallup.com/workplace/697904/state-of-the-global-workplace-global-data.aspx)).
+- **45%** of managers did, compared with **39%** of people who don't manage others ([Gallup](https://www.gallup.com/workplace/697904/state-of-the-global-workplace-global-data.aspx)).
+- **29%** of full-time US workers feel burned out at work very often or always ([Gallup, August 2026](https://www.gallup.com/workplace/716780/workers-report-frequent-burnout.aspx); survey of 21,648 full- and part-time workers).
+- **891,000** workers in Great Britain had work-related stress, depression or anxiety in 2025/26 ([Health and Safety Executive, 2026](https://www.hse.gov.uk/statistics/assets/docs/stress.pdf)).
+- **18.2 million** working days were lost to it, or **20.4 days** per case ([same report](https://www.hse.gov.uk/statistics/assets/docs/stress.pdf)).
+- **12 billion** working days are lost worldwide each year to depression and anxiety. The cost is about **US$1 trillion** in lost productivity ([World Health Organization, 2026](https://www.who.int/news-room/fact-sheets/detail/mental-health-at-work)).
+
+Not sure which one you're dealing with? Try our [burnout check-in](/tools/burnout-risk/).
+
+<ZenTip image="/app-ui/zen/zen-desk.webp">
+  Quoting a survey? Check <strong>what was asked</strong>. "Stressed yesterday" and "burned out" are different questions.
+</ZenTip>
+
+<h2 id="sleep">How well are people sleeping?</h2>
+
+All of these come from the US National Health Interview Survey for 2024 ([CDC, published 2026](https://www.cdc.gov/nchs/products/databriefs/db559.htm)).
+
+- **30.5%** of US adults average less than 7 hours of sleep.
+- **15.4%** have trouble falling asleep most days or every day.
+- **18.5%** of women have trouble falling asleep, compared with **12.2%** of men.
+- **18.1%** have trouble staying asleep most days or every day.
+- **54.8%** wake up feeling well-rested most days or every day.
+
+If stress keeps you awake, read [cortisol insomnia](/blog/cortisol-sleep-insomnia/).
+
+<h2 id="cortisol">What do the numbers say about cortisol?</h2>
+
+[Cortisol](/blog/what-is-cortisol/) is your body's main stress hormone. Some of these studies are older, but they're still the main reviews on their question.
+
+- **50% to 160%:** how much cortisol in saliva rises in the first 30 minutes after waking, in healthy adults ([Clow et al., 2004](https://pubmed.ncbi.nlm.nih.gov/15204030/)).
+- **208 lab studies** show stressful tasks can raise cortisol, but the effect varies widely. It's largest when a task is out of your control and other people are judging you ([Dickerson and Kemeny, 2004](https://pubmed.ncbi.nlm.nih.gov/15122924/)).
+- **24 studies** found no clear overall change in cortisol after a night of lost sleep. Studies that tested blood serum did find higher levels ([Chen et al., 2024](https://pubmed.ncbi.nlm.nih.gov/38777757/)).
+- **96 people** took part in a trial where daily caffeine made the cortisol response to caffeine smaller, but didn't remove it ([Lovallo et al., 2005](https://pmc.ncbi.nlm.nih.gov/articles/PMC2257922/)).
+- **40 to 70 people per million** have Cushing's syndrome caused by their own body making too much cortisol ([NIDDK](https://www.niddk.nih.gov/health-information/endocrine-diseases/cushings-syndrome)).
+- **More than 10 million** Americans take glucocorticoids, medicines similar to cortisol, each year ([NIDDK](https://www.niddk.nih.gov/health-information/endocrine-diseases/cushings-syndrome)).
+
+<ZenPicture src="/app-ui/start/zen_explain.webp" caption="Feeling stressed is common. A cortisol disorder is rare." />
+
+<h2 id="hrv">How does heart rate variability change?</h2>
+
+Heart rate variability (HRV) is how much the time between your heartbeats changes. RMSSD is one common way to measure it, in milliseconds (ms).
+
+- **42.9 ms to 19.1 ms:** average resting RMSSD in women aged 25–34 compared with women aged 65–74 ([Voss et al., 2015](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0118308); 1,906 healthy adults).
+- **39.7 ms to 19.1 ms:** the same comparison in men ([Voss et al., 2015](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0118308)).
+- **47%:** by the sixth decade of life, 24-hour RMSSD is down to about this share of its level in the second decade ([Umetani et al., 1998](https://pubmed.ncbi.nlm.nih.gov/9502641/); 260 healthy people).
+- **37 publications** were reviewed on stress and HRV. In most of them, HRV changed when people were stressed ([Kim et al., 2018](https://pubmed.ncbi.nlm.nih.gov/29486547/)).
+
+See the full [HRV by age table](/hrv/normal-range/).
+
+<a href="/start/" data-start-cta class="not-prose my-8 flex items-center gap-4 rounded-2xl bg-[color:var(--color-ink)] p-5 text-white no-underline shadow-sm transition hover:brightness-110">
+  <img src="/apple-touch-icon.png" alt="" width="48" height="48" class="h-12 w-12 shrink-0 rounded-[13px]" />
+  <span class="min-w-0 flex-1 leading-snug">
+    <span class="block font-extrabold">Get your personal stress plan</span>
+    <span class="block text-sm text-white/75">A one-minute check-in with Zen, then your plan in Cortisol+</span>
+  </span>
+  <span class="shrink-0 rounded-full bg-white px-4 py-2 text-sm font-extrabold text-[color:var(--color-ink)]">Start ›</span>
+</a>
+
+<h2 id="wearables">How many people use wearables, and can they detect stress?</h2>
+
+- **37%** of US adults have a smartwatch ([Pew Research Center, 2026](https://www.pewresearch.org/chart/just-under-half-of-adults-under-50-have-a-smartwatch-while-smaller-shares-of-older-adults-say-so/); 5,119 adults).
+- **44%** of adults under 50 have one, compared with **24%** of those 65 and older ([Pew](https://www.pewresearch.org/chart/just-under-half-of-adults-under-50-have-a-smartwatch-while-smaller-shares-of-older-adults-say-so/)).
+- **46%** of US adults own a wearable of some kind, up from **13%** in 2015 ([Rock Health, December 2025](https://rockhealth.com/insights/whats-your-score-insights-on-wearables-and-connected-devices-from-rock-healths-2025-consumer-adoption-survey/); 8,000 adults).
+- **86%:** average accuracy of wearable AI at spotting stress in students. The likely range is wide, from 70% to 93%, and the authors call the performance "suboptimal" ([Abd-Alrazaq et al., 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC10867751/); 6 studies).
+
+More on [what a wearable can and can't tell you about stress](/stress/).
+
+<h2 id="what-helps">Does stress management lower cortisol?</h2>
+
+**Yes, on average, by a modest amount.** One review combined 58 studies with 3,508 people ([Rogerson et al., 2024](https://pubmed.ncbi.nlm.nih.gov/37879237/)).
+
+- **0.28:** the overall effect of stress management programs on cortisol, compared with control groups. The authors call it a medium effect.
+- **0.35:** the effect of both mindfulness or meditation and relaxation, the two types that worked best.
+
+These are effect sizes (Hedges' g), a standard way to compare studies. They aren't percentages.
+
+Want to try it? Start with [breathing exercises](/cortisol/lower/breathing-exercises/).
+
+<ZenTip image="/app-ui/zen_new_breathe.webp">
+  Pick <strong>one</strong> relaxing habit you'll actually repeat. A few slow breaths before bed is a good start.
+</ZenTip>
+
+<h2 id="method">How we checked these numbers</h2>
+
+1. We went to the team that measured each number, not a blog quoting it.
+2. We opened each source and compared the number, what it measures, the date and the sample size.
+3. We left out numbers we couldn't confirm.
+
+One example: a 2025 survey said 29% of EU workers have work-related stress, depression or anxiety. In December 2026, the agency behind it said [data for 11 of the 30 countries aren't reliable](https://osha.europa.eu/en/highlights/eu-osha-advises-against-use-some-osh-pulse-survey-data). So we didn't use it.
+
+For journal studies, we checked the published abstract or paper. None of these numbers come from Cortisol+ users.
+
+<h2 id="cite">How to cite this page</h2>
+
+You're welcome to use these numbers. Please link to the original source, and to this page if it helped you find it:
+
+> Cortisol+ Editorial. "Stress and cortisol statistics (2027)." cortisolplus.com/blog/stress-cortisol-statistics/. Checked December 28, 2026.
+
+Spotted a mistake or a newer number? [Tell us](/about/) and we'll check it.

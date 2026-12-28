@@ -55,6 +55,7 @@ export const BLOG_CLUSTERS: BlogCluster[] = [
     pillar: { href: '/cortisol/lower/', title: 'How to lower cortisol', hint: 'Habits and the evidence behind them' },
     posts: [
       'what-is-cortisol',
+      'stress-cortisol-statistics',
       'cortisol-spike-meaning',
       'cortisol-spike-causes',
       'cortisol-3am-wakeup',
