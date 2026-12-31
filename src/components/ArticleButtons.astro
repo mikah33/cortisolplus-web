@@ -1,0 +1,13 @@
+---
+// Sends article buttons to the App Store on iPhone (see lib/articleButtons.js).
+// Sits before WebsiteAnalytics, which then adds the website campaign to the links.
+---
+
+<script>
+  import { SITE } from '../consts';
+  import { updateArticleButtons } from '../lib/articleButtons.js';
+
+  const update = () => updateArticleButtons(document, SITE.appStoreUrl);
+  update();
+  document.addEventListener('astro:page-load', update);
+</script>
