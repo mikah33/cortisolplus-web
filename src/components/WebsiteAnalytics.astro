@@ -1,9 +1,9 @@
-<aside id="privacy-choices" hidden aria-label="Website privacy choices" class="fixed bottom-3 left-3 right-3 md:left-auto md:max-w-md z-[100] rounded-xl border border-[color:var(--color-border)] bg-white p-5 shadow-xl">
-  <p class="text-sm mb-3"><span data-privacy-text="opt-in">Help us understand website visits and App Store clicks. Optional analytics and advertising cookies stay off until you choose.</span><span data-privacy-text="default" hidden>We use Google Analytics and Meta Pixel to understand website visits, App Store clicks and sign-ups from our ads. You can turn either off.</span> Quiz answers are never sent. <a class="underline" href="/privacy/#website-analytics">Details</a></p>
-  <div class="flex flex-wrap gap-2 text-sm">
-    <button data-privacy-choice="necessary" class="rounded-lg border p-2">Necessary only</button>
-    <button data-privacy-choice="analytics" class="rounded-lg border p-2">Allow analytics</button>
-    <button data-privacy-choice="all" class="rounded-lg border p-2">Allow analytics &amp; ads</button>
+<aside id="privacy-choices" hidden aria-label="Website privacy choices" class="fixed bottom-[calc(0.5rem+env(safe-area-inset-bottom))] left-3 right-3 md:left-auto md:max-w-md z-[100] rounded-2xl border border-[color:var(--color-border)] bg-white px-3.5 py-3 shadow-xl">
+  <p class="mb-2 text-[0.8125rem] leading-snug"><span data-privacy-text="opt-in">Optional analytics and advertising cookies stay off until you choose.</span><span data-privacy-text="default" hidden>We use Google Analytics and Meta Pixel to measure visits, app clicks and ads. You can turn either off.</span> Quiz answers are never sent. <a class="underline" href="/privacy/#website-analytics">Details</a></p>
+  <div class="grid grid-cols-3 gap-2 text-xs font-semibold">
+    <button data-privacy-choice="necessary" class="min-h-10 rounded-lg border px-1 py-1 leading-tight text-balance">Necessary only</button>
+    <button data-privacy-choice="analytics" class="min-h-10 rounded-lg border px-1 py-1 leading-tight text-balance">Allow analytics</button>
+    <button data-privacy-choice="all" class="min-h-10 rounded-lg border px-1 py-1 leading-tight text-balance">Allow analytics &amp; ads</button>
   </div>
 </aside>
 
