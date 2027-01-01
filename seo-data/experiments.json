@@ -1,0 +1,116 @@
+{
+  "experiments": [
+    {
+      "id": "2027-01-01-stresswatch-alternatives-short-title",
+      "page": "/blog/stresswatch-alternatives/",
+      "type": "title_meta",
+      "source": "manual",
+      "group": "2027-01-short-titles",
+      "live_date": "2027-01-01",
+      "status": "running",
+      "target_queries": [],
+      "hypothesis": "Shortening the Google title to 60 characters or fewer raises CTR at a similar position.",
+      "notes": "Judge the 4 pages together, not one by one. Do not grade before 2027-02-19 (about 7 weeks: the pooled traffic is too small to detect a 50% CTR lift sooner). At the 28-day review, extend.",
+      "before": {
+        "title": "StressWatch alternatives: 7 Apple Watch stress apps compared (2026) | Cortisol+",
+        "description": "Looking past StressWatch? Compare Welltory, Bevel, Athlytic, Stress Monitor for Watch, Harvee, StressFace and Cortisol+ by what they read, what they show and who they suit."
+      },
+      "after": {
+        "title": "StressWatch Alternatives: 7 Apps Compared (2026) | Cortisol+",
+        "description": "Looking past StressWatch? Compare Welltory, Bevel, Athlytic, Stress Monitor for Watch, Harvee, StressFace and Cortisol+ by what they read, what they show and who they suit."
+      },
+      "baseline_28d": {
+        "start": "2026-12-04",
+        "end": "2026-12-31",
+        "clicks": 17,
+        "impressions": 598,
+        "ctr": 0.0284,
+        "position": 6.6
+      }
+    },
+    {
+      "id": "2027-01-01-body-battery-apple-watch-short-title",
+      "page": "/blog/body-battery-apple-watch/",
+      "type": "title_meta",
+      "source": "manual",
+      "group": "2027-01-short-titles",
+      "live_date": "2027-01-01",
+      "status": "running",
+      "target_queries": [],
+      "hypothesis": "Shortening the Google title to 60 characters or fewer raises CTR at a similar position.",
+      "notes": "Judge the 4 pages together, not one by one. Do not grade before 2027-02-19 (about 7 weeks: the pooled traffic is too small to detect a 50% CTR lift sooner). At the 28-day review, extend.",
+      "before": {
+        "title": "Body Battery on Apple Watch: 6 apps that track your energy (2026) | Cortisol+",
+        "description": "Apple Watch has no Garmin-style Body Battery. Compare Athlytic, Bevel, Welltory, PeakWatch, Body Insights and Cortisol+, which each show energy filling and draining through the day."
+      },
+      "after": {
+        "title": "Body Battery for Apple Watch: 6 Apps Compared | Cortisol+",
+        "description": "Apple Watch has no Garmin-style Body Battery. Compare Athlytic, Bevel, Welltory, PeakWatch, Body Insights and Cortisol+, which each show energy filling and draining through the day."
+      },
+      "baseline_28d": {
+        "start": "2026-12-04",
+        "end": "2026-12-31",
+        "clicks": 9,
+        "impressions": 835,
+        "ctr": 0.0108,
+        "position": 8.9
+      }
+    },
+    {
+      "id": "2027-01-01-stresswatch-vs-cortisol-plus-short-title",
+      "page": "/blog/stresswatch-vs-cortisol-plus/",
+      "type": "title_meta",
+      "source": "manual",
+      "group": "2027-01-short-titles",
+      "live_date": "2027-01-01",
+      "status": "running",
+      "target_queries": [],
+      "hypothesis": "Shortening the Google title to 60 characters or fewer raises CTR at a similar position.",
+      "notes": "Judge the 4 pages together, not one by one. Do not grade before 2027-02-19 (about 7 weeks: the pooled traffic is too small to detect a 50% CTR lift sooner). At the 28-day review, extend.",
+      "before": {
+        "title": "StressWatch vs Cortisol+: Which Apple Watch Stress App Is Right for You?",
+        "description": "StressWatch gives real-time wrist readings; Cortisol+ gives one daily score from HRV, sleep and recovery. See which fits your goals — with a clear head-to-head verdict."
+      },
+      "after": {
+        "title": "StressWatch vs Cortisol+: Apple Watch Apps Compared",
+        "description": "StressWatch gives real-time wrist readings; Cortisol+ gives one daily score from HRV, sleep and recovery. See which fits your goals — with a clear head-to-head verdict."
+      },
+      "baseline_28d": {
+        "start": "2026-12-04",
+        "end": "2026-12-31",
+        "clicks": 5,
+        "impressions": 576,
+        "ctr": 0.0087,
+        "position": 8.6
+      }
+    },
+    {
+      "id": "2027-01-01-best-hrv-apps-apple-watch-short-title",
+      "page": "/blog/best-hrv-apps-apple-watch/",
+      "type": "title_meta",
+      "source": "manual",
+      "group": "2027-01-short-titles",
+      "live_date": "2027-01-01",
+      "status": "running",
+      "target_queries": [],
+      "hypothesis": "Shortening the Google title to 60 characters or fewer raises CTR at a similar position.",
+      "notes": "Judge the 4 pages together, not one by one. Do not grade before 2027-02-19 (about 7 weeks: the pooled traffic is too small to detect a 50% CTR lift sooner). At the 28-day review, extend.",
+      "before": {
+        "title": "Best HRV apps for Apple Watch and iPhone (2026): 8 compared | Cortisol+",
+        "description": "Compare Athlytic, Bevel, Welltory, HRV4Training, Kubios, Elite HRV, HeartWatch and Cortisol+ by how they read heart rate variability, what they cost and who each one suits."
+      },
+      "after": {
+        "title": "Best HRV Apps for Apple Watch: 8 Compared (2026) | Cortisol+",
+        "description": "Compare Athlytic, Bevel, Welltory, HRV4Training, Kubios, Elite HRV, HeartWatch and Cortisol+ by how they read heart rate variability, what they cost and who each one suits."
+      },
+      "baseline_28d": {
+        "start": "2026-12-04",
+        "end": "2026-12-31",
+        "clicks": 11,
+        "impressions": 672,
+        "ctr": 0.0164,
+        "position": 14.5
+      }
+    }
+  ]
+}
