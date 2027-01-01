@@ -8,10 +8,10 @@ import ZenPicture from '../../components/article/ZenPicture.astro';
 
 import { medicalWebPage } from '../../lib/schema';
 
-const UPDATED = '2026-11-12';
+const UPDATED = '2027-01-01';
 
 const schema = medicalWebPage({
-  name: 'How Fitbit Tracks Stress: HRV, EDA & Stress Management Score',
+  name: 'EDA Scan on Fitbit: What It Is and How to Read It',
   pathname: '/fitbit/',
   lastReviewed: UPDATED,
 });
@@ -19,6 +19,18 @@ const schema = medicalWebPage({
 // The FAQ component renders every answer visibly and emits the FAQPage
 // JSON-LD from this same array, so visible text and schema always match.
 const faqs: FAQItem[] = [
+  {
+    q: 'What is an EDA scan on Fitbit?',
+    a: "EDA stands for electrodermal activity. The sensor detects tiny changes in the sweat level of your skin, which is controlled by the sympathetic nervous system. Charge 5, Charge 6 and Sense support on-demand EDA scans; Fitbit Sense devices and Pixel Watch 2 and later use continuous EDA (cEDA) for Body Responses.",
+  },
+  {
+    q: 'What is a good EDA score on Fitbit?',
+    a: "Fitbit does not publish a 'good' EDA score or a target number of EDA responses. Its guidance is that responses vary and you should typically expect fewer EDA responses the calmer you are. Movement, noise and temperature can also cause responses, so compare scans taken in similar conditions against your own history.",
+  },
+  {
+    q: 'How accurate is a Fitbit EDA scan?',
+    a: "It can help you spot your own patterns, but it can't prove you're stressed. We haven't found an independent study that tested the Fitbit EDA scan itself, and studies of other wrist EDA sensors give mixed results. Movement, noise and temperature can change the count, so compare scans taken in similar conditions.",
+  },
   {
     q: 'What are Body Responses on Fitbit?',
     a: "A Body Response is Fitbit's notice that your physiological signals show a sudden, rapid increase in autonomic nervous system (fight-or-flight) activity. It is available on Fitbit Sense devices and Google Pixel Watch 2 and later. It can reflect stress, but also exercise, excitement, heat or caffeine, which is why you are asked to log how you feel. It is not a cortisol reading.",
@@ -36,14 +48,6 @@ const faqs: FAQItem[] = [
     a: "Fitbit does not measure a stress hormone. It infers physical signs of stress from sensor data your device already collects: heart rate, heart-rate variability (HRV), electrodermal activity (EDA) on supported devices, and sleep. These signals reflect your autonomic nervous system, which shifts toward 'fight or flight' under strain. Fitbit combines more than 10 factors into a daily Resilience rating (formerly the 1–100 Stress Management Score).",
   },
   {
-    q: 'What is an EDA scan on Fitbit?',
-    a: "EDA stands for electrodermal activity. The sensor detects tiny changes in the sweat level of your skin, which is controlled by the sympathetic nervous system. Charge 5, Charge 6 and Sense support on-demand EDA scans; Fitbit Sense devices and Pixel Watch 2 and later use continuous EDA (cEDA) for Body Responses.",
-  },
-  {
-    q: 'What is a good EDA score on Fitbit?',
-    a: "Fitbit does not publish a 'good' EDA score or a target number of EDA responses. Its guidance is that responses vary and you should typically expect fewer EDA responses the calmer you are. Movement, noise and temperature can also cause responses, so compare scans taken in similar conditions against your own history.",
-  },
-  {
     q: 'What is a good Fitbit stress score?',
     a: 'Fitbit no longer shows a 1–100 stress number. Since May 19, 2026, the Stress Management Score has been replaced by Resilience, rated Optimal, Balanced or Low. Optimal is the best of the three. There is no universal cutoff behind the label that you can compare with someone else; your personal baseline and trend matter more than any single day.',
   },
@@ -53,7 +57,7 @@ const faqs: FAQItem[] = [
   },
   {
     q: 'Is Fitbit stress tracking accurate?',
-    a: 'Fitbit stress tracking is a reasonable estimate of physiological arousal, not a clinical measurement. HRV, heart rate, and EDA are all validated markers of autonomic activity, but the score is a proprietary composite and can be affected by illness, caffeine, alcohol, exercise timing, and poor sensor contact. Use it to spot trends over weeks, not to diagnose anything.',
+    a: 'Fitbit stress tracking is a reasonable estimate of physiological arousal, not a clinical measurement. Heart rate, HRV and EDA all reflect how your nervous system is responding, but Fitbit\'s rating is its own formula and can be affected by illness, caffeine, alcohol, exercise timing, and poor sensor contact. Use it to spot trends over weeks, not to diagnose anything.',
   },
   {
     q: 'What does Fitbit stress tracking not tell you?',
@@ -62,14 +66,14 @@ const faqs: FAQItem[] = [
 ];
 
 const toc = [
-  { id: 'body-responses', label: 'What are Body Responses on Fitbit?' },
-  { id: 'how-to-track-stress', label: 'How to track stress levels on Fitbit' },
-  { id: 'does-fitbit-track-stress', label: 'Does Fitbit track stress?' },
-  { id: 'how-fitbit-measures-stress', label: 'How does Fitbit measure stress?' },
   { id: 'eda-sensor', label: 'What is an EDA scan on Fitbit?' },
-  { id: 'good-eda-score', label: 'What is a good EDA score on Fitbit?' },
+  { id: 'eda-scan-charge-6', label: 'How to do an EDA scan on Charge 6' },
+  { id: 'good-eda-score', label: 'What is a good EDA score?' },
+  { id: 'eda-accuracy', label: 'How accurate is it?' },
+  { id: 'body-responses', label: 'What are Body Responses on Fitbit?' },
+  { id: 'does-fitbit-track-stress', label: 'Does Fitbit track stress?' },
+  { id: 'how-to-track-stress', label: 'How to track stress levels on Fitbit' },
   { id: 'resilience', label: 'Resilience (the old Stress Management Score)' },
-  { id: 'limits', label: 'What Fitbit stress tracking can’t tell you' },
   { id: 'faq', label: 'FAQ' },
 ];
 
@@ -106,9 +110,9 @@ const proseCard = `app-card px-5 py-6 sm:px-8 sm:py-8 prose prose-base sm:prose-
   <article class="max-w-3xl mx-auto px-4 pt-6 pb-16">
     <header class="px-1 mb-6">
       <div class="text-xs uppercase tracking-widest text-[color:var(--color-teal-dark)] font-semibold mb-2">Fitbit</div>
-      <h1 class="text-[2rem] md:text-5xl leading-[1.1] font-extrabold tracking-tight mb-3 text-balance">Fitbit stress tracking, explained</h1>
+      <h1 class="text-[2rem] md:text-5xl leading-[1.1] font-extrabold tracking-tight mb-3 text-balance">EDA scan on Fitbit: what it is and how to read it</h1>
       <p class="text-[1.0625rem] md:text-xl leading-relaxed text-[color:var(--color-ink-muted)] text-pretty">
-        Your Fitbit can't measure a stress hormone. Instead, it reads the body's signs of stress (heart rate, HRV, sweat response and sleep) and turns them into a daily rating. Here's how it works, where to find it, and where it stops.
+        An EDA scan checks tiny sweat changes on your skin for signs of stress. Here's how to run one, what your number means, and how much to trust it.
       </p>
       <p class="text-sm text-[color:var(--color-ink-muted)] mt-4">
         Updated {new Date(UPDATED).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })} · By <a href="/about/" class="underline underline-offset-2">Cortisol+ Editorial</a>
@@ -116,9 +120,9 @@ const proseCard = `app-card px-5 py-6 sm:px-8 sm:py-8 prose prose-base sm:prose-
     </header>
 
     <InShort points={[
-      'Fitbit tracks stress <strong>indirectly</strong>, from heart rate, HRV, skin sweat (EDA) and sleep. Not cortisol.',
-      'Find it: Google Health app → <strong>Health</strong> → <strong>Mental wellbeing</strong> → <strong>Resilience</strong>.',
-      'There\'s <strong>no "good" EDA score</strong>. Fewer EDA responses typically means calmer.',
+      'An EDA scan counts <strong>tiny sweat changes</strong> on your skin. It doesn\'t measure cortisol.',
+      '<strong>On Charge 6:</strong> open EDA Scan, hold both sides, and keep still.',
+      'There\'s <strong>no official "good" number</strong>. Fewer responses usually means calmer.',
     ]} />
 
     <!-- On this page -->
@@ -132,7 +136,83 @@ const proseCard = `app-card px-5 py-6 sm:px-8 sm:py-8 prose prose-base sm:prose-
     </nav>
 
     <div class={proseCard}>
-      <p class="!text-[color:var(--color-ink-muted)] text-sm sm:text-base"><strong>2026 name changes:</strong> on May 19, 2026, the Fitbit app became the <strong>Google Health app</strong>. The Stress Management Score was renamed <strong>Resilience</strong>. It now shows Optimal, Balanced or Low instead of a number (<a href="https://support.google.com/googlehealth/answer/17068213?hl=en">Google Health Help — what's new</a>). Your Fitbit device works the same way. Only the app labels moved.</p>
+      <h2 id="eda-sensor" class="!mt-0">What is an EDA scan on Fitbit?</h2>
+      <p><strong>An EDA scan is a short check of tiny sweat changes on your skin.</strong> Fitbit counts those changes as "EDA responses" and uses them as a sign of stress.</p>
+      <p>EDA stands for <strong>electrodermal activity</strong>. Your "fight or flight" system controls your sweat glands, so they can react when you're stressed, excited or startled.</p>
+      <p>An EDA scan <strong>doesn't measure cortisol</strong> or any other hormone.</p>
+
+      <h3>Which Fitbits have EDA?</h3>
+      <ul>
+        <li><strong>EDA scans you start yourself:</strong> Charge 5, Charge 6 and Sense.</li>
+        <li><strong>All-day EDA:</strong> Sense 2 and Pixel Watch 2 and later. It runs in the background and helps power <a href="#body-responses">Body Responses</a>.</li>
+      </ul>
+
+      <h2 id="eda-scan-charge-6">How to do an EDA scan on Fitbit Charge 6</h2>
+      <p><strong>Open the EDA Scan app, hold both sides of the tracker, and keep still.</strong> These steps come from the <a href="https://gzhls.at/blob/ldb/b/3/4/4/7ab3c4598d2622e9e1dc283a4f7ab5cc9b21.pdf#page=35">Charge 6 user manual</a>:</p>
+      <ol>
+        <li><strong>Swipe left or right</strong> to the EDA Scan app and tap it.</li>
+        <li><strong>Tap the play icon.</strong> To change how long it runs, swipe up and tap <strong>Edit length</strong> first.</li>
+        <li><strong>Hold the sides</strong> gently with your thumb and index finger.</li>
+        <li><strong>Stay still</strong> until it ends. If you let go, the scan pauses.</li>
+        <li><strong>Log your mood</strong>, or tap Skip.</li>
+        <li><strong>Swipe up</strong> to see your EDA responses, and your heart rate at the start and end.</li>
+      </ol>
+
+      <figure class="not-prose my-6 rounded-3xl bg-[color:var(--color-mint-soft)] px-4 py-6 text-center">
+        <svg viewBox="0 0 320 190" role="img" aria-labelledby="eda-grip-title" class="mx-auto block h-auto w-full max-w-sm">
+          <title id="eda-grip-title">Fitbit Charge tracker with a thumb on one long side and an index finger on the other</title>
+          <rect x="132" y="0" width="56" height="190" rx="10" fill="#c9d3d1" />
+          <rect x="122" y="40" width="76" height="110" rx="18" fill="#1d2733" />
+          <rect x="130" y="50" width="60" height="90" rx="10" fill="#0b1118" />
+          <text x="160" y="91" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">EDA</text>
+          <text x="160" y="110" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">Scan</text>
+          <rect x="116" y="70" width="6" height="50" rx="3" fill="#2fae86" />
+          <rect x="198" y="70" width="6" height="50" rx="3" fill="#2fae86" />
+          <rect x="18" y="76" width="96" height="38" rx="19" fill="#b9794f" />
+          <rect x="206" y="78" width="96" height="34" rx="17" fill="#b9794f" />
+          <text x="62" y="138" text-anchor="middle" font-size="15" font-weight="700" fill="#1d2733">Thumb</text>
+          <text x="254" y="138" text-anchor="middle" font-size="15" font-weight="700" fill="#1d2733">Index finger</text>
+        </svg>
+        <figcaption class="mt-3 text-sm font-semibold text-[color:var(--color-ink)]">Charge 5 and 6: hold both long sides until the scan ends.</figcaption>
+      </figure>
+
+      <p>Charge 5 works the same way. On the first Fitbit Sense, you cover the screen with your palm instead.</p>
+
+      <h3>Why can't I see my EDA scans in the app?</h3>
+      <p><strong>They now stay on your device.</strong> Google says scans from Charge 5, Charge 6 and Sense no longer save to the phone app (<a href="https://support.google.com/googlehealth/answer/14237928?hl=en">Google Health Help</a>). Write your number down if you want to compare scans.</p>
+
+      <h2 id="good-eda-score">What is a good EDA score on Fitbit?</h2>
+      <p><strong>There's no official "good" number.</strong> Google only says to expect fewer EDA responses the calmer you are (<a href="https://support.google.com/googlehealth/answer/14237928?hl=en">Google Health Help</a>).</p>
+      <p>You may see "1 to 20 is normal" online. We couldn't find that range in Google's help pages or the Charge 6 manual, so don't worry if you're outside it.</p>
+      <p><strong>Compare your number with your own past scans:</strong></p>
+      <ul>
+        <li><strong>Lower than usual:</strong> your body may be calmer.</li>
+        <li><strong>Higher than usual:</strong> something stirred you up. It could be stress, but also movement, noise or a change in temperature.</li>
+        <li><strong>About the same:</strong> that's your normal.</li>
+      </ul>
+      <p>Use the <strong>same scan length</strong> each time. A longer scan has more time to pick up responses.</p>
+
+      <ZenTip image="/app-ui/zen_new_breathe.webp">
+        Scan at the <strong>same time of day</strong>. Google's researchers found skin sweat levels tend to be highest around 6am and lowest around 10pm (<a href="https://research.google/blog/what-does-electrodermal-sensing-reveal-insights-from-the-pixel-watch-fitbit-sense-2/">Google Research</a>).
+      </ZenTip>
+
+      <h2 id="eda-accuracy">How accurate is a Fitbit EDA scan?</h2>
+      <p><strong>It's useful for spotting your own patterns, but it can't prove you're stressed.</strong> We haven't found an independent study that tested the Fitbit EDA scan itself.</p>
+      <p>Studies of other wrist sensors are mixed:</p>
+      <ul>
+        <li><strong>In a lab:</strong> one device told calm from distress about 89% of the time, in 50 people looking at pictures (<a href="https://pubmed.ncbi.nlm.nih.gov/29023403/">Zangróniz et al., 2017</a>).</li>
+        <li><strong>In a stressful driving test:</strong> a different wristband's EDA readings didn't match the gold-standard equipment, in 14 people (<a href="https://pubmed.ncbi.nlm.nih.gov/37896517/">Costantini et al., 2023</a>).</li>
+      </ul>
+      <p>An EDA scan also can't tell good excitement from bad stress. <strong>Treat one high scan as a hint, not a result.</strong></p>
+
+      <a href="/start/" data-start-cta class="not-prose my-8 flex items-center gap-4 rounded-2xl bg-[color:var(--color-ink)] p-5 text-white no-underline shadow-sm transition hover:brightness-110">
+        <img src="/apple-touch-icon.png" alt="" width="48" height="48" class="h-12 w-12 shrink-0 rounded-[13px]" />
+        <span class="min-w-0 flex-1 leading-snug">
+          <span class="block font-extrabold">Get your personal stress plan</span>
+          <span class="block text-sm text-white/75">A one-minute check-in with Zen, then your plan in Cortisol+</span>
+        </span>
+        <span class="shrink-0 rounded-full bg-white px-4 py-2 text-sm font-extrabold text-[color:var(--color-ink)]">Start ›</span>
+      </a>
 
       <h2 id="body-responses">What are Body Responses on Fitbit?</h2>
       <p><strong>A Body Response is Fitbit's notice that your body is showing signs that could be stress.</strong></p>
@@ -153,17 +233,6 @@ const proseCard = `app-card px-5 py-6 sm:px-8 sm:py-8 prose prose-base sm:prose-
         When a Body Response pops up, log what you were doing. <strong>Coffee, a workout or a hot room</strong> can trigger one too.
       </ZenTip>
 
-      <h2 id="how-to-track-stress">How to track stress levels on Fitbit</h2>
-      <p>Fitbit's stress features live in the Google Health app (the renamed Fitbit app). Step by step:</p>
-      <ol>
-        <li><strong>Wear a compatible device overnight and let it sync.</strong> Resilience works on Charge 4, 5 and 6, Inspire 2 and 3, Luxe, the Sense series, Versa 2, 3 and 4, Pixel Watch 2 and later, and Google Fitbit Air.</li>
-        <li><strong>Open your daily Resilience rating:</strong> tap the <strong>Health</strong> tab. Under <em>Focus areas</em>, tap <strong>Mental wellbeing</strong> → <strong>Resilience</strong>.</li>
-        <li><strong>Check Body Responses</strong> (Sense series, Pixel Watch 2 and later): from <strong>Mental wellbeing</strong>, tap <strong>Body responses</strong> for the day and week views. On the device, you can log your mood when an alert arrives.</li>
-        <li><strong>Run an EDA scan</strong> (Charge 5, Charge 6, Sense): open the <strong>EDA Scan</strong> app on the device and stay still while you hold it. On Charge 5, hold the sides of the tracker with your thumb and index finger. The summary shows your number of EDA responses, and your heart rate at the start and end (<a href="https://www.fitbit.com/content/assets/help/manuals/manual_charge_5_en_US.pdf">Fitbit Charge 5 user manual</a>). These results now stay on the device.</li>
-        <li><strong>Read the trend, not the day.</strong> Look at a week or two of ratings next to your <a href="/fitbit/hrv/">Fitbit HRV</a> and sleep before you draw conclusions.</li>
-      </ol>
-      <p>Menus and device lists come from <a href="https://support.google.com/googlehealth/answer/14237928?hl=en">Google Health Help</a>. They can differ by app version and region.</p>
-
       <h2 id="does-fitbit-track-stress">Does Fitbit track stress?</h2>
       <p><strong>Yes, but indirectly.</strong> Fitbit tracks the physical signs of stress. It doesn't track stress itself, or any stress hormone.</p>
       <ul>
@@ -182,36 +251,22 @@ const proseCard = `app-card px-5 py-6 sm:px-8 sm:py-8 prose prose-base sm:prose-
       <h3>The four signals Fitbit reads</h3>
       <p><strong>1. Heart rate variability (HRV).</strong> HRV is the change in time between one heartbeat and the next. Oddly, more variation is usually healthier. It reflects strong "rest and digest" (vagal) tone. Falling HRV is one of the most consistent body markers of stress load in the research. Fitbit measures HRV overnight, when things like caffeine and movement matter least. See <a href="/fitbit/hrv/">our full guide to Fitbit HRV</a>.</p>
       <p><strong>2. Resting and raised heart rate.</strong> A resting heart rate that runs higher than your normal, or stays high when you'd expect it to settle, is a classic sign that "fight or flight" is in charge. Fitbit tracks this all the time with the light-based (PPG) sensor on your wrist.</p>
-      <p><strong>3. Electrodermal activity (EDA).</strong> Changes in skin sweat driven by "fight or flight". More on this below.</p>
+      <p><strong>3. Electrodermal activity (EDA).</strong> Changes in skin sweat driven by "fight or flight". See <a href="#eda-sensor">what an EDA scan is</a>.</p>
       <p><strong>4. Sleep.</strong> Sleep both reflects stress and helps control it. Short or broken sleep raises how stirred up your body is the next day. Fitbit adds sleep quality and amount straight into its stress and readiness scores.</p>
 
       <ZenPicture src="/app-ui/start/zen_watch.webp" caption="Heart rate, HRV, skin sweat and sleep: the four signals behind Fitbit's stress features." />
 
-      <h2 id="eda-sensor">What is an EDA scan on Fitbit?</h2>
-      <p><strong>An EDA scan is a short, still reading of your skin's sweat response that Fitbit uses as a sign of stress.</strong> EDA stands for <strong>electrodermal activity</strong>. In Google's words, it's "tiny changes in the sweat level of your skin." Your "fight or flight" system controls your sweat glands. So these changes can show trends in how your body responds to stress (<a href="https://www.fitbit.com/content/assets/help/manuals/manual_charge_5_en_US.pdf">Fitbit Charge 5 manual</a>).</p>
-      <p>On devices with an EDA sensor, such as Fitbit Sense and Charge 5 and later, you can run an EDA Scan by holding the device still with your hand or fingers. More responses during a scan can mean a more reactive stress state.</p>
-      <p>Fitbit uses EDA in two ways:</p>
-      <ul>
-        <li><strong>Spot-check EDA scans</strong> run when you start them, on Charge 5, Charge 6 and Sense. Google says these results now stay on the device and no longer sync to the phone app.</li>
-        <li><strong>Continuous EDA (cEDA)</strong> on the Sense series and Pixel Watch 2 and later runs in the background and powers Body Responses (<a href="https://support.google.com/googlehealth/answer/14237928?hl=en">Google Health Help</a>).</li>
-      </ul>
-
-      <h3 id="eda-scan-charge-6">How to do an EDA scan on Fitbit Charge 6</h3>
-      <p>On Charge 6, open the EDA Scan app on the tracker, then rest your fingers on the sides of the device and keep still until the scan ends. You'll see how many EDA responses it counted. Charge 5 and the Sense series work the same way; Sense uses your palm over the screen. Since these results stay on the device, note the count yourself if you want to compare scans.</p>
-
-      <h2 id="good-eda-score">What is a good EDA score on Fitbit?</h2>
-      <p><strong>Fitbit doesn't define a "good" EDA score or a target number of responses.</strong></p>
-      <p>Its only guidance is: "while your EDA response may vary, you should typically expect fewer EDA responses the calmer you are" (<a href="https://support.google.com/googlehealth/answer/14237928?hl=en">Google Health Help</a>). Movement, noise and temperature changes can also trigger responses.</p>
-      <p>How to use the number:</p>
-      <ul>
-        <li>Scan at a similar time, in a similar place, sitting still.</li>
-        <li>Compare with your own earlier scans.</li>
-        <li>A lower count than usual suggests a calmer state. One high scan after coffee or a walk tells you little.</li>
-      </ul>
-
-      <ZenTip image="/app-ui/zen_new_breathe.webp">
-        Pick one calm, quiet time for your EDA scans, like before breakfast. <strong>Same time, same place</strong> makes them easier to compare.
-      </ZenTip>
+      <h2 id="how-to-track-stress">How to track stress levels on Fitbit</h2>
+      <p class="!text-[color:var(--color-ink-muted)] text-sm sm:text-base"><strong>2026 name changes:</strong> on May 19, 2026, the Fitbit app became the <strong>Google Health app</strong>. The Stress Management Score was renamed <strong>Resilience</strong>. It now shows Optimal, Balanced or Low instead of a number (<a href="https://support.google.com/googlehealth/answer/17068213?hl=en">Google Health Help — what's new</a>). Your Fitbit device works the same way. Only the app labels moved.</p>
+      <p>Fitbit's stress features live in the Google Health app (the renamed Fitbit app). Step by step:</p>
+      <ol>
+        <li><strong>Wear a compatible device overnight and let it sync.</strong> Resilience works on Charge 4, 5 and 6, Inspire 2 and 3, Luxe, the Sense series, Versa 2, 3 and 4, Pixel Watch 2 and later, Google Fitbit Air and Google Fitbit Edge.</li>
+        <li><strong>Open your daily Resilience rating:</strong> tap the <strong>Health</strong> tab. Under <em>Focus areas</em>, tap <strong>Mental wellbeing</strong> → <strong>Resilience</strong>.</li>
+        <li><strong>Check Body Responses</strong> (Sense series, Pixel Watch 2 and later): from <strong>Mental wellbeing</strong>, tap <strong>Body responses</strong> for the day and week views. On the device, you can log your mood when an alert arrives.</li>
+        <li><strong>Run an EDA scan</strong> (Charge 5, Charge 6, Sense). <a href="#eda-scan-charge-6">See the steps above</a>.</li>
+        <li><strong>Read the trend, not the day.</strong> Look at a week or two of ratings next to your <a href="/fitbit/hrv/">Fitbit HRV</a> and sleep before you draw conclusions.</li>
+      </ol>
+      <p>Menus and device lists come from <a href="https://support.google.com/googlehealth/answer/14237928?hl=en">Google Health Help</a>. They can differ by app version and region.</p>
 
       <h2 id="resilience">Resilience: the old Stress Management Score</h2>
       <p>Each morning, compatible devices give you a daily rating of how well you can handle strain.</p>
@@ -234,15 +289,6 @@ const proseCard = `app-card px-5 py-6 sm:px-8 sm:py-8 prose prose-base sm:prose-
       </ul>
       <p>A low readiness score after a stretch of poor sleep or high stress is a nudge to put recovery first, rather than a hard workout.</p>
 
-      <a href="/start/" data-start-cta class="not-prose my-8 flex items-center gap-4 rounded-2xl bg-[color:var(--color-ink)] p-5 text-white no-underline shadow-sm transition hover:brightness-110">
-        <img src="/apple-touch-icon.png" alt="" width="48" height="48" class="h-12 w-12 shrink-0 rounded-[13px]" />
-        <span class="min-w-0 flex-1 leading-snug">
-          <span class="block font-extrabold">Get your personal stress plan</span>
-          <span class="block text-sm text-white/75">A one-minute check-in with Zen, then your plan in Cortisol+</span>
-        </span>
-        <span class="shrink-0 rounded-full bg-white px-4 py-2 text-sm font-extrabold text-[color:var(--color-ink)]">Start ›</span>
-      </a>
-
       <h2 id="limits">What Fitbit stress tracking does — and doesn't — tell you</h2>
       <p><strong>What it does well:</strong> it gives you a measurable signal of how stirred up your body is, which you can watch as a trend over weeks. Falling HRV, a slowly rising resting heart rate and reactive EDA scans together paint a real picture of building strain.</p>
       <p><strong>What it can't do:</strong></p>
@@ -264,7 +310,10 @@ const proseCard = `app-card px-5 py-6 sm:px-8 sm:py-8 prose prose-base sm:prose-
         <li><a href="https://support.google.com/googlehealth/answer/17068213?hl=en" rel="nofollow">Google Health Help — What is new with the redesigned Google Health app</a></li>
         <li><a href="https://blog.google/products-and-platforms/products/google-health/google-health-app/" rel="nofollow">Google — Introducing the Google Health app</a></li>
         <li><a href="https://blog.google/products/fitbit/how-we-trained-fitbits-body-response-feature-to-detect-stress/" rel="nofollow">Google — How we trained Fitbit's Body Response feature to detect stress</a></li>
-        <li><a href="https://www.fitbit.com/content/assets/help/manuals/manual_charge_5_en_US.pdf" rel="nofollow">Fitbit Charge 5 user manual — Use the EDA Scan app</a></li>
+        <li><a href="https://gzhls.at/blob/ldb/b/3/4/4/7ab3c4598d2622e9e1dc283a4f7ab5cc9b21.pdf#page=35" rel="nofollow">Fitbit Charge 6 user manual — Use the EDA Scan app (page 35)</a></li>
+        <li><a href="https://research.google/blog/what-does-electrodermal-sensing-reveal-insights-from-the-pixel-watch-fitbit-sense-2/" rel="nofollow">Google Research — What does electrodermal sensing reveal?</a></li>
+        <li><a href="https://pubmed.ncbi.nlm.nih.gov/37896517/" rel="nofollow">Costantini S et al. Wrist-Worn Sensor Validation for HRV and Electrodermal Activity Detection. Sensors. 2023.</a></li>
+        <li><a href="https://pubmed.ncbi.nlm.nih.gov/29023403/" rel="nofollow">Zangróniz R et al. Electrodermal Activity Sensor for Classification of Calm/Distress Condition. Sensors. 2017.</a></li>
         <li><a href="https://support.google.com/fitbit/answer/14237928?hl=en" rel="nofollow">Fitbit / Google Health Help — Manage stress &amp; mindfulness (Stress Management Score)</a></li>
         <li><a href="https://support.google.com/fitbit/answer/14236710?hl=en" rel="nofollow">Fitbit / Google Health Help — Readiness Score</a></li>
         <li><a href="https://support.google.com/fitbit/answer/14236917?hl=en" rel="nofollow">Fitbit / Google Health Help — Track your health metrics (HRV)</a></li>
