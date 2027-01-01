@@ -1,0 +1,63 @@
+query,page,impressions_28d,clicks_28d,avg_position,action,status
+what is eda scan on fitbit,/fitbit/,42,0,10.0,EDA scan H2s,in PR #97
+cortisol,/cortisol/,41,0,18.2,"Head term, no section gap",skip
+apple watch hrv,/blog/apple-watch-hrv-not-updating/,34,0,15.7,"Head term ""apple watch hrv"" is intent mismatch; PRs #88/#90 touch file",skip
+stresswatch,/blog/stresswatch-vs-cortisol-plus/,31,0,11.2,Query H2,in PR #97
+heart rate variability range,/hrv/normal-range/,29,0,14.5,Added H2s: average heart rate variability range; sleeping heart rate variability chart,done (this branch)
+low hrv during sleep,/blog/hrv-during-sleep/,27,0,23.1,"H2 renamed to ""What does low HRV during sleep mean?""; added ""Why is my HRV low during sleep?"" and ""Is very low HRV during sleep dangerous?""",done (this branch)
+best stress app for apple watch,/compare/apple-watch-stress-apps/,24,1,11.8,Exact-query H2,in PR #97
+cortisol detox,/blog/cortisol-detox-7-day-plan/,24,1,26.8,Exact-query H2,in PR #97
+cortisol quiz,/tools/cortisol-calculator/,20,0,13.1,"""cortisol quiz"" split with /tools/morning-cortisol-test/ (cannibalization)",decide which page owns it
+heart rate variability average,/hrv/normal-range/,19,0,15.8,Added H2s: average heart rate variability range; sleeping heart rate variability chart,done (this branch)
+cortisol and sugar cravings,/blog/cortisol-sugar-cravings,18,0,11.5,,
+does stress cause bloating,/blog/cortisol-bloating-gut/,16,0,27.2,"Added ""Can stress cause bloating?"" as first H2 with direct answer + NHS red flags",done (this branch)
+morning routine cortisol cleansing for the huntress,/blog/cortisol-detox-7-day-plan/,15,0,10.7,Exact-query H2,in PR #97
+normal heart rate variability,/hrv/normal-range/,14,0,19.9,Added H2s: average heart rate variability range; sleeping heart rate variability chart,done (this branch)
+cortisol quiz,/tools/morning-cortisol-test/,13,0,10.5,"""cortisol quiz"" split with /tools/cortisol-calculator/",decide which page owns it
+low hrv causes,/blog/what-low-hrv-means/,13,0,27.1,Covered by new sleep sections + existing causes H2,partly
+eda sensor fitbit,/fitbit/,11,0,10.2,EDA scan H2s,in PR #97
+magnesium supplement for lowering cortisol,/blog/cortisol-manager-vs-magnesium/,11,0,20.9,"Needs ""Do magnesium supplements lower cortisol?"" section; needs evidence review first",next
+sleeping heart rate variability chart,/hrv/normal-range/,11,0,13.8,Added H2s: average heart rate variability range; sleeping heart rate variability chart,done (this branch)
+cortisol and fat storage,/blog/cortisol-weight-gain-midsection/,9,0,30,"Added ""What does a stress belly look like?""; H2 renamed to ""How does cortisol affect fat storage?""",done (this branch)
+cortisol levels,/cortisol/,9,0,20.2,"Head term, no section gap",skip
+cortisol and belly fat,/blog/cortisol-weight-gain-midsection/,8,0,19.6,"Added ""What does a stress belly look like?""; H2 renamed to ""How does cortisol affect fat storage?""",done (this branch)
+cortisol and fat,/blog/cortisol-weight-gain-midsection/,8,0,12.9,"Added ""What does a stress belly look like?""; H2 renamed to ""How does cortisol affect fat storage?""",done (this branch)
+cortisol plus app,/resources/,8,0,10,,
+heart rate variability normal,/hrv/normal-range/,8,0,16.8,Added H2s: average heart rate variability range; sleeping heart rate variability chart,done (this branch)
+bloated from stress,/blog/cortisol-bloating-gut/,7,0,22.1,"Added ""Can stress cause bloating?"" as first H2 with direct answer + NHS red flags",done (this branch)
+eda scan meaning,/fitbit/,7,0,10.9,EDA scan H2s,in PR #97
+how to track stress levels on fitbit,/fitbit/,7,0,18.7,EDA scan H2s,in PR #97
+is whoop stress monitor accurate,/blog/oura-vs-whoop-stress-tracking/,7,0,10.6,,
+magnesium supplements for cortisol,/blog/cortisol-manager-vs-magnesium/,7,0,15.6,"Needs ""Do magnesium supplements lower cortisol?"" section; needs evidence review first",next
+magnesium supplements for high cortisol,/blog/cortisol-manager-vs-magnesium/,7,0,14.6,"Needs ""Do magnesium supplements lower cortisol?"" section; needs evidence review first",next
+sleep debt quiz,/tools/sleep-debt-cortisol/,7,0,19.9,,
+welltory alternative,/blog/welltory-alternatives/,7,0,11.6,,
+what is a low hrv during sleep,/blog/hrv-during-sleep/,7,0,25.4,"H2 renamed to ""What does low HRV during sleep mean?""; added ""Why is my HRV low during sleep?"" and ""Is very low HRV during sleep dangerous?""",done (this branch)
+why is my hrv low during sleep,/blog/hrv-during-sleep/,7,0,25.7,"H2 renamed to ""What does low HRV during sleep mean?""; added ""Why is my HRV low during sleep?"" and ""Is very low HRV during sleep dangerous?""",done (this branch)
+7 day cortisol detox diet,/blog/cortisol-detox-7-day-plan/,6,0,13,Exact-query H2,in PR #97
+average heart rate variability,/hrv/normal-range/,6,0,19.5,Added H2s: average heart rate variability range; sleeping heart rate variability chart,done (this branch)
+cortisol weight gain,/blog/cortisol-weight-gain-midsection/,6,0,16.5,"Added ""What does a stress belly look like?""; H2 renamed to ""How does cortisol affect fat storage?""",done (this branch)
+does apple watch track cortisol,/stress/apple-watch/,6,0,10.2,,
+does high cortisol cause belly fat,/blog/cortisol-weight-gain-midsection/,6,0,19.7,"Added ""What does a stress belly look like?""; H2 renamed to ""How does cortisol affect fat storage?""",done (this branch)
+fitbit stress management score,/fitbit/,6,0,13.7,EDA scan H2s,in PR #97
+hrv low during sleep,/blog/hrv-during-sleep/,6,0,18.8,"H2 renamed to ""What does low HRV during sleep mean?""; added ""Why is my HRV low during sleep?"" and ""Is very low HRV during sleep dangerous?""",done (this branch)
+stress and bloating,/blog/cortisol-bloating-gut/,6,0,27.8,"Added ""Can stress cause bloating?"" as first H2 with direct answer + NHS red flags",done (this branch)
+stresswatch app,/blog/stresswatch-vs-cortisol-plus/,6,0,12.5,Query H2,in PR #97
+very low hrv during sleep,/blog/hrv-during-sleep/,6,0,23.7,"H2 renamed to ""What does low HRV during sleep mean?""; added ""Why is my HRV low during sleep?"" and ""Is very low HRV during sleep dangerous?""",done (this branch)
+abdominal fat and cortisol,/blog/cortisol-weight-gain-midsection/,5,0,16,"Added ""What does a stress belly look like?""; H2 renamed to ""How does cortisol affect fat storage?""",done (this branch)
+apple watch cortisol tracker,/stress/apple-watch/,5,0,10.2,,
+bevel stress score,/blog/bevel-vs-cortisol-plus/,5,0,10,,
+bloated stomach stress,/blog/cortisol-bloating-gut/,5,0,21.2,"Added ""Can stress cause bloating?"" as first H2 with direct answer + NHS red flags",done (this branch)
+can stress make you bloated,/blog/cortisol-bloating-gut/,5,0,18,"Added ""Can stress cause bloating?"" as first H2 with direct answer + NHS red flags",done (this branch)
+cortisol belly men,/blog/cortisol-weight-gain-midsection/,5,0,21.2,"Added ""What does a stress belly look like?""; H2 renamed to ""How does cortisol affect fat storage?""",done (this branch)
+cortisol fat,/blog/cortisol-weight-gain-midsection/,5,0,22.4,"Added ""What does a stress belly look like?""; H2 renamed to ""How does cortisol affect fat storage?""",done (this branch)
+fat cortisol,/blog/cortisol-weight-gain-midsection/,5,0,16,"Added ""What does a stress belly look like?""; H2 renamed to ""How does cortisol affect fat storage?""",done (this branch)
+hrv range,/hrv/normal-range/,5,0,18,Added H2s: average heart rate variability range; sleeping heart rate variability chart,done (this branch)
+hrv sleep tracker,/blog/hrv-during-sleep/,5,0,23.4,"H2 renamed to ""What does low HRV during sleep mean?""; added ""Why is my HRV low during sleep?"" and ""Is very low HRV during sleep dangerous?""",done (this branch)
+hrv stress,/blog/what-low-hrv-means/,5,0,21.6,Covered by new sleep sections + existing causes H2,partly
+lower hrv means,/blog/what-low-hrv-means/,5,0,20.4,Covered by new sleep sections + existing causes H2,partly
+track stress levels on fitbit,/fitbit/,5,0,21.2,EDA scan H2s,in PR #97
+very low hrv during sleep,/blog/what-low-hrv-means/,5,0,24.8,Covered by new sleep sections + existing causes H2,partly
+welltory alternative,/blog/welltory-vs-cortisol-plus/,5,0,18.8,,
+what does a stress belly look like,/blog/cortisol-weight-gain-midsection/,5,0,14.4,"Added ""What does a stress belly look like?""; H2 renamed to ""How does cortisol affect fat storage?""",done (this branch)
+what is a dangerously low hrv while sleeping,/blog/what-low-hrv-means/,5,0,10.6,Covered by new sleep sections + existing causes H2,partly
