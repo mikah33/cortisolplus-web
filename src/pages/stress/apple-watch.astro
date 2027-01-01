@@ -1,6 +1,7 @@
 ---
 import ArticleLayout from "../../layouts/ArticleLayout.astro";
 import InShort from '../../components/article/InShort.astro';
+import AppCard from '../../components/article/AppCard.astro';
 import ZenTip from '../../components/article/ZenTip.astro';
 import ZenPicture from '../../components/article/ZenPicture.astro';
 ---
@@ -39,6 +40,8 @@ import ZenPicture from '../../components/article/ZenPicture.astro';
   'It records <strong>heart rate, HRV and sleep</strong>. Apps turn these into a score.',
   'Only a <strong>blood, saliva or urine test</strong> measures cortisol.',
 ]} />
+
+<AppCard title="See what your Watch data says about stress" text="Cortisol+ turns HRV, heart rate and sleep into a daily estimate. Not a cortisol test." />
 
 <aside class="quick-answer not-prose" aria-labelledby="quick-answer-title">
   <p id="quick-answer-title" class="quick-answer-label">Quick answer</p>

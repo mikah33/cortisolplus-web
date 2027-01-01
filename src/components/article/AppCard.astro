@@ -1,0 +1,24 @@
+---
+/**
+ * Slim Cortisol+ card for the top of an article, with a line that fits the page.
+ * The button works like every other article button: App Store on iPhone,
+ * /start/ elsewhere (see lib/articleButtons.js).
+ */
+import { APP_RATING } from '../../consts';
+
+interface Props {
+  title: string;
+  text: string;
+}
+const { title, text } = Astro.props;
+---
+
+<a href="/start/" data-start-cta data-cta-position="article-top" class="not-prose my-6 flex items-center gap-3 rounded-3xl border border-[color:var(--color-border)] bg-white p-4 no-underline shadow-sm transition hover:brightness-[0.98] sm:gap-4">
+  <img src="/apple-touch-icon.png" alt="" width="52" height="52" class="h-[3.25rem] w-[3.25rem] shrink-0 rounded-[14px]" />
+  <span class="min-w-0 flex-1 leading-snug">
+    <span class="block text-[1rem] font-extrabold text-[color:var(--color-ink)]">{title}</span>
+    <span class="mt-0.5 block text-sm text-[color:var(--color-ink-muted)]">{text}</span>
+    <span class="mt-1 block text-xs font-semibold text-[color:var(--color-ink-muted)]"><span class="text-[#f5b301]" aria-hidden="true">★</span> {APP_RATING.value} · Free to download, plans in the app</span>
+  </span>
+  <span class="shrink-0 rounded-full bg-[color:var(--color-ink)] px-4 py-2.5 text-sm font-extrabold text-white" data-ios-label="Get">Start</span>
+</a>

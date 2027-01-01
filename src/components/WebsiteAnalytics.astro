@@ -132,7 +132,7 @@
     const campaignUrl = appStoreCampaignUrl(link.href, context);
     if (campaignUrl && link.href !== campaignUrl) link.href = campaignUrl;
     // One delegated handler for all App Store links; client navigation cannot duplicate it.
-    w.gtag?.('event', 'app_store_click', { ...appStoreEvent(context, location.pathname), page_referrer: referrerOrigin, transport_type: 'beacon' });
+    w.gtag?.('event', 'app_store_click', { ...appStoreEvent(context, location.pathname), ...(link.dataset?.ctaPosition ? { cta_position: link.dataset.ctaPosition } : {}), page_referrer: referrerOrigin, transport_type: 'beacon' });
     if (adsAllowed(choice) && metaPage(location.pathname)) w.fbq?.('trackCustom', 'AppStoreClick', { destination: 'AppStore' });
   });
   // /start/ (FunnelLayout) has no ClientRouter, so astro:page-load never fires
