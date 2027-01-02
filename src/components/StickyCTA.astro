@@ -4,8 +4,8 @@
 // ends at the plan and checkout, rather than straight to a store listing.
 // On iPhone article pages it opens the App Store instead (lib/articleButtons.js
 // sets data-store and the link).
-// It steps aside while an in-page store or onboarding button, the privacy
-// banner or the menu is on screen.
+// It steps aside while an in-page store or onboarding button or the menu is on
+// screen, and sits above the privacy banner while that is open.
 import { APP_RATING } from '../consts';
 ---
 
@@ -26,7 +26,7 @@ import { APP_RATING } from '../consts';
   .sticky-cta {
     position: fixed;
     inset-inline: 0;
-    bottom: 0;
+    bottom: var(--privacy-offset, 0px);
     z-index: 40;
     padding: 0.5rem 0.75rem calc(0.5rem + env(safe-area-inset-bottom));
     transition: transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 200ms ease;
@@ -87,16 +87,23 @@ import { APP_RATING } from '../consts';
 
     function update() {
       const scrolledEnough = window.scrollY > 240;
-      const banner = document.getElementById('privacy-choices');
-      const bannerOpen = !!banner && !banner.hidden;
       const menu = document.getElementById('mobile-menu') as HTMLDetailsElement | null;
-      const hide = !scrolledEnough || visibleButtons.size > 0 || bannerOpen || !!menu?.open;
+      const hide = !scrolledEnough || visibleButtons.size > 0 || !!menu?.open;
       bar!.dataset.hidden = String(hide);
     }
 
     const banner = document.getElementById('privacy-choices');
-    const bannerObserver = banner ? new MutationObserver(update) : undefined;
-    if (banner) bannerObserver!.observe(banner, { attributes: true, attributeFilter: ['hidden'] });
+    // Rest on top of the open banner. On wide screens the banner sits in the
+    // right corner, clear of the bar, so the bar stays at the bottom.
+    function placeBar() {
+      const open = !!banner && !banner.hidden && window.innerWidth < 1420;
+      bar!.style.setProperty('--privacy-offset', open ? `${Math.max(0, window.innerHeight - banner!.getBoundingClientRect().top)}px` : '0px');
+    }
+    // Fires when the banner opens, closes or wraps onto more lines.
+    const bannerObserver = banner ? new ResizeObserver(placeBar) : undefined;
+    if (banner) bannerObserver!.observe(banner);
+    window.addEventListener('resize', placeBar);
+    placeBar();
     const menu = document.getElementById('mobile-menu');
     menu?.addEventListener('toggle', update);
     window.addEventListener('scroll', update, { passive: true });
@@ -105,6 +112,7 @@ import { APP_RATING } from '../consts';
     teardown = () => {
       observer.disconnect();
       bannerObserver?.disconnect();
+      window.removeEventListener('resize', placeBar);
       menu?.removeEventListener('toggle', update);
       window.removeEventListener('scroll', update);
       visibleButtons.clear();
