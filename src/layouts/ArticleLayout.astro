@@ -200,9 +200,10 @@ const combinedSchema = schema
   </script>
 
   <style is:global>
+    /* Keep jumped-to headings clear of the sticky header, on phones too. */
+    [data-article-body] :is(h2, h3)[id] { scroll-margin-top: 5rem; }
     @media (min-width: 1024px) {
       [data-article-body] nav[data-toc-in-sidebar] { display: none; }
-      [data-article-body] h2[id] { scroll-margin-top: 5rem; }
       .article-toc-link {
         display: block;
         margin-inline: -0.5rem;
