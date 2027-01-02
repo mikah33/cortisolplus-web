@@ -3,19 +3,26 @@ import ArticleLayout from '../../layouts/ArticleLayout.astro';
 import InShort from '../../components/article/InShort.astro';
 import ZenTip from '../../components/article/ZenTip.astro';
 import ZenPicture from '../../components/article/ZenPicture.astro';
+import HrvChecker from '../../components/HrvChecker.astro';
+import { HRV_BY_AGE } from '../../lib/hrvChecker.js';
+import { webApplication } from '../../lib/schema';
 
 const VOSS = 'https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0118308';
 const SHAFFER = 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5624990/';
 const HEALTHKIT_SDNN = 'https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/heartratevariabilitysdnn';
 
-// Voss et al. 2015, PLOS ONE, Tables 5 (women) and 7 (men): mean ± SD, ms.
-const hrvByAge = [
-  { age: '25–34', sdnnF: '48.7 ± 19.0', sdnnM: '50.0 ± 20.9', rmssdF: '42.9 ± 22.8', rmssdM: '39.7 ± 19.9', nF: 208, nM: 330 },
-  { age: '35–44', sdnnF: '45.4 ± 20.5', sdnnM: '44.6 ± 16.8', rmssdF: '35.4 ± 18.5', rmssdM: '32.0 ± 16.5', nF: 259, nM: 292 },
-  { age: '45–54', sdnnF: '36.9 ± 13.8', sdnnM: '36.8 ± 14.6', rmssdF: '26.3 ± 13.6', rmssdM: '23.0 ± 10.9', nF: 158, nM: 235 },
-  { age: '55–64', sdnnF: '30.6 ± 12.4', sdnnM: '32.8 ± 14.7', rmssdF: '21.4 ± 11.9', rmssdM: '19.9 ± 11.1', nF: 95, nM: 183 },
-  { age: '65–74', sdnnF: '27.8 ± 11.8', sdnnM: '29.6 ± 13.2', rmssdF: '19.1 ± 11.8', rmssdM: '19.1 ± 10.7', nF: 62, nM: 84 },
-];
+const cell = ([mean, sd]: number[]) => `${mean.toFixed(1)} ± ${sd.toFixed(1)}`;
+const hrvByAge = HRV_BY_AGE.map((g) => ({
+  age: `${g.from}–${g.to}`,
+  sdnnF: cell(g.sdnn.women), sdnnM: cell(g.sdnn.men),
+  rmssdF: cell(g.rmssd.women), rmssdM: cell(g.rmssd.men),
+}));
+
+const checkerSchema = webApplication({
+  name: 'Apple Watch HRV by age checker',
+  description: 'Enter your age and HRV to compare your reading with a published study of healthy adults.',
+  pathname: '/hrv/normal-range/',
+});
 
 // Answers repeat the opening paragraphs under each matching H2 below.
 const faqSchema = {
@@ -29,12 +36,14 @@ const faqSchema = {
   ],
 };
 ---
-<ArticleLayout seoTitle="Normal HRV by Age: Chart, RMSSD &amp; SDNN"
-  title="Normal HRV by Age: Chart, RMSSD, SDNN & Apple Watch"
-  description="An HRV-by-age chart from a 1,906-person study, plain definitions of RMSSD and SDNN, and why Apple Watch HRV can't be compared one-to-one with published norms."
-  updated="2026-11-12"
-  schema={faqSchema}
+<ArticleLayout seoTitle="Apple Watch HRV by Age: Chart &amp; Free Checker"
+  title="Apple Watch HRV by Age: Chart and Checker"
+  description="Is your Apple Watch HRV normal for your age? Enter your number to compare it with a study of 1,906 healthy adults, then see the full HRV chart by age."
+  updated="2027-01-01"
+  schema={[faqSchema, checkerSchema]}
 >
+<HrvChecker />
+
 <InShort points={[
   'There is <strong>no single normal HRV</strong> for your age. People vary a lot.',
   'Average HRV <strong>goes down with age</strong> in large studies.',
@@ -102,12 +111,16 @@ const faqSchema = {
 </ul>
 <p>A better question than "is my number normal for my age?" is <strong>"how does this reading compare with my own readings taken in similar conditions?"</strong></p>
 
+<h3 id="recovery-hrv">What about Recovery HRV on Series 12 and Ultra 4?</h3>
+<p><strong>Recovery HRV is a separate number, so don't compare it with your normal HRV.</strong> Apple says you can <a href="https://support.apple.com/en-us/120277">view it on Apple Watch Series 12 and Ultra 4</a>.</p>
+<p>We haven't found an Apple page that says how it's calculated. Until there is one, compare Recovery HRV only with your own past Recovery HRV.</p>
+
 <ZenPicture src="/app-ui/start/zen_watch.webp" caption="Your best comparison is your own past readings." />
 
 <h2 id="what-is-rmssd">What is RMSSD?</h2>
 <p><strong>RMSSD stands for root mean square of successive differences between normal heartbeats.</strong> It looks at how much each gap between beats differs from the next one, so it shows short-term, beat-to-beat change. It is measured in milliseconds.</p>
 <p>The <a href={SHAFFER}>Shaffer and Ginsberg review</a> calls RMSSD the main time-based measure used to estimate vagally mediated HRV changes (changes driven by the vagus nerve). It is more affected by the parasympathetic ("rest and digest") nervous system than SDNN is.</p>
-<p>Apple Health stores SDNN, not RMSSD, for Apple Watch.</p>
+<p>The standard HRV reading from Apple Watch in Apple Health is SDNN, not RMSSD.</p>
 
 <h2 id="what-is-sdnn">What is SDNN?</h2>
 <p><strong>SDNN is the standard deviation of normal-to-normal (NN) beat intervals.</strong> It describes the overall spread of the gaps between beats during a recording, measured in milliseconds. It is the HRV metric Apple Health stores for Apple Watch.</p>
